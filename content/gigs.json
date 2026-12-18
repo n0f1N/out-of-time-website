@@ -20,6 +20,9 @@
       "ort": "Trier",
       "art": "Stadtfest",
       "text": "Vergebt uns aber für diesen Auftritt gibt es leider keine Bilder.\nEs war der heißeste Tag des Jahres und wir haben uns bei 41 Grad auf die Bühne gestellt und unser bestes gegeben.\nDas war auf jeden Fall unser anstrengendster Auftritt, doch wir sind dankbar beim Altstadtfest in Trier gespielt haben zu dürfen! ",
+      "photos": [
+        "/assets/img/uploads/visitenkarte-quer.jpg"
+      ],
       "ref": true,
       "refName": "Altstadtfest",
       "refOrt": "Trier"
@@ -42,10 +45,10 @@
     },
     {
       "title": "24h-Rennen Nürburgring",
-      "start": "2026-06-13T22:00",
+      "start": "2025-06-19T15:00",
       "ort": "Nürburgring",
-      "art": "Motorsport-Event",
-      "text": "Platzhaltertext: Hier kommt ein kurzer Bericht zum Auftritt hin.",
+      "art": "24h Rennen ",
+      "text": "Das war unser erster Auftritt mit der Musik, die ihr auch jetzt von Out of Time kennt.\nZu der Zeit bestand die Band nur aus Elias, Johannes und Enno. Da hat Enno noch Bass gespielt! :D\nFür alle die uns noch nicht solange kennen, vor diesem Auftritt waren wir eine blink-182 Coverband und haben ausschließlich Musik von denen gecovert. Dann haben wir gemerkt, dass wir eher die breite Masse erreichen wollen und haben angefangen mehr allgemeinere Musik zu spielen.\nDiese komplett neue Setlist beim 24h Rennen am Nürburgring das erste Mal spielen zu dürfen war eine krasse Erfahrung! Dank unserer Freunde Spinning Laundry sind wir da gelandet ^^  DANKE!",
       "ref": true,
       "refName": "24h-Rennen",
       "refOrt": "Nürburgring"
