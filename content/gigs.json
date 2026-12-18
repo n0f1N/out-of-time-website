@@ -1,18 +1,34 @@
 {
   "gigs": [
     {
+      "title": "TBA",
+      "start": "2027-09-25T00:00",
+      "ort": "TBA",
+      "art": "Rock-Fest",
+      "ref": false
+    },
+    {
       "title": "TBA ",
-      "start": "2027-06-25T20:00",
+      "start": "2027-06-25T00:00",
       "ort": "TBA",
       "art": "Party",
       "ref": false
     },
     {
-      "title": "TBA",
-      "start": "2027-09-25T20:00",
-      "ort": "TBA",
-      "art": "Rock-Fest",
-      "ref": false
+      "title": "Heimat- und Weinfest",
+      "start": "2026-07-18T15:00",
+      "ort": "Konz",
+      "art": "Stadtfest",
+      "text": "Ich muss gestehen, vor diesem Auftritt hatten wir gar nichts mit Konz am Hut und wir wussten überhaupt nicht, was uns da erwarten soll und dann BUTZ!! Einer der tollsten Auftritte der Saison!!\nUnd das nicht nur weil wir ein vergleichsweise kurzes Set gespielt haben, bei dem wir richtig durchgepowert haben - Nein. Wir erwähnten auf der Bühne, dass wir eine Sängerin suchten und nach dem Auftritt kam doch tatsächlich jemand zu uns. SUSANNA!\nWir lernten uns bei einer Test-Probe kennen und schnell stand fest, dass Susanna perfekt in unseren Chaos-Haufen passt.\nSeitdem ist Susanna ein fester Teil von Out of Time und auch nicht mehr wegzudenken.",
+      "photos": [
+        "/assets/img/uploads/dsc-0688-1.jpg",
+        "/assets/img/uploads/dsc-0571.jpg",
+        "/assets/img/uploads/dsc-0344.jpg",
+        "/assets/img/uploads/dsc-0063.jpg"
+      ],
+      "ref": true,
+      "refName": "Weinfest",
+      "refOrt": "Konz"
     },
     {
       "title": "Altstadtfest Trier",
@@ -26,6 +42,17 @@
       "ref": true,
       "refName": "Altstadtfest",
       "refOrt": "Trier"
+    },
+    {
+      "title": "Privater Geburtstag",
+      "start": "2026-06-06T20:00",
+      "ort": "Lüxem",
+      "art": "Geburtstag",
+      "text": "Unser erster Auftritt der Saison 2026!\nIch glaube wir haben wirklich ALLE Songs gespielt die wir auch nur spielen konnten.\nWir haben mit einer kleinen Pause ein bisschen mehr als 3h gespielt!\nKeine zwei Minuten nachdem wir fertig waren kam der heftigste Platzregen und wir mussten schnell alles in Sicherheit bringen... das war nicht so lustig aber zum Glück ist nichts kaputt gegangen. 🙏\n\nSound & Licht von Eventflash",
+      "photos": [
+        "/assets/img/uploads/pxl-20260606-185007685.jpg"
+      ],
+      "ref": false
     },
     {
       "title": "Säubrennerkirmes ",
@@ -63,22 +90,6 @@
       "ref": true,
       "refName": "24h-Rennen",
       "refOrt": "Nürburgring"
-    },
-    {
-      "title": "Heimat- und Weinfest",
-      "start": "2026-07-18T15:00",
-      "ort": "Konz",
-      "art": "Stadtfest",
-      "text": "Ich muss gestehen, vor diesem Auftritt hatten wir gar nichts mit Konz am Hut und wir wussten überhaupt nicht, was uns da erwarten soll und dann BUTZ!! Einer der tollsten Auftritte der Saison!!\nUnd das nicht nur weil wir ein vergleichsweise kurzes Set gespielt haben, bei dem wir richtig durchgepowert haben - Nein. Wir erwähnten auf der Bühne, dass wir eine Sängerin suchten und nach dem Auftritt kam doch tatsächlich jemand zu uns. SUSANNA!\nWir lernten uns bei einer Test-Probe kennen und schnell stand fest, dass Susanna perfekt in unseren Chaos-Haufen passt.\nSeitdem ist Susanna ein fester Teil von Out of Time und auch nicht mehr wegzudenken.",
-      "photos": [
-        "/assets/img/uploads/dsc-0688-1.jpg",
-        "/assets/img/uploads/dsc-0571.jpg",
-        "/assets/img/uploads/dsc-0344.jpg",
-        "/assets/img/uploads/dsc-0063.jpg"
-      ],
-      "ref": true,
-      "refName": "Weinfest",
-      "refOrt": "Konz"
     }
   ]
 }
