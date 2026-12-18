@@ -8,32 +8,18 @@
       "ref": false
     },
     {
-      "title": "Beispiel: Stadtfest",
-      "start": "2027-05-15T19:30",
-      "ort": "Hauptmarkt, Trier",
-      "art": "Stadtfest",
-      "ref": false
-    },
-    {
-      "title": "Beispiel: Weinfest",
-      "start": "2027-07-10T21:00",
-      "ort": "Festplatz, Konz",
-      "art": "Weinfest",
-      "ref": false
-    },
-    {
-      "title": "Beispiel: Firmenfeier",
-      "start": "2027-09-04T20:00",
-      "ort": "Eventhalle, Bernkastel",
-      "art": "Private Veranstaltung",
+      "title": "TBA",
+      "start": "2027-09-25T20:00",
+      "ort": "TBA",
+      "art": "Rock-Fest",
       "ref": false
     },
     {
       "title": "Altstadtfest Trier",
-      "start": "2026-06-26T21:00",
+      "start": "2026-06-27T13:00",
       "ort": "Trier",
       "art": "Stadtfest",
-      "text": "Platzhaltertext: Hier kommt ein kurzer Bericht zum Auftritt hin – wie die Stimmung war, was gespielt wurde, wer dabei war.",
+      "text": "Vergebt uns aber für diesen Auftritt gibt es leider keine Bilder.\nEs war der heißeste Tag des Jahres und wir haben uns bei 41 Grad auf die Bühne gestellt und unser bestes gegeben.\nDas war auf jeden Fall unser anstrengendster Auftritt, doch wir sind dankbar beim Altstadtfest in Trier gespielt haben zu dürfen! ",
       "ref": true,
       "refName": "Altstadtfest",
       "refOrt": "Trier"
@@ -45,7 +31,10 @@
       "art": "Kirmes",
       "text": "Kurz vor diesem Auftritt ist Joel ein Teil von Out of Time geworden. Er hat das komplette Programm innerhalb von 2-3 Wochen gelernt! \nWir haben das erste mal ein Set von zwei Stunden gespielt und waren überglücklich in unserer Heimat spielen zu können und waren froh über die zahlreichen Zuschauen.\nZu unserer Überraschung wurde sogar unser Logo und unsere Farben für Hintergrund und Beleuchtung benutzt. Das war das erste mal, dass wir mit der \"Marke\" Out of Time auf der Bühne standen.\n\n\nDas war auf jeden Fall ein Auftritt, der für immer in unseren Herzen bleiben wird. <3",
       "photos": [
-        "/assets/img/uploads/dsc-0302.jpg"
+        "/assets/img/uploads/dsc-0302.jpg",
+        "/assets/img/uploads/dsc-0736.jpg",
+        "/assets/img/uploads/dsc-0623.jpg",
+        "/assets/img/uploads/dsc-0800.jpg"
       ],
       "ref": true,
       "refName": "Säubren­nerkirmes",
@@ -62,11 +51,17 @@
       "refOrt": "Nürburgring"
     },
     {
-      "title": "Weinfest Konz",
-      "start": "2026-09-05T20:00",
+      "title": "Heimat- und Weinfest",
+      "start": "2026-07-18T15:00",
       "ort": "Konz",
-      "art": "Weinfest",
-      "text": "Platzhaltertext: Hier kommt ein kurzer Bericht zum Auftritt hin.",
+      "art": "Stadtfest",
+      "text": "Ich muss gestehen, vor diesem Auftritt hatten wir gar nichts mit Konz am Hut und wir wussten überhaupt nicht, was uns da erwarten soll und dann BUTZ!! Einer der tollsten Auftritte der Saison!!\nUnd das nicht nur weil wir ein vergleichsweise kurzes Set gespielt haben, bei dem wir richtig durchgepowert haben - Nein. Wir erwähnten auf der Bühne, dass wir eine Sängerin suchten und nach dem Auftritt kam doch tatsächlich jemand zu uns. SUSANNA!\nWir lernten uns bei einer Test-Probe kennen und schnell stand fest, dass Susanna perfekt in unseren Chaos-Haufen passt.\nSeitdem ist Susanna ein fester Teil von Out of Time und auch nicht mehr wegzudenken.",
+      "photos": [
+        "/assets/img/uploads/dsc-0688-1.jpg",
+        "/assets/img/uploads/dsc-0571.jpg",
+        "/assets/img/uploads/dsc-0344.jpg",
+        "/assets/img/uploads/dsc-0063.jpg"
+      ],
       "ref": true,
       "refName": "Weinfest",
       "refOrt": "Konz"
