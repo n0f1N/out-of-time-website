@@ -15,6 +15,58 @@
       "ref": false
     },
     {
+      "title": "Rock im Wald",
+      "start": "2026-09-26T20:00",
+      "ort": "Grünewald - Wittlich",
+      "art": "Rock-Fest",
+      "text": "Wir durften einfach der Headliner für Rock im Wald sein und hätten uns wirklich keinen schöneren Saison-Abschluss wünschen können.\nWir fühlen uns sehr geehrt dabei gewesen zu sein!\n\nSound von Eventflash",
+      "photos": [
+        "/assets/img/uploads/dsc-0150.jpg",
+        "/assets/img/uploads/dsc-0107.jpg",
+        "/assets/img/uploads/dsc-0238.jpg",
+        "/assets/img/uploads/dsc-0640.jpg"
+      ],
+      "videos": [
+        {
+          "youtube": "sRR8-vW2wbM",
+          "title": "Mr. Brightside"
+        }
+      ],
+      "ref": true
+    },
+    {
+      "title": "1. JuKuFe des HdJ Wittlich",
+      "start": "2026-08-29T20:00",
+      "ort": "Wittlich",
+      "art": "Jugenkulturfestival",
+      "text": "Wir waren beim allerersten Jugenkulturfestival vom HdJ Wittlich und durften neben einigen Schülerbands des Peter-Wust-Gymnasiums und Blue Basement der Headliner des Abends sein.\nWir hatten riesigen Spaß auf der Bühne zu stehen und das erste Event dieser Art musikalisch zu unterstützen. Außerdem ein absolutes Heimspiel, da unser Proberaum nur eine Etage weiter unten ist. :D",
+      "photos": [
+        "/assets/img/uploads/dsc-0483.jpg",
+        "/assets/img/uploads/dsc-0104.jpg",
+        "/assets/img/uploads/dsc-0012.jpg",
+        "/assets/img/uploads/dsc-0996.jpg",
+        "/assets/img/uploads/dsc-0351.jpg"
+      ],
+      "videos": [
+        {
+          "youtube": "1vmMoo3cbIU",
+          "title": "Songs für Liam"
+        },
+        {
+          "youtube": "q8wCgWY52oA",
+          "title": "Life is a Highway"
+        }
+      ],
+      "ref": true
+    },
+    {
+      "title": "Escher Kirmes",
+      "start": "2026-08-22T21:00",
+      "ort": "Esch",
+      "art": "Kirmes",
+      "ref": false
+    },
+    {
       "title": "Heimat- und Weinfest",
       "start": "2026-07-18T15:00",
       "ort": "Konz",
