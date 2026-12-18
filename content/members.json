@@ -1,0 +1,46 @@
+{
+  "members": [
+    {
+      "name": "Name folgt",
+      "role": "Gesang & Rhythmusgitarre",
+      "fact": "Kurzer Satz über das Bandmitglied.",
+      "portrait": "",
+      "live": ""
+    },
+    {
+      "name": "Name folgt",
+      "role": "Gesang",
+      "fact": "Kurzer Satz über das Bandmitglied.",
+      "portrait": "",
+      "live": ""
+    },
+    {
+      "name": "Name folgt",
+      "role": "Gitarre",
+      "fact": "Kurzer Satz über das Bandmitglied.",
+      "portrait": "",
+      "live": ""
+    },
+    {
+      "name": "Name folgt",
+      "role": "Bass",
+      "fact": "Kurzer Satz über das Bandmitglied.",
+      "portrait": "",
+      "live": ""
+    },
+    {
+      "name": "Name folgt",
+      "role": "Schlagzeug",
+      "fact": "Kurzer Satz über das Bandmitglied.",
+      "portrait": "",
+      "live": ""
+    },
+    {
+      "name": "Name folgt",
+      "role": "Fotografie",
+      "fact": "Hinter der Kamera – von ihm/ihr stammen die Bandfotos.",
+      "portrait": "",
+      "live": ""
+    }
+  ]
+}

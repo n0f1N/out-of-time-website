@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kontakt &amp; Booking – Out Of Time</title>
+<meta name="description" content="Out Of Time buchen oder Kontakt aufnehmen: Infos für Veranstalter und Kontaktformular.">
+<meta name="theme-color" content="#07070b">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="kontakt">
+<div id="site-header"></div>
+<main id="main">
+<section class="pagehero"><div class="container">
+  <span class="eyebrow">Booking &amp; Kontakt</span>
+  <h1>Schreibt uns</h1>
+  <p class="lead">Ihr plant ein Fest oder habt eine Frage? Unten findet ihr alles, was ihr für eine Anfrage wissen müsst – und direkt darunter das Formular.</p>
+</div></section>
+<section class="section" style="padding-top:20px"><div class="container">
+  <div class="split">
+    <div class="info reveal">
+      <span class="eyebrow">Für Veranstalter</span>
+      <h2 class="title" style="font-size:clamp(2rem,4vw,3rem)">Euer Fest. Unsere Bühne.</h2>
+      <p>Wir sind Out Of Time aus Wittlich und bringen bekannte Songs aus Rock und Pop in unserem eigenen, rockigen Stil auf die Bühne – von Partyhits bis zu echten Rockklassikern. Im Mittelpunkt stehen die Musik, die Interaktion mit dem Publikum und eine energiegeladene Live-Show.</p>
+      <p class="keyline"><span><b>3+ Std.</b> Programm am Stück</span><span><b>Auf Anfrage</b> Preis &amp; Verfügbarkeit</span></p>
+      <h3 style="font-size:1.9rem;margin:38px 0 6px">Hier standen wir schon</h3>
+      <p class="muted" style="margin-bottom:16px;font-size:.98rem">Ein Klick führt zum Rückblick mit Fotos und Videos.</p>
+      <div class="refs refs--contact" id="refs"></div>
+      <p class="muted" style="margin:14px 0 0;font-size:.95rem">… und bei weiteren Veranstaltungen in der Region.</p>
+      <div class="rider">
+        <p><b>Technik-Rider?</b> Den schicken wir euch gern zu – einfach anfragen.</p>
+        <button class="btn btn--ghost" type="button" id="riderBtn">Techrider anfragen</button>
+      </div>
+    </div>
+
+    <form class="form gborder reveal" id="cform" novalidate>
+      <h2>Nachricht senden</h2>
+      <p class="sub">Direkt hier auf der Seite – ihr müsst dafür keine Mail-App öffnen.</p>
+      <div class="field"><label for="topic">Worum geht's?</label>
+        <select id="topic" name="topic">
+          <option value="booking">Booking-Anfrage</option>
+          <option value="techrider">Techrider anfragen</option>
+          <option value="allgemein">Allgemeine Nachricht</option>
+          <option value="presse">Presse &amp; Sonstiges</option>
+        </select></div>
+      <div class="row2">
+        <div class="field"><label for="name">Name</label><input id="name" name="name" type="text" autocomplete="name" required></div>
+        <div class="field"><label for="email">E-Mail</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+      </div>
+      <div class="cond">
+        <div class="field"><label for="event">Veranstaltung <i>(optional)</i></label><input id="event" name="event" type="text" placeholder="z. B. Weinfest, Firmenfeier, Geburtstag"></div>
+        <div class="row2">
+          <div class="field"><label for="date">Wunschtermin <i>(optional)</i></label><input id="date" name="date" type="date"></div>
+          <div class="field"><label for="place">Ort <i>(optional)</i></label><input id="place" name="place" type="text" placeholder="Ort der Veranstaltung"></div>
+        </div>
+      </div>
+      <div class="field"><label for="message">Nachricht</label><textarea id="message" name="message" required placeholder="Erzählt uns kurz, worum es geht …"></textarea></div>
+      <div class="hp" aria-hidden="true"><label>Bitte leer lassen<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <label class="check"><input type="checkbox" name="privacy" required><span>Ich habe die <a href="datenschutz.html" target="_blank">Datenschutzerklärung</a> gelesen und bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage verwendet werden.</span></label>
+      <button class="btn btn--primary" id="sendBtn" type="submit">Nachricht senden</button>
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</div></section>
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

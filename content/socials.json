@@ -1,0 +1,37 @@
+{
+  "socials": [
+    {
+      "key": "instagram",
+      "name": "Instagram",
+      "handle": "@out.of.time.band",
+      "text": "Fotos, Stories und Backstage – hier sind wir am aktivsten.",
+      "url": "https://www.instagram.com/out.of.time.band/",
+      "post": ""
+    },
+    {
+      "key": "facebook",
+      "name": "Facebook",
+      "handle": "@out.of.time.band",
+      "text": "Veranstaltungen, Neuigkeiten und Eindrücke von unseren Auftritten.",
+      "url": "https://www.facebook.com/out.of.time.band",
+      "post": ""
+    },
+    {
+      "key": "youtube",
+      "name": "YouTube",
+      "handle": "bald",
+      "text": "Live-Videos von unseren Auftritten – folgt.",
+      "url": "",
+      "post": ""
+    }
+  ],
+  "friends": [
+    {
+      "name": "Name der Tontechnik (Platzhalter)",
+      "text": "Unser Tontechniker und Freund, der uns regelmäßig begleitet – ohne ihn klingt's nur halb so gut.",
+      "url": "",
+      "label": "Zur Website",
+      "bild": ""
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "gigs": [
+    {
+      "title": "Beispiel: Rock-Party",
+      "start": "2027-02-27T20:00",
+      "ort": "Festhalle, Wittlich",
+      "art": "Party",
+      "link": "",
+      "text": "",
+      "photos": [],
+      "videos": [],
+      "ref": false,
+      "refName": "",
+      "refOrt": ""
+    },
+    {
+      "title": "Beispiel: Stadtfest",
+      "start": "2027-05-15T19:30",
+      "ort": "Hauptmarkt, Trier",
+      "art": "Stadtfest",
+      "link": "",
+      "text": "",
+      "photos": [],
+      "videos": [],
+      "ref": false,
+      "refName": "",
+      "refOrt": ""
+    },
+    {
+      "title": "Beispiel: Weinfest",
+      "start": "2027-07-10T21:00",
+      "ort": "Festplatz, Konz",
+      "art": "Weinfest",
+      "link": "",
+      "text": "",
+      "photos": [],
+      "videos": [],
+      "ref": false,
+      "refName": "",
+      "refOrt": ""
+    },
+    {
+      "title": "Beispiel: Firmenfeier",
+      "start": "2027-09-04T20:00",
+      "ort": "Eventhalle, Bernkastel",
+      "art": "Private Veranstaltung",
+      "link": "",
+      "text": "",
+      "photos": [],
+      "videos": [],
+      "ref": false,
+      "refName": "",
+      "refOrt": ""
+    },
+    {
+      "title": "Altstadtfest Trier",
+      "start": "2026-06-26T21:00",
+      "ort": "Trier",
+      "art": "Stadtfest",
+      "link": "",
+      "text": "Platzhaltertext: Hier kommt ein kurzer Bericht zum Auftritt hin – wie die Stimmung war, was gespielt wurde, wer dabei war.",
+      "photos": [],
+      "videos": [],
+      "ref": true,
+      "refName": "Altstadtfest",
+      "refOrt": "Trier"
+    },
+    {
+      "title": "Säubrennerkirmes",
+      "start": "2026-08-22T20:30",
+      "ort": "Wittlich",
+      "art": "Kirmes",
+      "link": "",
+      "text": "Platzhaltertext: Hier kommt ein kurzer Bericht zum Auftritt hin.",
+      "photos": [],
+      "videos": [],
+      "ref": true,
+      "refName": "Säubren­nerkirmes",
+      "refOrt": "Wittlich"
+    },
+    {
+      "title": "24h-Rennen Nürburgring",
+      "start": "2026-06-13T22:00",
+      "ort": "Nürburgring",
+      "art": "Motorsport-Event",
+      "link": "",
+      "text": "Platzhaltertext: Hier kommt ein kurzer Bericht zum Auftritt hin.",
+      "photos": [],
+      "videos": [],
+      "ref": true,
+      "refName": "24h-Rennen",
+      "refOrt": "Nürburgring"
+    },
+    {
+      "title": "Weinfest Konz",
+      "start": "2026-09-05T20:00",
+      "ort": "Konz",
+      "art": "Weinfest",
+      "link": "",
+      "text": "Platzhaltertext: Hier kommt ein kurzer Bericht zum Auftritt hin.",
+      "photos": [],
+      "videos": [],
+      "ref": true,
+      "refName": "Weinfest",
+      "refOrt": "Konz"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "testMode": true,
+  "formEndpoint": "",
+  "formKey": "",
+  "band": {
+    "name": "Out Of Time",
+    "ort": "Wittlich",
+    "claim": "Wir spielen, was ihr feiert.",
+    "kurz": "Rock- und Pop-Cover im eigenen rockigen Stil – von Partyhits bis zu echten Rockklassikern. Mindestens drei Stunden Programm, Publikum im Mittelpunkt, null Stillstand.",
+    "instagram": "https://www.instagram.com/out.of.time.band/",
+    "facebook": "https://www.facebook.com/out.of.time.band"
+  }
+}

@@ -1,0 +1,23 @@
+OUT OF TIME – Website
+=====================
+
+ORDNER
+  index.html, band.html, ...   die Seiten (feste Texte stehen direkt in den HTML-Dateien)
+  content/                     ALLE Inhalte als .json: Termine, Band, Startseite, Socials, Einstellungen
+                               (werden im Admin-Bereich per Formular bearbeitet)
+  assets/css/style.css         Design; ganz oben die CI-Farben (--c-cyan, --c-purple, --c-magenta)
+  assets/js/main.js            Seitenlogik
+  assets/img/                  Logo; hochgeladene Bilder landen in assets/img/uploads
+  .pages.yml                   Konfiguration des Admin-Bereichs (Pages CMS)
+
+ANSEHEN
+  Seit dem Admin-Umbau reicht ein Doppelklick auf index.html NICHT mehr (Browser blockieren das Laden der
+  Inhalte). Entweder die Seite online ansehen (siehe ANLEITUNG-ADMIN.txt) oder lokal:
+  - lokal-starten.bat doppelklicken (braucht Python), oder
+  - in VS Code mit der Erweiterung "Live Server" -> Rechtsklick auf index.html -> "Open with Live Server".
+
+VOR DER VERÖFFENTLICHUNG
+  - Im Admin unter "Einstellungen" den Testmodus ausschalten (blendet Hinweis und Platzhalter aus)
+  - Beispiel-Termine und Platzhalter durch echte Inhalte ersetzen
+  - Impressum und Datenschutz ausfüllen und prüfen lassen
+  - Formular-Dienst eintragen (Einstellungen), sonst sendet das Kontaktformular nichts

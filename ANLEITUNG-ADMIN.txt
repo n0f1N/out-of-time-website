@@ -1,0 +1,57 @@
+ANLEITUNG: WEBSITE ONLINE STELLEN UND IM ADMIN BEARBEITEN
+=========================================================
+Alles kostenlos. Du brauchst nur ein GitHub-Konto. Dauer beim ersten Mal: ca. 30 Minuten.
+
+TEIL A – GITHUB-KONTO
+1. github.com öffnen -> "Sign up". E-Mail, Passwort und einen Benutzernamen wählen
+   (der Benutzername steht später in der Adresse deiner Seite, z. B. benutzername.github.io).
+2. Die E-Mail bestätigen (Code, den GitHub dir schickt).
+3. Zwei-Faktor-Schutz einschalten: oben rechts Profilbild -> Settings -> "Password and authentication"
+   -> "Two-factor authentication" -> Authenticator-App oder Passkey einrichten. Wiederherstellungscodes sicher aufbewahren!
+
+TEIL B – PROJEKT HOCHLADEN
+4. Oben rechts auf "+" -> "New repository".
+   - Name: out-of-time-website
+   - "Public" auswählen
+   - Haken bei "Add a README file" setzen
+   - "Create repository" klicken.
+5. Das ZIP entpacken. Im Repository: "Add file" -> "Upload files".
+6. Im entpackten Ordner alles markieren (Ordner assets und content, alle .html-Dateien, LIES-MICH.txt usw.)
+   und ins Browserfenster ziehen. WICHTIG: den INHALT des Ordners ziehen, nicht den Ordner "out-of-time" selbst.
+   Danach muss index.html direkt im Hauptordner des Repositories liegen.
+7. Unten "Commit changes" klicken.
+8. Prüfen, ob die Datei ".pages.yml" in der Dateiliste steht. Falls nicht (versteckte Dateien werden manchmal nicht
+   mitgezogen): "Add file" -> "Create new file", Name ".pages.yml" eintippen, den Inhalt der Datei .pages.yml aus dem
+   ZIP (mit Editor öffnen) hineinkopieren, "Commit changes".
+
+TEIL C – ONLINE STELLEN
+9. Im Repository: Reiter "Settings" -> links "Pages".
+   Bei "Source" / "Build and deployment": "Deploy from a branch". Branch: "main", Ordner: "/ (root)" -> "Save".
+10. 1–3 Minuten warten, Seite neu laden. Oben steht dann die Adresse, z. B.
+    https://benutzername.github.io/out-of-time-website/ – öffnen und ansehen.
+
+TEIL D – ADMIN-BEREICH
+11. app.pagescms.org öffnen -> "Sign in with GitHub".
+12. Die GitHub-App installieren, wenn es angeboten wird. Am besten nur für das Repository "out-of-time-website".
+13. Repository in der Liste auswählen. Links siehst du: Auftritte & Archiv, Bandmitglieder, Startseite,
+    Socials & Freunde, Einstellungen.
+14. Erster Test: "Auftritte & Archiv" -> einen Eintrag öffnen, z. B. den Ort ändern -> "Save".
+    Nach 1–3 Minuten (manchmal bis zu 10) die Seite mit Strg+F5 neu laden – die Änderung ist da.
+
+TEIL E – ALLTAG
+- Neuer Termin: Auftritte & Archiv -> neuen Eintrag hinzufügen: Titel, Datum + Uhrzeit, Ort, Art. Fertig, Vergangene
+  Termine wandern von allein ins Archiv.
+- Fotos fürs Archiv: im selben Eintrag bei "Fotos" hochladen. Maximal 3 MB pro Bild, Breite ca. 1600 px reicht.
+- "Hier standen wir schon": beim vergangenen Auftritt "Bei 'Hier standen wir schon' anzeigen" anhaken.
+- Porträt + Live-Bild: Bandmitglieder -> Eintrag -> Porträt und Live-Bild hochladen (hochkant 4:5).
+- Neuester Social-Post: Socials & Freunde -> Link zum Beitrag bei "post" eintragen (oder leer lassen).
+- Vor dem Start für Besucher: Einstellungen -> Testmodus ausschalten.
+
+WICHTIG ZUR SICHERHEIT
+- Das Projekt ist öffentlich, genau wie die Website. Deshalb NIE Passwörter, den Techrider oder Privates hineinlegen.
+- GitHub-Zugang mit Zwei-Faktor-Schutz sichern. Wer dein GitHub-Konto hat, kann deine Seite ändern.
+- Alles ist versioniert: Unter "Commits" im Repository siehst du jede Änderung und kannst alte Stände zurückholen.
+
+SPÄTER: EIGENE DOMAIN
+- Domain beim Anbieter kaufen. In GitHub: Settings -> Pages -> "Custom domain" eintragen. Beim Domain-Anbieter die
+  DNS-Einträge setzen, die GitHub dort anzeigt. Dabei helfe ich dir gern Schritt für Schritt.
