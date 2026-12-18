@@ -5,33 +5,29 @@
       "name": "Instagram",
       "handle": "@out.of.time.band",
       "text": "Fotos, Stories und Backstage – hier sind wir am aktivsten.",
-      "url": "https://www.instagram.com/out.of.time.band/",
-      "post": ""
+      "url": "https://www.instagram.com/out.of.time.band/"
     },
     {
       "key": "facebook",
       "name": "Facebook",
       "handle": "@out.of.time.band",
       "text": "Veranstaltungen, Neuigkeiten und Eindrücke von unseren Auftritten.",
-      "url": "https://www.facebook.com/out.of.time.band",
-      "post": ""
+      "url": "https://www.facebook.com/out.of.time.band"
     },
     {
       "key": "youtube",
       "name": "YouTube",
-      "handle": "bald",
-      "text": "Live-Videos von unseren Auftritten – folgt.",
-      "url": "",
-      "post": ""
+      "handle": "@OutofTime_yt",
+      "text": "Live-Videos von unseren Auftritten.",
+      "url": "https://www.youtube.com/@OutofTime_yt"
     }
   ],
   "friends": [
     {
-      "name": "Name der Tontechnik (Platzhalter)",
-      "text": "Unser Tontechniker und Freund, der uns regelmäßig begleitet – ohne ihn klingt's nur halb so gut.",
-      "url": "",
-      "label": "Zur Website",
-      "bild": ""
+      "name": "Eventflash",
+      "text": "Unser Tontechniker und Freund, der uns regelmäßig begleitet – ohne ihn klingt's nur halb so gut!",
+      "url": "https://event-flash.de/",
+      "label": "Zur Website"
     }
   ]
 }
