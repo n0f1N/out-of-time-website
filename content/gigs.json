@@ -26,6 +26,12 @@
         "/assets/img/uploads/dsc-0344.jpg",
         "/assets/img/uploads/dsc-0063.jpg"
       ],
+      "videos": [
+        {
+          "youtube": "_bm1YRPPBxc",
+          "title": "Narcotic COVER"
+        }
+      ],
       "ref": true,
       "refName": "Weinfest",
       "refOrt": "Konz"
@@ -44,13 +50,19 @@
       "refOrt": "Trier"
     },
     {
-      "title": "Privater Geburtstag",
+      "title": "Private Veranstaltung",
       "start": "2026-06-06T20:00",
       "ort": "Lüxem",
       "art": "Geburtstag",
       "text": "Unser erster Auftritt der Saison 2026!\nIch glaube wir haben wirklich ALLE Songs gespielt die wir auch nur spielen konnten.\nWir haben mit einer kleinen Pause ein bisschen mehr als 3h gespielt!\nKeine zwei Minuten nachdem wir fertig waren kam der heftigste Platzregen und wir mussten schnell alles in Sicherheit bringen... das war nicht so lustig aber zum Glück ist nichts kaputt gegangen. 🙏\n\nSound & Licht von Eventflash",
       "photos": [
         "/assets/img/uploads/pxl-20260606-185007685.jpg"
+      ],
+      "videos": [
+        {
+          "youtube": "2Q1hYDH5sco",
+          "title": "Songs für Liam"
+        }
       ],
       "ref": false
     },
