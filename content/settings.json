@@ -1,5 +1,5 @@
 {
-  "testMode": false,
+  "testMode": true,
   "band": {
     "name": "Out Of Time",
     "ort": "Wittlich",
