@@ -192,8 +192,10 @@
   function renderRefs(box) {
     if (!box) return;
     const refs = past().filter((g) => g.ref);
+    // Name der Karte = Titel des Auftritts (ein angehängter Ort wird abgeschnitten, damit er nicht doppelt steht)
+    const cardName = (g) => { const t = String(g.title || "").replace(/\u00ad/g, "").trim(), o = String(g.ort || "").trim(); return o && t.toLowerCase().endsWith(" " + o.toLowerCase()) ? t.slice(0, -(o.length + 1)) : t; };
     box.innerHTML = refs.map((g) =>
-      `<a class="ref" href="archiv-auftritt.html?id=${encodeURIComponent(g.id)}" aria-label="${esc(g.refName || g.title)} – zum Rückblick im Archiv"><span class="ref__place">${esc(g.refOrt || g.ort)}</span><span class="ref__name">${esc(g.refName || g.title)}</span><span class="ref__go">Zum Rückblick →</span></a>`).join("");
+      `<a class="ref" href="archiv-auftritt.html?id=${encodeURIComponent(g.id)}" aria-label="${esc(g.title)} – zum Rückblick im Archiv"><span class="ref__place">${esc(g.ort)}</span><span class="ref__name">${esc(cardName(g))}</span><span class="ref__go">Zum Rückblick →</span></a>`).join("");
     const sec = box.closest("section");
     if (page === "home" && sec) sec.hidden = !refs.length;
   }
