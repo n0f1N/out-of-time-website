@@ -77,14 +77,6 @@ content:
             label: Bei „Hier standen wir schon“ anzeigen
             type: boolean
             description: "Nur für vergangene Auftritte. Die Karte führt automatisch zum Archiv."
-          - name: refName
-            label: Kurzname für die Karte (optional)
-            type: string
-            description: "z. B. Altstadtfest – leer = Titel"
-          - name: refOrt
-            label: Ort für die Karte (optional)
-            type: string
-            description: "z. B. Trier – leer = Ort von oben"
 
   # ---------------------------------------------------------
   - name: members
@@ -261,3 +253,5 @@ content:
           - name: facebook
             label: Facebook-Link
             type: string
+
+
