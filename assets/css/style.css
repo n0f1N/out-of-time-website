@@ -208,6 +208,14 @@ a.ref:hover::before,a.ref:focus-visible::before{opacity:1}
 .ref__name{hyphens:auto;overflow-wrap:break-word;font-family:var(--head);font-weight:800;font-size:1.6rem;line-height:1.05;text-transform:uppercase}
 .ref__go{margin-top:auto;padding-top:12px;font-family:var(--head);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.85rem;color:var(--muted);transition:color .3s,transform .3s var(--ease)}
 a.ref:hover .ref__go{color:#fff;transform:translateX(5px)}
+/* Startseite: dezent bunt – jede Karte mit eigenem Farbakzent (Türkis, Lila, Magenta im Wechsel) */
+.refs:not(.refs--contact) .ref{--acc:var(--c-cyan);background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 11%,var(--bg-2)),var(--bg-2) 78%)}
+.refs:not(.refs--contact) .ref:nth-child(3n+2){--acc:var(--c-purple)}
+.refs:not(.refs--contact) .ref:nth-child(3n){--acc:var(--c-magenta)}
+.refs:not(.refs--contact) .ref::before{height:4px;opacity:1}
+.refs:not(.refs--contact) .ref__place{color:var(--acc)}
+.refs:not(.refs--contact) .ref__go{color:color-mix(in srgb,var(--acc) 70%,#fff)}
+.refs:not(.refs--contact) a.ref:hover,.refs:not(.refs--contact) a.ref:focus-visible{border-color:var(--acc);box-shadow:0 18px 38px -26px var(--acc)}
 /* Kontaktseite: schlanke Zeilen statt großer Karten */
 .refs--contact{grid-template-columns:repeat(2,1fr);gap:8px}
 .refs--contact .ref{display:grid;grid-template-columns:1fr auto;grid-template-areas:"name go" "place go";column-gap:10px;row-gap:1px;align-items:center;min-height:0;padding:11px 14px 11px 18px;border-radius:12px}
