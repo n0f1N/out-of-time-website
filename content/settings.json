@@ -1,7 +1,5 @@
 {
-  "testMode": true,
-  "formEndpoint": "",
-  "formKey": "",
+  "testMode": false,
   "band": {
     "name": "Out Of Time",
     "ort": "Wittlich",
