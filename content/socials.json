@@ -10,9 +10,10 @@
     {
       "key": "facebook",
       "name": "Facebook",
-      "handle": "@out.of.time.band",
+      "handle": "Out of Time",
       "text": "Veranstaltungen, Neuigkeiten und Eindrücke von unseren Auftritten.",
-      "url": "https://www.facebook.com/out.of.time.band"
+      "url": "https://www.facebook.com/share/1E2r5P7CMm/",
+      "post": "https://www.facebook.com/watch/?v=1617502949589061"
     },
     {
       "key": "youtube",
