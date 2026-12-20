@@ -3,36 +3,37 @@
     {
       "name": "Susanna",
       "role": "Gesang",
-      "fact": "Kurzer Satz über das Bandmitglied.",
+      "fact": "Wenn Susanna loslegt, steht niemand mehr still. Unser Sonnenschein mit der meisten Energie auf der Bühne.",
       "live": "/assets/img/uploads/dsc-0097.jpg"
     },
     {
       "name": "Johannes",
       "role": "Gitarre",
-      "fact": "Kurzer Satz über das Bandmitglied.",
+      "fact": "Eine Menge Talent an den Saiten. Die Soli sitzen, die Frisur auch.",
       "live": "/assets/img/uploads/dsc-0054.jpg"
     },
     {
       "name": "Enno",
       "role": "Gesang & Gitarre",
-      "fact": "Kurzer Satz über das Bandmitglied.",
+      "fact": "Er singt, spielt Rhythmusgitarre und tut dabei so, als wäre das ganz einfach.",
       "live": "/assets/img/uploads/dsc-0831.jpg"
     },
     {
       "name": "Joel",
       "role": "Bass",
-      "fact": "Kurzer Satz über das Bandmitglied.",
+      "fact": "Joel legt das Fundament unter jeden Song und bringt mit seinem Humor alle zum Lachen.",
       "live": "/assets/img/uploads/dsc-0751.jpg"
     },
     {
       "name": "Elias",
       "role": "Schlagzeug",
-      "fact": "Kurzer Satz über das Bandmitglied.",
+      "fact": "Er gibt den Takt vor, wir folgen. Dank Elias ist nur unser Name Out of Time.",
       "live": "/assets/img/uploads/dsc-0566.jpg"
     },
     {
       "name": "Fabio",
-      "role": "Fotografie"
+      "role": "Fotografie",
+      "fact": "Fabio hat die Kamera immer dabei und den besten Blick für jeden Moment. Ohne ihn gäbe es von uns nur Erinnerungen und keine Bilder."
     }
   ]
 }
