@@ -1,5 +1,7 @@
 {
   "testMode": true,
+  "formEndpoint": "https://api.web3forms.com/submit",
+  "formKey": "d46d3938-a6ee-4ef3-abf1-e96347d82b1f",
   "band": {
     "name": "Out Of Time",
     "ort": "Wittlich",
