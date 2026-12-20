@@ -68,6 +68,15 @@
       "start": "2026-08-22T21:00",
       "ort": "Esch",
       "art": "Kirmes",
+      "text": "Wir durften zusammen mit MusicGang23 die Kirmes in Esch musikalisch begleiten.\nDas war unser erster Auftritt zusammen mit Susanna nach nur 2-3 Proben zusammen UND wir hatten einiges an neuen Songs dabei.\nDie Stimmung war BOMBE!\n",
+      "photos": [
+        "/assets/img/uploads/dsc-0047.jpg",
+        "/assets/img/uploads/dsc-0636.jpg",
+        "/assets/img/uploads/dsc-0545.jpg",
+        "/assets/img/uploads/dsc-0237.jpg",
+        "/assets/img/uploads/dsc-0793.jpg",
+        "/assets/img/uploads/dsc-0174.jpg"
+      ],
       "ref": false
     },
     {
@@ -88,9 +97,7 @@
           "title": "Narcotic COVER"
         }
       ],
-      "ref": true,
-      "refName": "Weinfest",
-      "refOrt": "Konz"
+      "ref": true
     },
     {
       "title": "Altstadtfest Trier",
@@ -101,9 +108,7 @@
       "photos": [
         "/assets/img/uploads/visitenkarte-quer.jpg"
       ],
-      "ref": true,
-      "refName": "Altstadtfest",
-      "refOrt": "Trier"
+      "ref": true
     },
     {
       "title": "Private Veranstaltung",
@@ -140,9 +145,7 @@
           "title": "Highway to Hell"
         }
       ],
-      "ref": true,
-      "refName": "Säubren­nerkirmes",
-      "refOrt": "Wittlich"
+      "ref": true
     },
     {
       "title": "24h-Rennen Nürburgring",
@@ -161,9 +164,7 @@
           "title": "Schrei nach Liebe "
         }
       ],
-      "ref": true,
-      "refName": "24h-Rennen",
-      "refOrt": "Nürburgring"
+      "ref": true
     }
   ]
 }
