@@ -3,7 +3,8 @@
     {
       "name": "Susanna",
       "role": "Gesang",
-      "fact": "Kurzer Satz über das Bandmitglied."
+      "fact": "Kurzer Satz über das Bandmitglied.",
+      "live": "/assets/img/uploads/dsc-0097.jpg"
     },
     {
       "name": "Johannes",
@@ -20,12 +21,14 @@
     {
       "name": "Joel",
       "role": "Bass",
-      "fact": "Kurzer Satz über das Bandmitglied."
+      "fact": "Kurzer Satz über das Bandmitglied.",
+      "live": "/assets/img/uploads/dsc-0751.jpg"
     },
     {
       "name": "Elias",
       "role": "Schlagzeug",
-      "fact": "Kurzer Satz über das Bandmitglied."
+      "fact": "Kurzer Satz über das Bandmitglied.",
+      "live": "/assets/img/uploads/dsc-0566.jpg"
     },
     {
       "name": "Fabio",
