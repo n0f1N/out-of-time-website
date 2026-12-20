@@ -8,12 +8,14 @@
     {
       "name": "Johannes",
       "role": "Gitarre",
-      "fact": "Kurzer Satz über das Bandmitglied."
+      "fact": "Kurzer Satz über das Bandmitglied.",
+      "live": "/assets/img/uploads/dsc-0054.jpg"
     },
     {
       "name": "Enno",
       "role": "Gesang & Gitarre",
-      "fact": "Kurzer Satz über das Bandmitglied."
+      "fact": "Kurzer Satz über das Bandmitglied.",
+      "live": "/assets/img/uploads/dsc-0831.jpg"
     },
     {
       "name": "Joel",
