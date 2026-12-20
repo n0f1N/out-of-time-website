@@ -73,9 +73,9 @@ html.js .reveal.is-in{opacity:1;transform:none}
 .nav.is-scrolled,.nav.is-open{background:rgba(7,7,11,.78);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);border-bottom-color:var(--line)}
 .nav__inner{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}
 .brand{display:flex;align-items:center;gap:12px;flex-shrink:0}
-.brand img{width:46px;height:46px;transition:transform .35s var(--ease);will-change:transform}
-.brand:hover img,.brand:focus-visible img{transform:scale(1.16)}
-.brand__name{font-family:var(--head);font-weight:800;font-size:1.35rem;letter-spacing:.12em;text-transform:uppercase}
+.brand__mark{width:46px;height:46px;transition:transform .35s var(--ease);will-change:transform}
+.brand:hover .brand__mark,.brand:focus-visible .brand__mark{transform:scale(1.16)}
+.brand__word{display:block;height:26px;width:auto}
 .nav__links{display:flex;align-items:center;gap:clamp(6px,1.6vw,26px)}
 .nav__link{position:relative;font-family:var(--head);font-weight:700;font-size:1.1rem;letter-spacing:.09em;text-transform:uppercase;padding:8px 4px;color:#d9d9e4;transition:color .2s}
 .nav__link::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;border-radius:2px;background:var(--grad);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
@@ -105,7 +105,7 @@ html.js .reveal.is-in{opacity:1;transform:none}
   .nav__links{display:none}
   .burger{display:block}
 }
-@media (max-width:420px){ .brand__name{font-size:1.15rem;letter-spacing:.09em} }
+@media (max-width:420px){ .brand__word{height:21px} }
 
 /* 5 · Bausteine -------------------------------------------------------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 28px;border-radius:999px;border:0;cursor:pointer;font-family:var(--head);font-weight:800;font-size:1.15rem;letter-spacing:.08em;text-transform:uppercase;line-height:1;transition:transform .25s var(--ease),box-shadow .25s,background-position .5s,border-color .25s,background-color .25s;white-space:nowrap}
@@ -208,14 +208,13 @@ a.ref:hover::before,a.ref:focus-visible::before{opacity:1}
 .ref__name{hyphens:auto;overflow-wrap:break-word;font-family:var(--head);font-weight:800;font-size:1.6rem;line-height:1.05;text-transform:uppercase}
 .ref__go{margin-top:auto;padding-top:12px;font-family:var(--head);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.85rem;color:var(--muted);transition:color .3s,transform .3s var(--ease)}
 a.ref:hover .ref__go{color:#fff;transform:translateX(5px)}
-/* Startseite: dezent bunt – jede Karte mit eigenem Farbakzent (Türkis, Lila, Magenta im Wechsel) */
-.refs:not(.refs--contact) .ref{--acc:var(--c-cyan);background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 11%,var(--bg-2)),var(--bg-2) 78%)}
-.refs:not(.refs--contact) .ref:nth-child(3n+2){--acc:var(--c-purple)}
-.refs:not(.refs--contact) .ref:nth-child(3n){--acc:var(--c-magenta)}
-.refs:not(.refs--contact) .ref::before{height:4px;opacity:1}
-.refs:not(.refs--contact) .ref__place{color:var(--acc)}
-.refs:not(.refs--contact) .ref__go{color:color-mix(in srgb,var(--acc) 70%,#fff)}
-.refs:not(.refs--contact) a.ref:hover,.refs:not(.refs--contact) a.ref:focus-visible{border-color:var(--acc);box-shadow:0 18px 38px -26px var(--acc)}
+/* Startseite: schwarze Karten mit Verlaufsrahmen wie die Ringe im Logo */
+.refs:not(.refs--contact) .ref{background:var(--bg);border:0;min-height:150px;border-radius:20px;overflow:visible}
+.refs:not(.refs--contact) .ref::before,.refs:not(.refs--contact) .ref:nth-child(n)::before{inset:0;height:auto;border-radius:inherit;padding:1.5px;background:var(--grad);background-size:auto;background-position:0 0;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.75;pointer-events:none}
+.refs:not(.refs--contact) a.ref:hover,.refs:not(.refs--contact) a.ref:focus-visible{transform:translateY(-5px);background:radial-gradient(120% 100% at 50% 0%,rgba(117,101,170,.16),transparent 70%),var(--bg);box-shadow:0 22px 50px -28px rgba(117,101,170,.9)}
+.refs:not(.refs--contact) a.ref:hover::before,.refs:not(.refs--contact) a.ref:focus-visible::before{opacity:1}
+.refs:not(.refs--contact) .ref__go{color:var(--muted)}
+.refs:not(.refs--contact) a.ref:hover .ref__go{color:#fff}
 /* Kontaktseite: schlanke Zeilen statt großer Karten */
 .refs--contact{grid-template-columns:repeat(2,1fr);gap:8px}
 .refs--contact .ref{display:grid;grid-template-columns:1fr auto;grid-template-areas:"name go" "place go";column-gap:10px;row-gap:1px;align-items:center;min-height:0;padding:11px 14px 11px 18px;border-radius:12px}

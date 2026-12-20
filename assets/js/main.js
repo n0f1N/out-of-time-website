@@ -93,7 +93,7 @@
     $("#site-header").innerHTML = `
       <a class="skip" href="#main">Zum Inhalt springen</a>
       <header class="nav" id="nav"><div class="nav__inner container">
-        <a class="brand" href="index.html" aria-label="Out Of Time – zur Startseite"><img src="assets/img/logo-192.png" width="46" height="46" alt=""><span class="brand__name">Out Of Time</span></a>
+        <a class="brand" href="index.html" aria-label="Out Of Time – zur Startseite"><img class="brand__mark" src="assets/img/logo-192.png" width="46" height="46" alt=""><img class="brand__word" src="assets/img/wordmark.png" width="152" height="26" alt="Out Of Time"></a>
         <nav class="nav__links" aria-label="Hauptnavigation">${links}</nav>
         <button class="burger" id="burger" aria-expanded="false" aria-controls="mobilemenu" aria-label="Menü öffnen"><span></span><span></span><span></span></button>
       </div></header>
