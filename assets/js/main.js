@@ -382,10 +382,14 @@
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!form.reportValidity()) return;
-      const data = Object.fromEntries(new FormData(form));
-      if (data.website) return show(true, "Danke!"); // Spam-Falle (Honeypot)
-      delete data.website;
-      data.subject = `Website: ${sel.options[sel.selectedIndex].text}`;
+      const f = Object.fromEntries(new FormData(form));
+      if (f.website) return show(true, "Danke!"); // Spam-Falle (Honeypot)
+      const topic = sel.options[sel.selectedIndex].text;
+      const dd = f.date ? f.date.split("-").reverse().join(".") : "";
+      // Übersichtliche Mail: deutsche Beschriftungen, feste Reihenfolge, leere Felder weglassen
+      const data = { subject: `${topic} von ${f.name} – Out Of Time Website`, from_name: "Out Of Time Website", replyto: f.email };
+      [["Art der Anfrage", topic], ["Name", f.name], ["E-Mail", f.email], ["Veranstaltung", f.event], ["Wunschtermin", dd], ["Ort", f.place], ["Nachricht", f.message]]
+        .forEach(([k, v]) => { if (v && String(v).trim()) data[k] = String(v).trim(); });
       Object.assign(data, D.formExtra || {});
       btn.disabled = true; const label = btn.innerHTML; btn.textContent = "Wird gesendet …";
       try {
