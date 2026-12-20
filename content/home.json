@@ -1,9 +1,21 @@
 {
+  "slider": [
+    "/assets/img/uploads/dsc-0348.jpg",
+    "/assets/img/uploads/dsc-0226.jpg",
+    "/assets/img/uploads/dsc-0104-1.jpg",
+    "/assets/img/uploads/dsc-0595.jpg",
+    "/assets/img/uploads/dsc-0571-1.jpg",
+    "/assets/img/uploads/dsc-0147.jpg",
+    "/assets/img/uploads/dsc-0999.jpg",
+    "/assets/img/uploads/dsc-0555.jpg"
+  ],
   "songs": [
-    "The Killers",
     "Die Ärzte",
     "Linkin Park",
+    "The Killers",
     "Wolfgang Petry",
-    "Kraftklub"
+    "Kraftklub",
+    "ABBA",
+    "Bon Jovi"
   ]
 }
