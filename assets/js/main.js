@@ -445,4 +445,35 @@
   ({ home, band, auftritte, archiv, "archiv-detail": archivDetail, kontakt, socials }[page] || (() => {}))();
   $$(".ico[data-ico]").forEach((el) => (el.innerHTML = ICON[el.dataset.ico] || ""));
   reveal();
+
+  /* ---------- Impressum & Datenschutz (Texte kommen aus content/legal.json, Pflege im Admin) ---------- */
+  if (page === "legal") {
+    const box = $(".legal[data-legal]");
+    const ALLOWED = new Set(["H2", "H3", "H4", "P", "UL", "OL", "LI", "STRONG", "B", "EM", "I", "BR", "A", "HR", "BLOCKQUOTE"]);
+    const DROP = new Set(["SCRIPT", "STYLE", "IFRAME", "OBJECT", "EMBED", "FORM", "INPUT", "BUTTON", "LINK", "META", "SVG", "IMG"]);
+    const clean = (node) => {
+      [...node.childNodes].forEach((n) => {
+        if (n.nodeType === 3) return;
+        if (n.nodeType !== 1) { n.remove(); return; }
+        if (DROP.has(n.tagName)) { n.remove(); return; }
+        clean(n);
+        if (n.tagName === "H1") { const h = document.createElement("h2"); h.append(...n.childNodes); n.replaceWith(h); return; }
+        if (!ALLOWED.has(n.tagName)) { n.replaceWith(...n.childNodes); return; }
+        const href = n.tagName === "A" ? (n.getAttribute("href") || "").trim() : "";
+        [...n.attributes].forEach((a) => n.removeAttribute(a.name));
+        if (n.tagName === "A") {
+          if (/^(https?:|mailto:|tel:|#)/i.test(href)) { n.setAttribute("href", href); if (/^https?:/i.test(href)) { n.setAttribute("target", "_blank"); n.setAttribute("rel", "noopener noreferrer"); } }
+        }
+      });
+    };
+    try {
+      const L = await fetch("content/legal.json", { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error("legal"); return r.json(); });
+      const html = box && L[box.dataset.legal];
+      if (html && html.trim()) {
+        const doc = new DOMParser().parseFromString(html, "text/html");
+        clean(doc.body);
+        box.innerHTML = doc.body.innerHTML;
+      }
+    } catch (e) { /* Fallback: der feste Text in der HTML-Datei bleibt stehen */ }
+  }
 })();
