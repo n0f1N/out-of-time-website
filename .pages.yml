@@ -214,6 +214,27 @@ content:
               maxsize: 3MB
 
   # ---------------------------------------------------------
+  - name: legal
+    label: Impressum & Datenschutz
+    type: file
+    path: content/legal.json
+    format: json
+    fields:
+      - name: impressum
+        label: Impressum
+        type: rich-text
+        description: "Text aus dem Generator hier einfügen. Überschriften, Absätze, Listen und Links bleiben erhalten."
+        options:
+          format: html
+          media: false
+      - name: datenschutz
+        label: Datenschutzerklärung
+        type: rich-text
+        description: "Text aus dem Generator hier einfügen. Überschriften, Absätze, Listen und Links bleiben erhalten."
+        options:
+          format: html
+          media: false
+
   - name: settings
     label: Einstellungen
     type: file
@@ -253,5 +274,4 @@ content:
           - name: facebook
             label: Facebook-Link
             type: string
-
 
