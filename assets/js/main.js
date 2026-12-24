@@ -493,13 +493,21 @@
           await new Promise((r) => setTimeout(r, 900));
           show(true, "Testmodus: Dein Formular funktioniert, es wurde aber nichts gesendet. Sobald ein Formular-Dienst eingetragen ist, landen die Nachrichten direkt in unserem Postfach.");
         } else {
-          const r = await fetch(D.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) });
-          if (!r.ok) throw new Error(r.status);
+          let opt = { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) };
+          if (/^https:\/\/([a-z0-9-]+\.)*formdall\.de\//i.test(D.formEndpoint)) {
+            // Formdall (Deutschland): einfache Feldnamen, damit Platzhalter wie {{name}} im Betreff funktionieren
+            const fd = new FormData();
+            [["anfrage", topic], ["name", f.name], ["email", f.email], ["veranstaltung", f.event], ["wunschtermin", dd], ["ort", f.place], ["nachricht", f.message]]
+              .forEach(([k, v]) => { if (v && String(v).trim()) fd.append(k, String(v).trim()); });
+            opt = { method: "POST", headers: { Accept: "application/json" }, body: fd };
+          }
+          const r = await fetch(D.formEndpoint.trim(), opt);
+          if (!r.ok) { console.warn("Formular-Dienst:", r.status, await r.text().catch(() => "")); throw r.status; }
           show(true, t("meldungen.ok", "Danke dir! Deine Nachricht ist bei uns angekommen – wir melden uns so schnell wie möglich."));
           form.reset(); upd();
         }
       } catch (err) {
-        show(false, t("meldungen.fehler", "Das hat leider nicht geklappt. Bitte versuch es später nochmal oder schreib uns auf Instagram (@out.of.time.band)."));
+        show(false, t("meldungen.fehler", "Das hat leider nicht geklappt. Bitte versuch es später nochmal oder schreib uns auf Instagram (@out.of.time.band).") + (err === 400 || err === 422 ? " Prüf bitte auch deine E-Mail-Adresse." : ""));
       } finally { btn.disabled = false; btn.innerHTML = label; }
     });
   }
