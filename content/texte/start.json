@@ -2,7 +2,7 @@
   "hero": {
     "zeile1": "Wir spielen,",
     "zeile2": "was ihr feiert.",
-    "text": "Rock- und Pop-Cover im eigenen rockigen Stil – von Partyhits bis zu echten Rockklassikern. Mindestens drei Stunden Programm, null Stillstand.",
+    "text": "Rock- und Pop-Cover in unserem eigenen rockigen Stil – von Partyhits bis zu echten Klassikern. Mindestens drei Stunden Programm, null Stillstand.",
     "knopf1": "Band anfragen",
     "knopf2": "Nächste Auftritte"
   },
@@ -12,21 +12,21 @@
     "karten": [
       {
         "titel": "3+ Stunden Programm",
-        "text": "Wir spielen mindestens drei Stunden am Stück – genug Zeit für Partyhits, Mitsing-Momente und echte Rockklassiker."
+        "text": "Wir spielen bis zu 3+ Stunden – genug Zeit für Partyhits, Mitsing-Momente und echte Klassiker."
       },
       {
-        "titel": "Rock & Pop – unser Stil",
-        "text": "Bekannte Songs, aber nicht Note für Note nachgespielt: Wir packen sie in unseren eigenen, rockigen Sound."
+        "titel": "Rock & Pop – in unserem Stil",
+        "text": "Bekannte Songs, aber nicht einfach nachgespielt: Wir packen sie in unseren eigenen, rockigen Sound."
       },
       {
         "titel": "Publikum im Mittelpunkt",
-        "text": "Bei uns steht ihr mit auf der Bühne. Interaktion und eine energiegeladene Live-Show gehören zu jedem Auftritt."
+        "text": "Ihr seid das wichtigste für uns. Interaktion und eine energiegeladene Live-Show gehören zu jedem Auftritt."
       }
     ]
   },
   "fotos": {
     "klein": "Live-Eindrücke",
-    "titel": "So sieht's aus, wenn's laut wird"
+    "titel": "So sieht's aus, wenn wir auf der Bühne stehen"
   },
   "naechster": {
     "klein": "Live erleben",
@@ -35,18 +35,18 @@
     "stunden": "Stunden",
     "minuten": "Minuten",
     "sekunden": "Sekunden",
-    "heute": "Heute live – kommt vorbei! 🤘",
+    "heute": "Heute live – kommt vorbei!",
     "alle": "Alle Termine",
     "kalender": "In Kalender speichern",
     "infos": "Infos zur Veranstaltung",
     "leerTitel": "Gerade steht noch nichts fest",
-    "leerText": "Schau bald wieder vorbei oder frag uns direkt an – wir freuen uns auf euren Anlass.",
+    "leerText": "Schau bald wieder vorbei oder frag uns direkt an – wir freuen uns auf eure Anfrage.",
     "leerKnopf": "Band anfragen"
   },
   "songs": {
-    "klein": "Auszug aus dem Programm",
+    "klein": "Auszug aus der Setlist",
     "titel": "Das spielen wir",
-    "text": "Unser Ziel: alles spielen, was die Leute feiern und mitsingen können. Hier ein kleiner Vorgeschmack – die ganze Setlist gibt's live.",
+    "text": "Unser Ziel: alles spielen, was ihr feiert und mitsingen könnt.\nHier ein paar Beispiele – die ganze Setlist gibt's live.",
     "mehr": "… und viele mehr"
   },
   "refs": {
@@ -54,12 +54,12 @@
     "titel": "Hier standen wir schon"
   },
   "videos": {
-    "klein": "In Bewegung",
+    "klein": "In unserem Element",
     "titel": "Live in Aktion"
   },
   "anfrage": {
-    "klein": "Euer nächstes Fest",
-    "titel": "Livemusik, die hängen bleibt?",
+    "klein": "Eure nächste Veranstaltung",
+    "titel": "Livemusik, die hängen bleibt",
     "text": "Stadtfest, Weinfest, Firmenfeier oder Party: Schreibt uns, worum es geht – wir melden uns schnell zurück.",
     "knopf": "Jetzt anfragen"
   },
