@@ -142,6 +142,8 @@
           <div><h4>${esc(t("footer.folgen", "Folgen"))}</h4><ul>
             <li><a href="${esc(D.band.instagram)}" target="_blank" rel="noopener">${esc(t("footer.instagram", "Instagram"))}</a></li>
             <li><a href="${esc(D.band.facebook)}" target="_blank" rel="noopener">${esc(t("footer.facebook", "Facebook"))}</a></li>
+          </ul></div>
+          <div><h4>${esc(t("footer.recht", "Rechtliches"))}</h4><ul>
             <li><a href="impressum.html">${esc(t("footer.impressum", "Impressum"))}</a></li><li><a href="datenschutz.html">${esc(t("footer.datenschutz", "Datenschutz"))}</a></li>
           </ul></div>
         </div>
@@ -477,11 +479,13 @@
         } catch (e) { /* ungültiger Link */ }
       }));
     }
+    // Instagram: ganzer Link oder nur der Name (@name) möglich
+    const insta = (v) => { const s = String(v).trim(); return /^https?:\/\//i.test(s) ? s : /instagram\.com/i.test(s) ? "https://" + s.replace(/^\/+/, "") : `https://www.instagram.com/${encodeURIComponent(s.replace(/^@/, ""))}/`; };
     $("#friends").innerHTML = D.friends.map((f, i) => `
       <div class="friend gborder">
         <div class="friend__img">${f.bild ? `<img class="photo" src="${esc(f.bild)}" alt="${esc(f.name)}" loading="lazy">` : phBox(i + 2, "Foto", "", "border-radius:50%")}</div>
         <div><h3>${esc(f.name)}</h3><p>${ml(f.text)}</p></div>
-        ${f.url ? `<a class="btn btn--ghost" href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.label || "Website")} ${ICON.arrow}</a>` : `<span class="badge">${esc(t("freunde.bald", "Link folgt"))}</span>`}
+        <div class="friend__links">${f.url ? `<a class="btn btn--ghost" href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.label || "Zur Website")} ${ICON.arrow}</a>` : ""}${f.insta ? `<a class="btn btn--ghost" href="${esc(insta(f.insta))}" target="_blank" rel="noopener">${ICON.instagram} ${esc(t("freunde.insta", "Zu Instagram"))}</a>` : ""}${f.url || f.insta ? "" : `<span class="badge">${esc(t("freunde.bald", "Link folgt"))}</span>`}</div>
       </div>`).join("");
   }
 
