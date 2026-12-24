@@ -59,10 +59,6 @@
   const path = (p) => String(p || "").replace(/^\/+/, ""); // "/assets/…" -> "assets/…"
   const pic = (p) => (typeof p === "string" ? { src: path(p), alt: "" } : { src: path(p && p.src), alt: (p && p.alt) || "" });
   const placeholders = (n) => Array.from({ length: n }, () => ({ src: "", alt: "Foto folgt" }));
-  D.reactionTypes = [
-    { key: "rock", emoji: "🤘", label: t("reaktionen.rock", "Rock on") }, { key: "fire", emoji: "🔥", label: t("reaktionen.fire", "Mega") },
-    { key: "love", emoji: "❤️", label: t("reaktionen.love", "Love") }, { key: "haha", emoji: "😂", label: t("reaktionen.haha", "Haha") }, { key: "clap", emoji: "🙌", label: t("reaktionen.clap", "Applaus") },
-  ];
   D.formExtra = D.formKey ? { access_key: D.formKey } : {};
   // Datum und Uhrzeit: "uhrzeit" ist freiwillig. Alte Einträge (Datum mit Uhrzeit in einem Feld) funktionieren weiter.
   const zeit = (g) => {
@@ -385,21 +381,6 @@
     });
   }
 
-  function reactionsBlock(g) {
-    const key = `oot_react_${g.id}`;
-    let mine = ""; try { mine = localStorage.getItem(key) || ""; } catch (e) {}
-    const base = g.reactions || {}, box = $("#reactions");
-    const draw = () => (box.innerHTML = D.reactionTypes.map((r) =>
-      `<button class="react" type="button" data-k="${r.key}" aria-pressed="${mine === r.key}" aria-label="${esc(r.label)}" title="${esc(r.label)}"><span class="em">${r.emoji}</span><span class="n">${(base[r.key] || 0) + (mine === r.key ? 1 : 0)}</span></button>`).join(""));
-    draw();
-    box.addEventListener("click", (e) => {
-      const b = e.target.closest(".react"); if (!b) return;
-      mine = mine === b.dataset.k ? "" : b.dataset.k;
-      try { localStorage.setItem(key, mine); } catch (err) {}
-      draw();
-    });
-  }
-
   function lightbox(photos) {
     const real = photos.map((p, i) => ({ ...p, i })).filter((p) => p.src);
     if (!real.length) return;
@@ -441,18 +422,12 @@
           <div class="grid-2" id="vids" style="margin-bottom:48px">${videos.map(videoEl).join("")}</div>` : ""}
         ${photos.length ? `<h2 style="font-size:2rem;margin-bottom:18px">${esc(t("detail.fotos", "Fotos"))}</h2>
           <div class="gallery" id="gallery">${photos.map((p, i) => `<button type="button" class="gallery__item"${p.src ? ` data-src="1" data-i="${i}" aria-label="Foto ${i + 1} vergrößern"` : ' tabindex="-1" aria-label="Foto-Platzhalter"'}>${photoEl(p, i)}</button>`).join("")}</div>` : ""}
-        <div class="card" style="margin-top:56px">
-          <h2 style="font-size:2rem;margin-bottom:6px">${esc(t("reaktionen.titel", "Wie war's?"))}</h2>
-          <p class="muted" style="margin-bottom:18px">${ml(topt("reaktionen.text", "Gib dem Auftritt eine Reaktion – einmal tippen, nochmal tippen zum Zurücknehmen."))}</p>
-          <div class="reactions" id="reactions" role="group" aria-label="Reaktionen"></div>
-          <p class="note">${ml(topt("reaktionen.hinweis", "Hinweis: Reaktionen werden vorerst nur in deinem Browser gespeichert."))}</p>
-        </div>
         <div class="pager" style="margin-top:40px">
           ${prev ? `<a class="btn btn--ghost" href="archiv-auftritt.html?id=${encodeURIComponent(prev.id)}">← ${esc(prev.title)}</a>` : "<span></span>"}
           ${next ? `<a class="btn btn--ghost" href="archiv-auftritt.html?id=${encodeURIComponent(next.id)}">${esc(next.title)} →</a>` : "<span></span>"}
         </div>
       </div></section>`;
-    bindVideos(root); reactionsBlock(g); lightbox(photos);
+    bindVideos(root); lightbox(photos);
   }
 
   /* ---------- Kontakt ---------- */

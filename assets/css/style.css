@@ -345,14 +345,6 @@ a.gig:hover,.gig:hover{transform:translateX(4px);border-color:var(--line-strong)
 .lightbox button{position:absolute;border:0;background:rgba(255,255,255,.1);color:#fff;width:48px;height:48px;border-radius:50%;font-size:1.5rem;cursor:pointer}
 .lightbox .lb-close{top:18px;right:18px}.lightbox .lb-prev{left:18px;top:50%}.lightbox .lb-next{right:18px;top:50%}
 
-.reactions{display:flex;flex-wrap:wrap;gap:10px}
-.react{display:inline-flex;align-items:center;gap:9px;cursor:pointer;padding:10px 18px;border-radius:99px;border:1px solid var(--line-strong);background:rgba(255,255,255,.04);transition:transform .25s var(--ease),background .2s,border-color .2s}
-.react:hover{transform:translateY(-3px) scale(1.05);background:rgba(255,255,255,.09)}
-.react .em{font-size:1.5rem;line-height:1}
-.react .n{font-family:var(--head);font-weight:800;font-size:1.25rem;font-variant-numeric:tabular-nums}
-.react[aria-pressed="true"]{border-color:transparent;background:linear-gradient(var(--bg-3),var(--bg-3)) padding-box,var(--grad) border-box;border:1.5px solid transparent;box-shadow:0 8px 24px -10px rgba(230,0,126,.6)}
-.react[aria-pressed="true"] .em{animation:pop .45s var(--ease)}
-@keyframes pop{40%{transform:scale(1.5) rotate(-8deg)}}
 .note{font-size:.9rem;color:var(--muted);margin-top:12px}
 .pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
