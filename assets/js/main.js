@@ -30,7 +30,7 @@
 
   /* ---------- Feste Texte ---------- */
   const val = (k) => { const v = k.split(".").reduce((o, x) => (o == null ? o : o[x]), T); return typeof v === "string" && !v.trim() ? undefined : v; };
-  const loaded = (k) => (/^(menue|footer|rueckblick\.)/.test(k) ? okAllg : okSeite);
+  const loaded = (k) => (/^(menue|footer|youtube|rueckblick\.)/.test(k) ? okAllg : okSeite);
   const t = (k, std) => { const v = val(k); return typeof v === "string" ? v : std; };       // Pflichttext: leer = Standardtext
   const topt = (k, std) => { const v = val(k); return typeof v === "string" ? v : loaded(k) ? "" : std; }; // freiwillig: leer = weg
   const tlist = (k, std) => { const v = val(k); return Array.isArray(v) ? v : loaded(k) ? [] : std; };
@@ -64,8 +64,16 @@
     { key: "love", emoji: "❤️", label: t("reaktionen.love", "Love") }, { key: "haha", emoji: "😂", label: t("reaktionen.haha", "Haha") }, { key: "clap", emoji: "🙌", label: t("reaktionen.clap", "Applaus") },
   ];
   D.formExtra = D.formKey ? { access_key: D.formKey } : {};
+  // Datum und Uhrzeit: "uhrzeit" ist freiwillig. Alte Einträge (Datum mit Uhrzeit in einem Feld) funktionieren weiter.
+  const zeit = (g) => {
+    const tag = String(g.start || "").slice(0, 10), alt = String(g.start || "").slice(11, 16), txt = String(g.uhrzeit || "").trim();
+    const m = txt.match(/^(\d{1,2})(?:[:.](\d{2}))?\s*(?:uhr)?$/i);
+    const hm = m && +m[1] < 24 && +(m[2] || 0) < 60 ? `${m[1].padStart(2, "0")}:${m[2] || "00"}` : !txt && alt && alt !== "00:00" ? alt : "";
+    return { start: `${tag}T${hm || "00:00"}`, hatZeit: !!hm, zeitText: hm ? `${hm} Uhr` : txt };
+  };
   D.gigs = (D.gigs || []).map((g) => ({
     ...g,
+    ...zeit(g),
     id: g.id || `${slug(g.title)}-${String(g.start).slice(0, 10)}`,
     photos: g.photos && g.photos.length ? g.photos.map(pic) : D.testMode ? placeholders(6) : [],
     videos: g.videos && g.videos.length ? g.videos : D.testMode ? [{ youtube: "", title: "Video folgt" }] : [],
@@ -99,8 +107,7 @@
   const dt = (iso) => new Date(iso);
   const LONG = { weekday: "long", day: "numeric", month: "long", year: "numeric" };
   const fmt = (iso, o) => dt(iso).toLocaleDateString("de-DE", o);
-  const time = (iso) => dt(iso).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }) + " Uhr";
-  const isUpcoming = (g) => dt(g.start).getTime() + 6 * 3600e3 > Date.now();
+  const isUpcoming = (g) => dt(g.start).getTime() + (g.hatZeit ? 6 : 24) * 3600e3 > Date.now();
   const upcoming = () => D.gigs.filter(isUpcoming).sort((a, b) => dt(a.start) - dt(b.start));
   const past = () => D.gigs.filter((g) => !isUpcoming(g)).sort((a, b) => dt(b.start) - dt(a.start));
   const pad = (n) => String(n).padStart(2, "0");
@@ -133,6 +140,7 @@
       </div></header>
       <nav class="mobilemenu" id="mobilemenu" aria-label="Hauptnavigation mobil">${mlinks}<div class="mobilemenu__foot">${ml(topt("menue.mobil", "Rock & Pop live – aus Wittlich."))}</div></nav>`;
 
+    const yt = (D.socials || []).find((s) => s.key === "youtube" && s.url)?.url; // Link kommt aus „Socials & Freunde“
     const foot = NAV.filter((n) => !n.cta).concat([{ href: "kontakt.html", label: t("footer.kontakt", "Kontakt & Booking") }]).map((n) => `<li><a href="${n.href}">${esc(n.label)}</a></li>`).join("");
     $("#site-footer").innerHTML = `
       <footer class="footer"><div class="container">
@@ -142,6 +150,7 @@
           <div><h4>${esc(t("footer.folgen", "Folgen"))}</h4><ul>
             <li><a href="${esc(D.band.instagram)}" target="_blank" rel="noopener">${esc(t("footer.instagram", "Instagram"))}</a></li>
             <li><a href="${esc(D.band.facebook)}" target="_blank" rel="noopener">${esc(t("footer.facebook", "Facebook"))}</a></li>
+            ${yt ? `<li><a href="${esc(yt)}" target="_blank" rel="noopener">${esc(t("footer.youtube", "YouTube"))}</a></li>` : ""}
           </ul></div>
           <div><h4>${esc(t("footer.recht", "Rechtliches"))}</h4><ul>
             <li><a href="impressum.html">${esc(t("footer.impressum", "Impressum"))}</a></li><li><a href="datenschutz.html">${esc(t("footer.datenschutz", "Datenschutz"))}</a></li>
@@ -182,7 +191,7 @@
     const s = dt(g.start), e = new Date(s.getTime() + 4 * 3600e3);
     const t = (x) => String(x).replace(/([,;\\])/g, "\\$1").replace(/\n/g, "\\n");
     const stamp = new Date().toISOString().replace(/[-:]|\.\d{3}/g, "");
-    const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Out Of Time//Website//DE", "BEGIN:VEVENT", `UID:${g.id}@out-of-time`, `DTSTAMP:${stamp}`, `DTSTART:${f(s)}`, `DTEND:${f(e)}`, `SUMMARY:${t("Out Of Time live: " + g.title)}`, `LOCATION:${t(g.ort)}`, "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+    const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Out Of Time//Website//DE", "BEGIN:VEVENT", `UID:${g.id}@out-of-time`, `DTSTAMP:${stamp}`, ...(g.hatZeit ? [`DTSTART:${f(s)}`, `DTEND:${f(e)}`] : [`DTSTART;VALUE=DATE:${f(s).slice(0, 8)}`, `DTEND;VALUE=DATE:${f(new Date(s.getFullYear(), s.getMonth(), s.getDate() + 1)).slice(0, 8)}`]), `SUMMARY:${t("Out Of Time live: " + g.title)}`, `LOCATION:${t(g.ort)}`, "END:VEVENT", "END:VCALENDAR"].join("\r\n");
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
     a.download = `out-of-time-${g.id}.ics`;
@@ -199,7 +208,7 @@
     box.innerHTML = `
       <div class="next__top"><div>
         <h3 class="next__name">${esc(g.title)}</h3>
-        <div class="next__meta"><span>${ICON.cal}${fmt(g.start, LONG)} · ${time(g.start)}</span><span>${ICON.pin}${esc(g.ort)}</span><span>${ICON.mic}${esc(g.art)}</span></div>
+        <div class="next__meta"><span>${ICON.cal}${fmt(g.start, LONG)}${g.zeitText ? ` · ${esc(g.zeitText)}` : ""}</span><span>${ICON.pin}${esc(g.ort)}</span><span>${ICON.mic}${esc(g.art)}</span></div>
       </div></div>
       <div class="cd" id="cd" role="timer" aria-label="Countdown bis zum nächsten Auftritt">
         ${["Tage", "Stunden", "Minuten", "Sekunden"].map((l) => `<div class="cd__box"><span class="cd__num" data-u="${l}">00</span><span class="cd__label">${esc(t("naechster." + l.toLowerCase(), l))}</span></div>`).join("")}
@@ -236,12 +245,14 @@
     if (page === "home" && sec) sec.hidden = !refs.length;
   }
 
-  function videoEl(v, i) {
+  function videoEl(v) {
+    const cover = `<div class="video__cover"></div><img class="video__logo" src="assets/img/logo-192.png" width="44" height="44" alt="" loading="lazy">`;
     if (v.youtube) {
-      return `<div class="video" data-yt="${esc(v.youtube)}"><div class="ph" style="position:absolute;inset:0;--px:${(i * 37) % 60 + 10}%"></div>
-        <button class="video__play" type="button" aria-label="Video abspielen: ${esc(v.title)}"><i>${ICON.play}</i></button><span class="video__cap">${esc(v.title)}</span></div>`;
+      const hint = t("youtube.hinweis", "Beim Abspielen werden Daten an YouTube übertragen.");
+      return `<div class="video" data-yt="${esc(v.youtube)}">${cover}
+        <button class="video__play" type="button" aria-label="Video abspielen: ${esc(v.title)}. ${esc(hint)}"><i>${ICON.play}</i></button><span class="video__cap">${esc(v.title)}<small>${esc(hint)}</small></span></div>`;
     }
-    return `<div class="video">${phBox(i + 3, "Video-Platzhalter", esc(v.title), "position:absolute;inset:0")}</div>`;
+    return `<div class="video">${cover}<span class="ph__tag video__tag">Video-Platzhalter</span><span class="video__cap">${esc(v.title)}</span></div>`;
   }
   function bindVideos(root = document) {
     $$(".video[data-yt]", root).forEach((box) => {
@@ -249,6 +260,45 @@
         box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(box.dataset.yt)}?autoplay=1&rel=0" title="Video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>`;
       });
     });
+  }
+
+  /* Laufband: läuft von allein von rechts nach links, lässt sich mit Finger, Maus, Trackpad und Pfeiltasten schieben */
+  function laufband(m, anzahl) {
+    const track = $(".marquee__track", m), first = $(".marquee__set", m);
+    const ruhig = matchMedia("(prefers-reduced-motion:reduce)").matches;
+    let w = 0, x = 0, v = 0, drag = null, hover = false, fokus = false, sichtbar = true, last = 0, laeuft = false;
+    const messen = () => {
+      w = first.getBoundingClientRect().width;
+      while (w && track.children.length < Math.ceil(m.clientWidth / w) + 1) { const c = first.cloneNode(true); c.setAttribute("aria-hidden", "true"); track.appendChild(c); }
+    };
+    const setzen = () => { if (w) x = ((x % w) + w) % w; track.style.transform = `translate3d(${-x}px,0,0)`; };
+    const auto = () => (ruhig || hover || fokus || !w ? 0 : w / (anzahl * 8000)); // Pixel pro Millisekunde
+    const schritt = (now) => {
+      if (!sichtbar) { laeuft = false; return; }
+      const d = Math.min(now - last, 50); last = now;
+      if (!drag) { const ziel = auto(); v = ziel + (v - ziel) * Math.exp(-d / 420); if (Math.abs(v) > 0.001) { x += v * d; setzen(); } }
+      requestAnimationFrame(schritt);
+    };
+    const start = () => { if (!laeuft) { laeuft = true; last = performance.now(); requestAnimationFrame(schritt); } };
+    m.tabIndex = 0;
+    $$("img", m).forEach((i) => (i.draggable = false));
+    m.addEventListener("pointerdown", (e) => { if (e.button) return; drag = { id: e.pointerId, px: e.clientX, t: e.timeStamp }; v = 0; try { m.setPointerCapture(e.pointerId); } catch (err) {} m.classList.add("is-drag"); });
+    m.addEventListener("pointermove", (e) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const dx = drag.px - e.clientX, dT = Math.max(e.timeStamp - drag.t, 1);
+      if (dx) { x += dx; v = 0.6 * v + 0.4 * (dx / dT); setzen(); }
+      drag.px = e.clientX; drag.t = e.timeStamp;
+    });
+    const ende = (e) => { if (!drag || e.pointerId !== drag.id) return; if (e.timeStamp - drag.t > 90) v = 0; v = Math.max(-4, Math.min(4, v)); drag = null; m.classList.remove("is-drag"); };
+    m.addEventListener("pointerup", ende); m.addEventListener("pointercancel", ende);
+    m.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") hover = true; });
+    m.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") hover = false; });
+    m.addEventListener("wheel", (e) => { const dx = e.shiftKey && !e.deltaX ? e.deltaY : e.deltaX; if (Math.abs(dx) > Math.abs(e.shiftKey ? 0 : e.deltaY)) { e.preventDefault(); x += dx; v = 0; setzen(); } }, { passive: false });
+    m.addEventListener("keydown", (e) => { const r = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (r) { e.preventDefault(); v = r * 1.1; } });
+    m.addEventListener("focus", () => (fokus = m.matches(":focus-visible"))); m.addEventListener("blur", () => (fokus = false));
+    addEventListener("resize", () => { messen(); setzen(); });
+    if ("IntersectionObserver" in window) new IntersectionObserver(([z]) => { sichtbar = z.isIntersecting; if (sichtbar) { messen(); start(); } }).observe(m);
+    messen(); start();
   }
 
   function home() {
@@ -260,9 +310,9 @@
     renderNext($("#next"));
     const set = D.slider.map((p, i) => `<div class="marquee__item">${photoEl(p, i)}</div>`).join("");
     const m = $("#marquee");
-    m.style.setProperty("--dur", `${D.slider.length * 8}s`);
     m.closest("section").hidden = !D.slider.length;
     m.innerHTML = `<div class="marquee__track"><div class="marquee__set">${set}</div><div class="marquee__set" aria-hidden="true">${set}</div></div>`;
+    if (D.slider.length) laufband(m, D.slider.length);
     $("#songs").innerHTML = D.songs.map((s) => `<li class="chip">${esc(s)}</li>`).join("") + (topt("songs.mehr", "… und viele mehr") ? `<li class="chip chip--more">${esc(topt("songs.mehr", "… und viele mehr"))}</li>` : "");
     renderRefs($("#refs"));
     $("#videos").closest("section").hidden = !D.homeVideos.length;
@@ -302,7 +352,7 @@
     const inner = `
       <div class="gig__date"><span class="gig__day">${d.getDate()}</span><span class="gig__mon">${d.toLocaleDateString("de-DE", { month: "short" }).replace(".", "")}</span><span class="gig__yr">${d.getFullYear()}</span></div>
       <div><h3 class="gig__title">${esc(g.title)}</h3>
-        <div class="gig__meta"><span>${ICON.clock}${time(g.start)}</span><span>${ICON.pin}${esc(g.ort)}</span></div></div>
+        <div class="gig__meta">${g.zeitText ? `<span>${ICON.clock}${esc(g.zeitText)}</span>` : ""}<span>${ICON.pin}${esc(g.ort)}</span></div></div>
       <span class="badge">${esc(g.art)}</span>`;
     if (isPast) return `<a class="gig gig--past" href="archiv-auftritt.html?id=${encodeURIComponent(g.id)}">${inner}</a>`;
     return g.link ? `<a class="gig" href="${esc(g.link)}" target="_blank" rel="noopener">${inner}</a>` : `<article class="gig">${inner}</article>`;
