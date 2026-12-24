@@ -7,10 +7,17 @@
 (async () => {
   "use strict";
   const FILES = ["settings", "gigs", "members", "home", "socials"];
-  let D;
+  let D, T = {};
+  // Feste Texte: content/texte/allgemein.json + eine Datei pro Seite. Fehlt eine Datei, gelten die Standardtexte im Code.
+  const TEXTE = { home: "start", band: "band", auftritte: "auftritte", archiv: "archiv", "archiv-detail": "archiv", kontakt: "kontakt", socials: "socials", legal: "rechtliches" }[document.body.dataset.page];
+  const loadTexte = (n) => fetch(`content/texte/${n}.json`, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  const texte = Promise.all([loadTexte("allgemein"), TEXTE ? loadTexte(TEXTE) : null]);
+  let okAllg = false, okSeite = false;
   try {
     const parts = await Promise.all(FILES.map((f) => fetch(`content/${f}.json`, { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error(f); return r.json(); })));
     D = Object.assign({}, ...parts);
+    const [ta, ts] = await texte;
+    okAllg = !!ta; okSeite = !!ts; T = { ...(ts || {}), ...(ta || {}) };
   } catch (e) {
     document.body.innerHTML = '<div style="font-family:system-ui,sans-serif;max-width:560px;margin:15vh auto;padding:24px;color:#eee"><h1>Inhalte konnten nicht geladen werden</h1><p>Wenn du die Seite per Doppelklick auf index.html geöffnet hast: Das geht seit dem Admin-Umbau nicht mehr, weil Browser das Laden von Dateien direkt vom Rechner blockieren. Öffne die Seite online oder starte lokal einen kleinen Server (siehe ANLEITUNG-ADMIN.txt).</p></div>';
     return;
@@ -18,7 +25,34 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const ml = (s) => esc(String(s ?? "").trim()).replace(/\r?\n/g, "<br>"); // Zeilenumbrüche übernehmen
   const page = document.body.dataset.page;
+
+  /* ---------- Feste Texte ---------- */
+  const val = (k) => { const v = k.split(".").reduce((o, x) => (o == null ? o : o[x]), T); return typeof v === "string" && !v.trim() ? undefined : v; };
+  const loaded = (k) => (/^(menue|footer|rueckblick\.)/.test(k) ? okAllg : okSeite);
+  const t = (k, std) => { const v = val(k); return typeof v === "string" ? v : std; };       // Pflichttext: leer = Standardtext
+  const topt = (k, std) => { const v = val(k); return typeof v === "string" ? v : loaded(k) ? "" : std; }; // freiwillig: leer = weg
+  const tlist = (k, std) => { const v = val(k); return Array.isArray(v) ? v : loaded(k) ? [] : std; };
+  function applyTexte() {
+    $$("[data-t]").forEach((el) => {
+      const v = val(el.dataset.t);
+      if (typeof v === "string") el.innerHTML = ml(v);
+      else if (el.hasAttribute("data-opt") && loaded(el.dataset.t)) el.remove();
+    });
+    $$("[data-tp]").forEach((el) => (el.placeholder = topt(el.dataset.tp, el.placeholder)));
+    const grp = page === "legal" ? $(".legal[data-legal]")?.dataset.legal : "tab";
+    if (page !== "archiv-detail") {
+      document.title = t(page === "legal" ? `${grp}.tab` : "tab.titel", document.title);
+      const md = $('meta[name="description"]'); if (md) md.content = t("tab.beschreibung", md.content);
+    }
+    const fakten = $("#fakten");
+    if (fakten && okSeite) {
+      const l = tlist(page === "kontakt" ? "infos.fakten" : "fakten.liste", []);
+      if (!l.length) fakten.remove();
+      else fakten.innerHTML = l.map((x) => (page === "kontakt" ? `<span><b>${esc(x.gross)}</b> ${esc(x.klein)}</span>` : `<div class="fact"><b>${esc(x.gross)}</b><span>${esc(x.klein)}</span></div>`)).join("");
+    }
+  }
 
   /* ---------- Inhalte aufbereiten ---------- */
   const slug = (t) => String(t).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/ß/g, "ss").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -26,8 +60,8 @@
   const pic = (p) => (typeof p === "string" ? { src: path(p), alt: "" } : { src: path(p && p.src), alt: (p && p.alt) || "" });
   const placeholders = (n) => Array.from({ length: n }, () => ({ src: "", alt: "Foto folgt" }));
   D.reactionTypes = [
-    { key: "rock", emoji: "🤘", label: "Rock on" }, { key: "fire", emoji: "🔥", label: "Mega" },
-    { key: "love", emoji: "❤️", label: "Love" }, { key: "haha", emoji: "😂", label: "Haha" }, { key: "clap", emoji: "🙌", label: "Applaus" },
+    { key: "rock", emoji: "🤘", label: t("reaktionen.rock", "Rock on") }, { key: "fire", emoji: "🔥", label: t("reaktionen.fire", "Mega") },
+    { key: "love", emoji: "❤️", label: t("reaktionen.love", "Love") }, { key: "haha", emoji: "😂", label: t("reaktionen.haha", "Haha") }, { key: "clap", emoji: "🙌", label: t("reaktionen.clap", "Applaus") },
   ];
   D.formExtra = D.formKey ? { access_key: D.formKey } : {};
   D.gigs = (D.gigs || []).map((g) => ({
@@ -78,18 +112,18 @@
 
   /* ---------- Navigation & Footer ---------- */
   const NAV = [
-    { href: "index.html", label: "Start", page: "home" },
-    { href: "band.html", label: "Band", page: "band" },
-    { href: "auftritte.html", label: "Auftritte", page: "auftritte" },
-    { href: "archiv.html", label: "Archiv", page: ["archiv", "archiv-detail"] },
-    { href: "socials.html", label: "Socials", page: "socials" },
-    { href: "kontakt.html", label: "Kontakt", page: "kontakt", cta: true },
+    { href: "index.html", label: t("menue.start", "Start"), page: "home" },
+    { href: "band.html", label: t("menue.band", "Band"), page: "band" },
+    { href: "auftritte.html", label: t("menue.auftritte", "Auftritte"), page: "auftritte" },
+    { href: "archiv.html", label: t("menue.archiv", "Archiv"), page: ["archiv", "archiv-detail"] },
+    { href: "socials.html", label: t("menue.socials", "Socials"), page: "socials" },
+    { href: "kontakt.html", label: t("menue.kontakt", "Kontakt"), page: "kontakt", cta: true },
   ];
   const isCur = (n) => [].concat(n.page).includes(page);
 
   function layout() {
-    const links = NAV.map((n) => `<a class="nav__link${n.cta ? " nav__cta" : ""}" href="${n.href}"${isCur(n) ? ' aria-current="page"' : ""}>${n.label}</a>`).join("");
-    const mlinks = NAV.map((n) => `<a href="${n.href}"${isCur(n) ? ' aria-current="page"' : ""}>${n.label}</a>`).join("");
+    const links = NAV.map((n) => `<a class="nav__link${n.cta ? " nav__cta" : ""}" href="${n.href}"${isCur(n) ? ' aria-current="page"' : ""}>${esc(n.label)}</a>`).join("");
+    const mlinks = NAV.map((n) => `<a href="${n.href}"${isCur(n) ? ' aria-current="page"' : ""}>${esc(n.label)}</a>`).join("");
     $("#site-header").innerHTML = `
       <a class="skip" href="#main">Zum Inhalt springen</a>
       <header class="nav" id="nav"><div class="nav__inner container">
@@ -97,21 +131,21 @@
         <nav class="nav__links" aria-label="Hauptnavigation">${links}</nav>
         <button class="burger" id="burger" aria-expanded="false" aria-controls="mobilemenu" aria-label="Menü öffnen"><span></span><span></span><span></span></button>
       </div></header>
-      <nav class="mobilemenu" id="mobilemenu" aria-label="Hauptnavigation mobil">${mlinks}<div class="mobilemenu__foot">Rock &amp; Pop live – aus Wittlich.</div></nav>`;
+      <nav class="mobilemenu" id="mobilemenu" aria-label="Hauptnavigation mobil">${mlinks}<div class="mobilemenu__foot">${ml(topt("menue.mobil", "Rock & Pop live – aus Wittlich."))}</div></nav>`;
 
-    const foot = NAV.filter((n) => !n.cta).concat([{ href: "kontakt.html", label: "Kontakt & Booking" }]).map((n) => `<li><a href="${n.href}">${n.label}</a></li>`).join("");
+    const foot = NAV.filter((n) => !n.cta).concat([{ href: "kontakt.html", label: t("footer.kontakt", "Kontakt & Booking") }]).map((n) => `<li><a href="${n.href}">${esc(n.label)}</a></li>`).join("");
     $("#site-footer").innerHTML = `
       <footer class="footer"><div class="container">
         <div class="footer__grid">
-          <div class="footer__brand"><img src="assets/img/logo-600.png" alt="Out Of Time Logo" loading="lazy"><p>${esc(D.band.kurz)}</p></div>
-          <div><h4>Seiten</h4><ul>${foot}</ul></div>
-          <div><h4>Folgen</h4><ul>
-            <li><a href="${esc(D.band.instagram)}" target="_blank" rel="noopener">Instagram</a></li>
-            <li><a href="${esc(D.band.facebook)}" target="_blank" rel="noopener">Facebook</a></li>
-            <li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li>
+          <div class="footer__brand"><img src="assets/img/logo-600.png" alt="Out Of Time Logo" loading="lazy"><p>${ml(D.band.kurz)}</p></div>
+          <div><h4>${esc(t("footer.seiten", "Seiten"))}</h4><ul>${foot}</ul></div>
+          <div><h4>${esc(t("footer.folgen", "Folgen"))}</h4><ul>
+            <li><a href="${esc(D.band.instagram)}" target="_blank" rel="noopener">${esc(t("footer.instagram", "Instagram"))}</a></li>
+            <li><a href="${esc(D.band.facebook)}" target="_blank" rel="noopener">${esc(t("footer.facebook", "Facebook"))}</a></li>
+            <li><a href="impressum.html">${esc(t("footer.impressum", "Impressum"))}</a></li><li><a href="datenschutz.html">${esc(t("footer.datenschutz", "Datenschutz"))}</a></li>
           </ul></div>
         </div>
-        <div class="footer__bottom"><span>© ${new Date().getFullYear()} Out Of Time · ${esc(D.band.ort)}</span><span>Rock &amp; Pop Cover · Livemusik</span></div>
+        <div class="footer__bottom"><span>© ${new Date().getFullYear()} ${esc(D.band.name || "Out Of Time")}${D.band.ort ? ` · ${esc(D.band.ort)}` : ""}</span><span>${esc(topt("footer.rechts", "Rock & Pop Cover · Livemusik"))}</span></div>
       </div></footer>`;
 
     if (D.testMode) document.body.insertAdjacentHTML("beforeend", '<div class="testpill"><b>Testversion</b> · Platzhalter-Inhalte</div>');
@@ -157,7 +191,7 @@
   function renderNext(box) {
     const g = upcoming()[0];
     if (!g) {
-      box.innerHTML = `<div class="empty"><h3 class="title">Gerade steht noch nichts fest</h3><p>Schau bald wieder vorbei oder frag uns direkt an – wir freuen uns auf euren Anlass.</p><a class="btn btn--primary" href="kontakt.html?thema=booking">Band anfragen</a></div>`;
+      box.innerHTML = `<div class="empty"><h3 class="title">${esc(t("naechster.leerTitel", "Gerade steht noch nichts fest"))}</h3><p>${ml(topt("naechster.leerText", "Schau bald wieder vorbei oder frag uns direkt an – wir freuen uns auf euren Anlass."))}</p><a class="btn btn--primary" href="kontakt.html?thema=booking">${esc(t("naechster.leerKnopf", "Band anfragen"))}</a></div>`;
       return;
     }
     box.innerHTML = `
@@ -166,19 +200,19 @@
         <div class="next__meta"><span>${ICON.cal}${fmt(g.start, LONG)} · ${time(g.start)}</span><span>${ICON.pin}${esc(g.ort)}</span><span>${ICON.mic}${esc(g.art)}</span></div>
       </div></div>
       <div class="cd" id="cd" role="timer" aria-label="Countdown bis zum nächsten Auftritt">
-        ${["Tage", "Stunden", "Minuten", "Sekunden"].map((l) => `<div class="cd__box"><span class="cd__num" data-u="${l}">00</span><span class="cd__label">${l}</span></div>`).join("")}
+        ${["Tage", "Stunden", "Minuten", "Sekunden"].map((l) => `<div class="cd__box"><span class="cd__num" data-u="${l}">00</span><span class="cd__label">${esc(t("naechster." + l.toLowerCase(), l))}</span></div>`).join("")}
       </div>
       <div class="next__actions">
-        <a class="btn btn--primary" href="auftritte.html">Alle Termine ${ICON.arrow}</a>
-        <button class="btn btn--ghost" id="icsBtn" type="button">${ICON.download} In Kalender speichern</button>
-        ${g.link ? `<a class="btn btn--ghost" href="${esc(g.link)}" target="_blank" rel="noopener">Infos zur Veranstaltung</a>` : ""}
+        <a class="btn btn--primary" href="auftritte.html">${esc(t("naechster.alle", "Alle Termine"))} ${ICON.arrow}</a>
+        <button class="btn btn--ghost" id="icsBtn" type="button">${ICON.download} ${esc(t("naechster.kalender", "In Kalender speichern"))}</button>
+        ${g.link ? `<a class="btn btn--ghost" href="${esc(g.link)}" target="_blank" rel="noopener">${esc(t("naechster.infos", "Infos zur Veranstaltung"))}</a>` : ""}
       </div>`;
     $("#icsBtn").addEventListener("click", () => downloadIcs(g));
     const nums = Object.fromEntries($$(".cd__num", box).map((n) => [n.dataset.u, n]));
     const tick = () => {
       const diff = dt(g.start) - Date.now();
       if (diff <= 0) {
-        $("#cd").outerHTML = `<div class="next__live grad-text">Heute live – kommt vorbei! 🤘</div>`;
+        $("#cd").outerHTML = `<div class="next__live grad-text">${esc(t("naechster.heute", "Heute live – kommt vorbei! 🤘"))}</div>`;
         return clearInterval(timer);
       }
       nums.Tage.textContent = pad(Math.floor(diff / 864e5));
@@ -195,7 +229,7 @@
     // Name der Karte = Titel des Auftritts (ein angehängter Ort wird abgeschnitten, damit er nicht doppelt steht)
     const cardName = (g) => { const t = String(g.title || "").replace(/\u00ad/g, "").trim(), o = String(g.ort || "").trim(); return o && t.toLowerCase().endsWith(" " + o.toLowerCase()) ? t.slice(0, -(o.length + 1)) : t; };
     box.innerHTML = refs.map((g) =>
-      `<a class="ref" href="archiv-auftritt.html?id=${encodeURIComponent(g.id)}" aria-label="${esc(g.title)} – zum Rückblick im Archiv"><span class="ref__place">${esc(g.ort)}</span><span class="ref__name">${esc(cardName(g))}</span><span class="ref__go">Zum Rückblick →</span></a>`).join("");
+      `<a class="ref" href="archiv-auftritt.html?id=${encodeURIComponent(g.id)}" aria-label="${esc(g.title)} – zum Rückblick im Archiv"><span class="ref__place">${esc(g.ort)}</span><span class="ref__name">${esc(cardName(g))}</span><span class="ref__go">${esc(t("rueckblick.link", "Zum Rückblick →"))}</span></a>`).join("");
     const sec = box.closest("section");
     if (page === "home" && sec) sec.hidden = !refs.length;
   }
@@ -216,13 +250,18 @@
   }
 
   function home() {
+    if (okSeite) {
+      const vk = tlist("vorteile.karten", []), ic = [ICON.clock, ICON.bolt, ICON.users];
+      if (vk.length) $("#vorteile").innerHTML = vk.map((x, i) => `<article class="card feature"><div class="ico">${ic[i % 3]}</div><h3>${esc(x.titel)}</h3><p>${ml(x.text)}</p></article>`).join("");
+      else $("#vorteile").closest("section").remove();
+    }
     renderNext($("#next"));
     const set = D.slider.map((p, i) => `<div class="marquee__item">${photoEl(p, i)}</div>`).join("");
     const m = $("#marquee");
     m.style.setProperty("--dur", `${D.slider.length * 8}s`);
     m.closest("section").hidden = !D.slider.length;
     m.innerHTML = `<div class="marquee__track"><div class="marquee__set">${set}</div><div class="marquee__set" aria-hidden="true">${set}</div></div>`;
-    $("#songs").innerHTML = D.songs.map((s) => `<li class="chip">${esc(s)}</li>`).join("") + `<li class="chip chip--more">… und viele mehr</li>`;
+    $("#songs").innerHTML = D.songs.map((s) => `<li class="chip">${esc(s)}</li>`).join("") + (topt("songs.mehr", "… und viele mehr") ? `<li class="chip chip--more">${esc(topt("songs.mehr", "… und viele mehr"))}</li>` : "");
     renderRefs($("#refs"));
     $("#videos").closest("section").hidden = !D.homeVideos.length;
     $("#videos").innerHTML = D.homeVideos.map(videoEl).join("");
@@ -235,17 +274,17 @@
     $("#members").innerHTML = D.members.map((m, i) => {
       const portrait = m.portrait
         ? `<img class="photo" src="${esc(m.portrait)}" alt="Portrait von ${esc(m.name)}" loading="lazy">`
-        : `<div class="ph" style="position:absolute;inset:0;--px:${(i * 29) % 60 + 10}%"></div>${sil}<span class="ph__tag">Portrait-Platzhalter</span>`;
+        : `<div class="ph" style="position:absolute;inset:0;--px:${(i * 29) % 60 + 10}%"></div>${sil}${D.testMode ? '<span class="ph__tag">Portrait-Platzhalter</span>' : ""}`;
       const live = m.live
         ? `<img class="photo" src="${esc(m.live)}" alt="${esc(m.name)} live auf der Bühne" loading="lazy">`
-        : `<div class="ph ph--live" style="position:absolute;inset:0"></div><span class="ph__tag">Live-Platzhalter</span>`;
+        : `<div class="ph ph--live" style="position:absolute;inset:0"></div>${D.testMode ? '<span class="ph__tag">Live-Platzhalter</span>' : ""}`;
       return `<article class="member">
         <div class="member__img" role="button" tabindex="0" aria-pressed="false" aria-label="${esc(m.name)}: Live-Bild ein- oder ausblenden">
           <div class="member__portrait">${portrait}</div>
-          <div class="member__live">${live}<span class="member__badge"><i></i>Live</span></div>
-          <span class="member__hint"><span class="h-hover">Drüberfahren: live</span><span class="h-touch">Tippen: live</span></span>
+          <div class="member__live">${live}${topt("bilder.live", "Live") ? `<span class="member__badge"><i></i>${esc(topt("bilder.live", "Live"))}</span>` : ""}</div>
+          <span class="member__hint"><span class="h-hover">${esc(topt("bilder.maus", "Drüberfahren: live"))}</span><span class="h-touch">${esc(topt("bilder.handy", "Tippen: live"))}</span></span>
         </div>
-        <div class="member__body"><span class="member__role">${esc(m.role)}</span><h3 class="member__name">${esc(m.name)}</h3><p class="member__fact">${esc(m.fact)}</p></div>
+        <div class="member__body"><span class="member__role">${esc(m.role)}</span><h3 class="member__name">${esc(m.name)}</h3><p class="member__fact">${ml(m.fact)}</p></div>
       </article>`;
     }).join("");
     $$(".member__img").forEach((el) => {
@@ -268,7 +307,7 @@
   }
   function auftritte() {
     const up = upcoming(), pa = past();
-    $("#upcoming").innerHTML = up.length ? up.map((g) => gigRow(g, false)).join("") : `<div class="empty card">Aktuell stehen keine Termine fest – schau bald wieder vorbei oder <a class="grad-text" href="kontakt.html?thema=booking"><b>frag uns an</b></a>.</div>`;
+    $("#upcoming").innerHTML = up.length ? up.map((g) => gigRow(g, false)).join("") : `<div class="empty card">${ml(t("liste.leer", "Aktuell stehen keine Termine fest – schaut bald wieder vorbei."))} <a class="grad-text" href="kontakt.html?thema=booking"><b>${esc(topt("liste.leerLink", "Oder fragt uns an!"))}</b></a></div>`;
     $("#past").innerHTML = pa.map((g) => gigRow(g, true)).join("");
   }
 
@@ -277,16 +316,16 @@
     const list = past();
     const years = [...new Set(list.map((g) => dt(g.start).getFullYear()))];
     const filter = $("#filter");
-    filter.innerHTML = `<button type="button" data-y="all" aria-pressed="true">Alle</button>` + years.map((y) => `<button type="button" data-y="${y}" aria-pressed="false">${y}</button>`).join("");
+    filter.innerHTML = `<button type="button" data-y="all" aria-pressed="true">${esc(t("uebersicht.alle", "Alle"))}</button>` + years.map((y) => `<button type="button" data-y="${y}" aria-pressed="false">${y}</button>`).join("");
     $("#archive").innerHTML = list.map((g, i) => {
-      const cover = g.photos?.[0] ? photoEl(g.photos[0], i, "Foto-Platzhalter") : phBox(i, "Foto-Platzhalter");
+      const cover = g.photos?.[0] ? photoEl(g.photos[0], i, "Foto-Platzhalter") : phBox(i, esc(topt("uebersicht.ohneBild", "Keine Fotos")));
       const np = g.photos?.length || 0, nv = g.videos?.length || 0;
       return `<a class="acard" data-y="${dt(g.start).getFullYear()}" href="archiv-auftritt.html?id=${encodeURIComponent(g.id)}">
         <div class="acard__img">${cover}</div>
         <div class="acard__body"><span class="acard__date">${fmt(g.start, { day: "numeric", month: "long", year: "numeric" })}</span>
         <h3 class="acard__title">${esc(g.title)}</h3>
-        <p class="acard__meta">${esc(g.ort)} · ${esc(g.art)}<br>${np} Fotos${nv ? ` · ${nv} ${nv === 1 ? "Video" : "Videos"}` : ""}</p></div></a>`;
-    }).join("") || `<div class="empty card">Noch keine vergangenen Auftritte im Archiv.</div>`;
+        <p class="acard__meta">${esc(g.ort)} · ${esc(g.art)}${np || nv ? "<br>" : ""}${[np && `${np} ${esc(np === 1 ? t("uebersicht.foto", "Foto") : t("uebersicht.fotos", "Fotos"))}`, nv && `${nv} ${esc(nv === 1 ? t("uebersicht.video", "Video") : t("uebersicht.videos", "Videos"))}`].filter(Boolean).join(" · ")}</p></div></a>`;
+    }).join("") || `<div class="empty card">${esc(t("uebersicht.leer", "Noch keine vergangenen Auftritte im Archiv."))}</div>`;
     filter.addEventListener("click", (e) => {
       const b = e.target.closest("button"); if (!b) return;
       $$("button", filter).forEach((x) => x.setAttribute("aria-pressed", x === b));
@@ -299,7 +338,7 @@
     let mine = ""; try { mine = localStorage.getItem(key) || ""; } catch (e) {}
     const base = g.reactions || {}, box = $("#reactions");
     const draw = () => (box.innerHTML = D.reactionTypes.map((r) =>
-      `<button class="react" type="button" data-k="${r.key}" aria-pressed="${mine === r.key}" aria-label="${r.label}" title="${r.label}"><span class="em">${r.emoji}</span><span class="n">${(base[r.key] || 0) + (mine === r.key ? 1 : 0)}</span></button>`).join(""));
+      `<button class="react" type="button" data-k="${r.key}" aria-pressed="${mine === r.key}" aria-label="${esc(r.label)}" title="${esc(r.label)}"><span class="em">${r.emoji}</span><span class="n">${(base[r.key] || 0) + (mine === r.key ? 1 : 0)}</span></button>`).join(""));
     draw();
     box.addEventListener("click", (e) => {
       const b = e.target.closest(".react"); if (!b) return;
@@ -331,7 +370,7 @@
     const idx = list.findIndex((g) => g.id === id);
     const root = $("#detail");
     if (idx < 0) {
-      root.innerHTML = `<section class="pagehero"><div class="container"><h1>Nicht gefunden</h1><p class="lead">Diesen Auftritt gibt es im Archiv nicht.</p><a class="btn btn--primary" href="archiv.html">Zum Archiv</a></div></section>`;
+      root.innerHTML = `<section class="pagehero"><div class="container"><h1>${esc(t("detail.fehltTitel", "Nicht gefunden"))}</h1><p class="lead">${esc(t("detail.fehltText", "Diesen Auftritt gibt es im Archiv nicht."))}</p><a class="btn btn--primary" href="archiv.html">${esc(t("detail.fehltKnopf", "Zum Archiv"))}</a></div></section>`;
       return;
     }
     const g = list[idx], prev = list[idx + 1], next = list[idx - 1];
@@ -339,22 +378,22 @@
     const photos = g.photos || [], videos = g.videos || [];
     root.innerHTML = `
       <section class="pagehero"><div class="container">
-        <a class="backlink" href="archiv.html">← Zurück zum Archiv</a>
+        <a class="backlink" href="archiv.html">${esc(t("detail.zurueck", "← Zurück zum Archiv"))}</a>
         <span class="eyebrow">${fmt(g.start, { day: "numeric", month: "long", year: "numeric" })} · ${esc(g.art)}</span>
         <h1>${esc(g.title)}</h1>
         <p class="lead">${ICON.pin.replace("<svg", '<svg style="display:inline;width:1em;height:1em;vertical-align:-.12em;margin-right:6px;color:var(--c-cyan)"')}${esc(g.ort)}</p>
       </div></section>
       <section class="section" style="padding-top:20px"><div class="container">
-        ${g.text ? `<p class="lead" style="margin-bottom:40px">${esc(g.text)}</p>` : ""}
-        ${videos.length ? `<h2 class="subhead" style="display:block;margin:0 0 18px"><span style="font-size:2rem;font-family:var(--head);font-weight:800;text-transform:uppercase">Videos</span></h2>
+        ${g.text ? `<p class="lead" style="margin-bottom:40px">${ml(g.text)}</p>` : ""}
+        ${videos.length ? `<h2 class="subhead" style="display:block;margin:0 0 18px"><span style="font-size:2rem;font-family:var(--head);font-weight:800;text-transform:uppercase">${esc(t("detail.videos", "Videos"))}</span></h2>
           <div class="grid-2" id="vids" style="margin-bottom:48px">${videos.map(videoEl).join("")}</div>` : ""}
-        ${photos.length ? `<h2 style="font-size:2rem;margin-bottom:18px">Fotos</h2>
+        ${photos.length ? `<h2 style="font-size:2rem;margin-bottom:18px">${esc(t("detail.fotos", "Fotos"))}</h2>
           <div class="gallery" id="gallery">${photos.map((p, i) => `<button type="button" class="gallery__item"${p.src ? ` data-src="1" data-i="${i}" aria-label="Foto ${i + 1} vergrößern"` : ' tabindex="-1" aria-label="Foto-Platzhalter"'}>${photoEl(p, i)}</button>`).join("")}</div>` : ""}
         <div class="card" style="margin-top:56px">
-          <h2 style="font-size:2rem;margin-bottom:6px">Wie war's?</h2>
-          <p class="muted" style="margin-bottom:18px">Gib dem Auftritt eine Reaktion – einmal tippen, nochmal tippen zum Zurücknehmen.</p>
+          <h2 style="font-size:2rem;margin-bottom:6px">${esc(t("reaktionen.titel", "Wie war's?"))}</h2>
+          <p class="muted" style="margin-bottom:18px">${ml(topt("reaktionen.text", "Gib dem Auftritt eine Reaktion – einmal tippen, nochmal tippen zum Zurücknehmen."))}</p>
           <div class="reactions" id="reactions" role="group" aria-label="Reaktionen"></div>
-          <p class="note">Hinweis: Reaktionen werden vorerst nur in deinem Browser gespeichert.</p>
+          <p class="note">${ml(topt("reaktionen.hinweis", "Hinweis: Reaktionen werden vorerst nur in deinem Browser gespeichert."))}</p>
         </div>
         <div class="pager" style="margin-top:40px">
           ${prev ? `<a class="btn btn--ghost" href="archiv-auftritt.html?id=${encodeURIComponent(prev.id)}">← ${esc(prev.title)}</a>` : "<span></span>"}
@@ -369,8 +408,13 @@
     renderRefs($("#refs"));
     const form = $("#cform"), sel = $("#topic"), status = $("#status"), btn = $("#sendBtn");
     const cond = $$(".cond");
-    const t = new URLSearchParams(location.search).get("thema");
-    if (t && [...sel.options].some((o) => o.value === t)) sel.value = t;
+    const thema = new URLSearchParams(location.search).get("thema");
+    if (thema && [...sel.options].some((o) => o.value === thema)) sel.value = thema;
+    const ds = val("formular.datenschutz");
+    if (typeof ds === "string") {
+      const link = (w) => `<a href="datenschutz.html" target="_blank">${w}</a>`;
+      $("#dsText").innerHTML = /\[[^\]]+\]/.test(ds) ? ml(ds).replace(/\[([^\]]+)\]/, (_, w) => link(w)) : `${ml(ds)} (${link("Datenschutzerklärung")})`;
+    }
     const upd = () => cond.forEach((c) => (c.hidden = !(sel.value === "booking" || sel.value === "techrider")));
     sel.addEventListener("change", upd); upd();
     $("#riderBtn").addEventListener("click", () => {
@@ -391,7 +435,7 @@
       [["Art der Anfrage", topic], ["Name", f.name], ["E-Mail", f.email], ["Veranstaltung", f.event], ["Wunschtermin", dd], ["Ort", f.place], ["Nachricht", f.message]]
         .forEach(([k, v]) => { if (v && String(v).trim()) data[k] = String(v).trim(); });
       Object.assign(data, D.formExtra || {});
-      btn.disabled = true; const label = btn.innerHTML; btn.textContent = "Wird gesendet …";
+      btn.disabled = true; const label = btn.innerHTML; btn.textContent = t("meldungen.laeuft", "Wird gesendet …");
       try {
         if (!D.formEndpoint) {
           await new Promise((r) => setTimeout(r, 900));
@@ -399,25 +443,26 @@
         } else {
           const r = await fetch(D.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) });
           if (!r.ok) throw new Error(r.status);
-          show(true, "Danke dir! Deine Nachricht ist bei uns angekommen – wir melden uns so schnell wie möglich.");
+          show(true, t("meldungen.ok", "Danke dir! Deine Nachricht ist bei uns angekommen – wir melden uns so schnell wie möglich."));
           form.reset(); upd();
         }
       } catch (err) {
-        show(false, "Das hat leider nicht geklappt. Bitte versuch es später nochmal oder schreib uns auf Instagram (@out.of.time.band).");
+        show(false, t("meldungen.fehler", "Das hat leider nicht geklappt. Bitte versuch es später nochmal oder schreib uns auf Instagram (@out.of.time.band)."));
       } finally { btn.disabled = false; btn.innerHTML = label; }
     });
   }
 
   /* ---------- Socials ---------- */
   function socials() {
+    const kanal = (k, std, x) => t(k, std).replace(/\{Kanal\}/gi, () => x.name);
     $("#socials").innerHTML = D.socials.map((s) => {
-      const inner = `<div class="ico">${ICON[s.key] || ICON.globe}</div><h3>${esc(s.name)}</h3><p>${esc(s.handle)}</p><p>${esc(s.text)}</p>${s.url ? '<span class="go">Ansehen →</span>' : '<span class="go muted">Folgt bald</span>'}`;
+      const inner = `<div class="ico">${ICON[s.key] || ICON.globe}</div><h3>${esc(s.name)}</h3><p>${esc(s.handle)}</p><p>${ml(s.text)}</p>${s.url ? `<span class="go">${esc(t("karten.ansehen", "Ansehen →"))}</span>` : `<span class="go muted">${esc(t("karten.bald", "Folgt bald"))}</span>`}`;
       return s.url ? `<a class="social" href="${esc(s.url)}" target="_blank" rel="noopener">${inner}</a>` : `<div class="social social--off">${inner}</div>`;
     }).join("");
     const withPost = D.socials.filter((x) => x.post && ["instagram", "facebook"].includes(x.key));
     if (withPost.length) {
       $("#posts").hidden = false;
-      $("#postlist").innerHTML = withPost.map((x, i) => `<div class="card postcard" data-i="${i}"><h3>Neuester Post auf ${esc(x.name)}</h3><p class="muted">Der Beitrag wird erst nach deinem Klick geladen. Dabei werden Daten an ${esc(x.name)} übertragen.</p><button class="btn btn--ghost" type="button">Post anzeigen</button></div>`).join("");
+      $("#postlist").innerHTML = withPost.map((x, i) => `<div class="card postcard" data-i="${i}"><h3>${esc(kanal("posts.post", "Neuester Post auf {Kanal}", x))}</h3><p class="muted">${ml(kanal("posts.hinweis", "Der Beitrag wird erst nach deinem Klick geladen. Dabei werden Daten an {Kanal} übertragen.", x))}</p><button class="btn btn--ghost" type="button">${esc(t("posts.knopf", "Post anzeigen"))}</button></div>`).join("");
       $$("#postlist .postcard button").forEach((btn) => btn.addEventListener("click", () => {
         const x = withPost[+btn.closest(".postcard").dataset.i];
         try {
@@ -435,14 +480,16 @@
     $("#friends").innerHTML = D.friends.map((f, i) => `
       <div class="friend gborder">
         <div class="friend__img">${f.bild ? `<img class="photo" src="${esc(f.bild)}" alt="${esc(f.name)}" loading="lazy">` : phBox(i + 2, "Foto", "", "border-radius:50%")}</div>
-        <div><h3>${esc(f.name)}</h3><p>${esc(f.text)}</p></div>
-        ${f.url ? `<a class="btn btn--ghost" href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.label || "Website")} ${ICON.arrow}</a>` : `<span class="badge">Link folgt</span>`}
+        <div><h3>${esc(f.name)}</h3><p>${ml(f.text)}</p></div>
+        ${f.url ? `<a class="btn btn--ghost" href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.label || "Website")} ${ICON.arrow}</a>` : `<span class="badge">${esc(t("freunde.bald", "Link folgt"))}</span>`}
       </div>`).join("");
   }
 
   /* ---------- Start ---------- */
+  applyTexte();
   layout();
   ({ home, band, auftritte, archiv, "archiv-detail": archivDetail, kontakt, socials }[page] || (() => {}))();
+  document.documentElement.classList.remove("laedt");
   $$(".ico[data-ico]").forEach((el) => (el.innerHTML = ICON[el.dataset.ico] || ""));
   reveal();
 

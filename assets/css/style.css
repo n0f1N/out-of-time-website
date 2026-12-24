@@ -460,3 +460,7 @@ select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(
   .marquee__set[aria-hidden="true"]{display:none}
   html.js .reveal{opacity:1;transform:none}
 }
+
+/* Texte aus dem Admin: bis sie geladen sind, unsichtbar (max. 2,5 s) */
+.laedt [data-t],.laedt #vorteile,.laedt #fakten,.laedt #dsText{visibility:hidden}
+.hero__line{display:block}
