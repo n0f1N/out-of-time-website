@@ -1,0 +1,24 @@
+{
+  "menue": {
+    "start": "Start",
+    "band": "Band",
+    "auftritte": "Auftritte",
+    "archiv": "Archiv",
+    "socials": "Socials",
+    "kontakt": "Kontakt",
+    "mobil": "Rock & Pop live – aus Wittlich."
+  },
+  "footer": {
+    "seiten": "Seiten",
+    "kontakt": "Kontakt & Booking",
+    "folgen": "Folgen",
+    "instagram": "Instagram",
+    "facebook": "Facebook",
+    "impressum": "Impressum",
+    "datenschutz": "Datenschutz",
+    "rechts": "Rock & Pop Cover · Livemusik"
+  },
+  "rueckblick": {
+    "link": "Zum Rückblick →"
+  }
+}

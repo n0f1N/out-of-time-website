@@ -1,0 +1,38 @@
+{
+  "kopf": {
+    "klein": "Rückblick",
+    "titel": "Archiv",
+    "text": "Fotos und Videos von unseren Auftritten. Wählt einen Auftritt aus und schaut, wie's war."
+  },
+  "uebersicht": {
+    "alle": "Alle",
+    "foto": "Foto",
+    "fotos": "Fotos",
+    "video": "Video",
+    "videos": "Videos",
+    "ohneBild": "Keine Fotos",
+    "leer": "Noch keine vergangenen Auftritte im Archiv."
+  },
+  "detail": {
+    "zurueck": "← Zurück zum Archiv",
+    "videos": "Videos",
+    "fotos": "Fotos",
+    "fehltTitel": "Nicht gefunden",
+    "fehltText": "Diesen Auftritt gibt es im Archiv nicht.",
+    "fehltKnopf": "Zum Archiv"
+  },
+  "reaktionen": {
+    "titel": "Wie war's?",
+    "text": "Gib dem Auftritt eine Reaktion – einmal tippen, nochmal tippen zum Zurücknehmen.",
+    "hinweis": "Hinweis: Reaktionen werden vorerst nur in deinem Browser gespeichert.",
+    "rock": "Rock on",
+    "fire": "Mega",
+    "love": "Love",
+    "haha": "Haha",
+    "clap": "Applaus"
+  },
+  "tab": {
+    "titel": "Archiv – Out Of Time",
+    "beschreibung": "Das Archiv von Out Of Time: Fotos und Videos von vergangenen Auftritten."
+  }
+}

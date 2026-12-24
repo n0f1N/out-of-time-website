@@ -1,0 +1,18 @@
+{
+  "kopf": {
+    "klein": "Live dabei sein",
+    "titel": "Auftritte",
+    "text": "Hier findet ihr, wo wir als Nächstes spielen – und wo wir schon überall waren."
+  },
+  "liste": {
+    "anstehend": "Anstehend",
+    "vergangen": "Vergangen",
+    "archivlink": "Zum Archiv mit Fotos & Videos →",
+    "leer": "Aktuell stehen keine Termine fest – schaut bald wieder vorbei.",
+    "leerLink": "Oder fragt uns an!"
+  },
+  "tab": {
+    "titel": "Auftritte – Out Of Time",
+    "beschreibung": "Alle Termine von Out Of Time: anstehende und vergangene Auftritte mit Datum, Ort und Art der Veranstaltung."
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "kopf": {
+    "klein": "Wer wir sind",
+    "titel": "Die Band",
+    "text": "Out Of Time aus Wittlich – fünf Musiker, ein Ziel: alles zu spielen, was die Leute feiern und mitsingen können."
+  },
+  "bilder": {
+    "maus": "Drüberfahren: live",
+    "handy": "Tippen: live",
+    "live": "Live"
+  },
+  "fakten": {
+    "liste": [
+      {
+        "gross": "3+ Std.",
+        "klein": "Programm am Stück"
+      },
+      {
+        "gross": "5",
+        "klein": "Musiker auf der Bühne"
+      },
+      {
+        "gross": "Rock & Pop",
+        "klein": "im eigenen rockigen Stil"
+      },
+      {
+        "gross": "Wittlich",
+        "klein": "unsere Heimat"
+      }
+    ]
+  },
+  "tab": {
+    "titel": "Die Band – Out Of Time",
+    "beschreibung": "Lernt Out Of Time kennen: Die Mitglieder der Coverband aus Wittlich."
+  }
+}

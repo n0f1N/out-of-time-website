@@ -1,0 +1,70 @@
+{
+  "hero": {
+    "zeile1": "Wir spielen,",
+    "zeile2": "was ihr feiert.",
+    "text": "Rock- und Pop-Cover im eigenen rockigen Stil – von Partyhits bis zu echten Rockklassikern. Mindestens drei Stunden Programm, null Stillstand.",
+    "knopf1": "Band anfragen",
+    "knopf2": "Nächste Auftritte"
+  },
+  "vorteile": {
+    "klein": "Das bekommt ihr",
+    "titel": "Eine Show, die mitreißt",
+    "karten": [
+      {
+        "titel": "3+ Stunden Programm",
+        "text": "Wir spielen mindestens drei Stunden am Stück – genug Zeit für Partyhits, Mitsing-Momente und echte Rockklassiker."
+      },
+      {
+        "titel": "Rock & Pop – unser Stil",
+        "text": "Bekannte Songs, aber nicht Note für Note nachgespielt: Wir packen sie in unseren eigenen, rockigen Sound."
+      },
+      {
+        "titel": "Publikum im Mittelpunkt",
+        "text": "Bei uns steht ihr mit auf der Bühne. Interaktion und eine energiegeladene Live-Show gehören zu jedem Auftritt."
+      }
+    ]
+  },
+  "fotos": {
+    "klein": "Live-Eindrücke",
+    "titel": "So sieht's aus, wenn's laut wird"
+  },
+  "naechster": {
+    "klein": "Live erleben",
+    "titel": "Nächster Auftritt",
+    "tage": "Tage",
+    "stunden": "Stunden",
+    "minuten": "Minuten",
+    "sekunden": "Sekunden",
+    "heute": "Heute live – kommt vorbei! 🤘",
+    "alle": "Alle Termine",
+    "kalender": "In Kalender speichern",
+    "infos": "Infos zur Veranstaltung",
+    "leerTitel": "Gerade steht noch nichts fest",
+    "leerText": "Schau bald wieder vorbei oder frag uns direkt an – wir freuen uns auf euren Anlass.",
+    "leerKnopf": "Band anfragen"
+  },
+  "songs": {
+    "klein": "Auszug aus dem Programm",
+    "titel": "Das spielen wir",
+    "text": "Unser Ziel: alles spielen, was die Leute feiern und mitsingen können. Hier ein kleiner Vorgeschmack – die ganze Setlist gibt's live.",
+    "mehr": "… und viele mehr"
+  },
+  "refs": {
+    "klein": "Bühnenerfahrung",
+    "titel": "Hier standen wir schon"
+  },
+  "videos": {
+    "klein": "In Bewegung",
+    "titel": "Live in Aktion"
+  },
+  "anfrage": {
+    "klein": "Euer nächstes Fest",
+    "titel": "Livemusik, die hängen bleibt?",
+    "text": "Stadtfest, Weinfest, Firmenfeier oder Party: Schreibt uns, worum es geht – wir melden uns schnell zurück.",
+    "knopf": "Jetzt anfragen"
+  },
+  "tab": {
+    "titel": "Out Of Time – Rock & Pop live aus Wittlich",
+    "beschreibung": "Out Of Time: Coverband aus Wittlich. Rock- und Pop-Hits im eigenen rockigen Stil – von Partyhits bis Rockklassiker. Jetzt anfragen."
+  }
+}

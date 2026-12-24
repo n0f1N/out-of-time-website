@@ -1,0 +1,25 @@
+{
+  "kopf": {
+    "klein": "Bleibt dran",
+    "titel": "Socials",
+    "text": "Hier findet ihr uns online – und die Leute, ohne die unsere Auftritte nur halb so gut wären."
+  },
+  "karten": {
+    "ansehen": "Ansehen →",
+    "bald": "Folgt bald"
+  },
+  "posts": {
+    "titel": "Aktuelle Posts",
+    "post": "Neuester Post auf {Kanal}",
+    "hinweis": "Der Beitrag wird erst nach deinem Klick geladen. Dabei werden Daten an {Kanal} übertragen.",
+    "knopf": "Post anzeigen"
+  },
+  "freunde": {
+    "titel": "Freunde der Band",
+    "bald": "Link folgt"
+  },
+  "tab": {
+    "titel": "Socials – Out Of Time",
+    "beschreibung": "Out Of Time auf Instagram und Facebook – und die Menschen, die uns begleiten."
+  }
+}
