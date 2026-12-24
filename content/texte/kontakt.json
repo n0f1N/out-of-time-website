@@ -2,12 +2,12 @@
   "kopf": {
     "klein": "Booking & Kontakt",
     "titel": "Schreibt uns",
-    "text": "Ihr plant ein Fest oder habt eine Frage? Unten findet ihr alles, was ihr für eine Anfrage wissen müsst – und direkt darunter das Formular."
+    "text": "Ihr plant eine Veranstaltung oder habt eine Frage? \nUnten findet ihr alles, was ihr für eine Anfrage wissen müsst – und direkt darunter das Formular."
   },
   "infos": {
     "klein": "Für Veranstalter",
     "titel": "Euer Fest. Unsere Bühne.",
-    "text": "Wir sind Out Of Time aus Wittlich und bringen bekannte Songs aus Rock und Pop in unserem eigenen, rockigen Stil auf die Bühne – von Partyhits bis zu echten Rockklassikern. Im Mittelpunkt stehen die Musik, die Interaktion mit dem Publikum und eine energiegeladene Live-Show.",
+    "text": "Wir sind Out of Time aus Wittlich und bringen bekannte Songs aus Rock und Pop in unserem eigenen, rockigen Stil auf die Bühne – von Partyhits bis zu echten Klassikern. Im Mittelpunkt stehen die Musik, die Interaktion mit dem Publikum und eine energiegeladene Live-Show.",
     "fakten": [
       {
         "gross": "3+ Std.",
@@ -19,13 +19,13 @@
       }
     ],
     "refs": "Hier standen wir schon",
-    "riderTitel": "Technik-Rider?",
-    "riderText": "Gibt es auf Anfrage.",
+    "riderTitel": "Techrider?",
+    "riderText": "Gibt es hier auf Anfrage.",
     "riderKnopf": "Techrider anfragen"
   },
   "formular": {
     "titel": "Nachricht senden",
-    "text": "Direkt hier auf der Seite – ihr müsst dafür keine Mail-App öffnen.",
+    "text": "Direkt hier auf der Seite – keine Mail-App benötigt.",
     "thema": "Worum geht's?",
     "themaBooking": "Booking-Anfrage",
     "themaRider": "Techrider anfragen",
@@ -50,7 +50,7 @@
     "fehler": "Das hat leider nicht geklappt. Bitte versuch es später nochmal oder schreib uns auf Instagram (@out.of.time.band)."
   },
   "tab": {
-    "titel": "Kontakt & Booking – Out Of Time",
-    "beschreibung": "Out Of Time buchen oder Kontakt aufnehmen: Infos für Veranstalter und Kontaktformular."
+    "titel": "Kontakt & Booking – Out of Time",
+    "beschreibung": "Out of Time buchen oder Kontakt aufnehmen: Infos für Veranstalter und Kontaktformular."
   }
 }
