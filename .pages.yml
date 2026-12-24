@@ -33,13 +33,14 @@ content:
             required: true
             description: "z. B. Weinfest Konz"
           - name: start
-            label: Datum und Uhrzeit
+            label: Datum
             type: date
             required: true
-            options:
-              time: true
-              format: "yyyy-MM-dd'T'HH:mm"
             description: "Vergangene Auftritte landen automatisch im Archiv, anstehende bei den Terminen."
+          - name: uhrzeit
+            label: Uhrzeit (optional)
+            type: string
+            description: "z. B. 20:00. Leer lassen, solange sie noch nicht feststeht. Dann zeigt die Seite nur das Datum."
           - name: ort
             label: Ort
             type: string
@@ -1125,6 +1126,10 @@ content:
           label: 'Link: Facebook'
           type: string
           required: true
+        - name: youtube
+          label: 'Link: YouTube'
+          type: string
+          description: Leer lassen = „YouTube“. Erscheint, wenn unter „Socials & Freunde“ ein YouTube-Link steht.
         - name: recht
           label: 'Überschrift: Rechtliches'
           type: string
@@ -1141,6 +1146,16 @@ content:
           label: Text ganz unten rechts
           type: string
           description: Leer lassen = wird nicht angezeigt.
+      - name: youtube
+        label: Hinweis auf den YouTube-Videos
+        type: object
+        collapsible:
+          collapsed: true
+        fields:
+        - name: hinweis
+          label: Kleiner Hinweis
+          type: string
+          description: Leer lassen = Standardtext. Der Hinweis gehört zum Datenschutz und sollte bleiben.
       - name: rueckblick
         label: Karten „Hier standen wir schon“
         type: object
