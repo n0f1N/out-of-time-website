@@ -462,3 +462,8 @@ select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(
 /* Texte aus dem Admin: bis sie geladen sind, unsichtbar (max. 2,5 s) */
 .laedt [data-t],.laedt #vorteile,.laedt #fakten,.laedt #dsText{visibility:hidden}
 .hero__line{display:block}
+
+/* Links in eigenen Texten */
+.tlink{color:var(--c-cyan);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;transition:color .2s}
+.tlink:hover,.tlink:focus-visible{color:#fff}
+#freunde{scroll-margin-top:calc(var(--nav-h) + 24px)}

@@ -26,6 +26,13 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const ml = (s) => esc(String(s ?? "").trim()).replace(/\r?\n/g, "<br>"); // Zeilenumbrüche übernehmen
+  // Wie ml, zusätzlich mit Links in der Schreibweise [Text](Adresse). Erlaubt: Websites, E-Mail und eigene Seiten.
+  const mll = (s) => ml(s).replace(/\[([^\[\]]+)\]\(\s*([^\s()<>]+)\s*\)/g, (alles, text, ziel) => {
+    const eigene = /^[a-z0-9-]+\.html([?#][^\s]*)?$/i.test(ziel);
+    const href = eigene || /^(https?:\/\/|mailto:)/i.test(ziel) ? ziel : /^[^\s@:/]+@[^\s@:/]+\.[a-z]{2,}$/i.test(ziel) ? `mailto:${ziel}` : /^[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}([/?#].*)?$/i.test(ziel) ? `https://${ziel}` : "";
+    if (!href) return alles;
+    return `<a class="tlink" href="${href}"${/^https?:/i.test(href) ? ' target="_blank" rel="noopener"' : ""}>${text}</a>`;
+  });
   const page = document.body.dataset.page;
 
   /* ---------- Feste Texte ---------- */
@@ -37,7 +44,7 @@
   function applyTexte() {
     $$("[data-t]").forEach((el) => {
       const v = val(el.dataset.t);
-      if (typeof v === "string") el.innerHTML = ml(v);
+      if (typeof v === "string") el.innerHTML = el.tagName === "P" ? mll(v) : ml(v);
       else if (el.hasAttribute("data-opt") && loaded(el.dataset.t)) el.remove();
     });
     $$("[data-tp]").forEach((el) => (el.placeholder = topt(el.dataset.tp, el.placeholder)));
@@ -332,7 +339,7 @@
           <div class="member__live">${live}${topt("bilder.live", "Live") ? `<span class="member__badge"><i></i>${esc(topt("bilder.live", "Live"))}</span>` : ""}</div>
           <span class="member__hint"><span class="h-hover">${esc(topt("bilder.maus", "Drüberfahren: live"))}</span><span class="h-touch">${esc(topt("bilder.handy", "Tippen: live"))}</span></span>
         </div>
-        <div class="member__body"><span class="member__role">${esc(m.role)}</span><h3 class="member__name">${esc(m.name)}</h3><p class="member__fact">${ml(m.fact)}</p></div>
+        <div class="member__body"><span class="member__role">${esc(m.role)}</span><h3 class="member__name">${esc(m.name)}</h3><p class="member__fact">${mll(m.fact)}</p></div>
       </article>`;
     }).join("");
     $$(".member__img").forEach((el) => {
@@ -417,7 +424,7 @@
         <p class="lead">${ICON.pin.replace("<svg", '<svg style="display:inline;width:1em;height:1em;vertical-align:-.12em;margin-right:6px;color:var(--c-cyan)"')}${esc(g.ort)}</p>
       </div></section>
       <section class="section" style="padding-top:20px"><div class="container">
-        ${g.text ? `<p class="lead" style="margin-bottom:40px">${ml(g.text)}</p>` : ""}
+        ${g.text ? `<p class="lead" style="margin-bottom:40px">${mll(g.text)}</p>` : ""}
         ${videos.length ? `<h2 class="subhead" style="display:block;margin:0 0 18px"><span style="font-size:2rem;font-family:var(--head);font-weight:800;text-transform:uppercase">${esc(t("detail.videos", "Videos"))}</span></h2>
           <div class="grid-2" id="vids" style="margin-bottom:48px">${videos.map(videoEl).join("")}</div>` : ""}
         ${photos.length ? `<h2 style="font-size:2rem;margin-bottom:18px">${esc(t("detail.fotos", "Fotos"))}</h2>
@@ -517,7 +524,7 @@
     $("#friends").innerHTML = D.friends.map((f, i) => `
       <div class="friend gborder">
         <div class="friend__img">${f.bild ? `<img class="photo" src="${esc(f.bild)}" alt="${esc(f.name)}" loading="lazy">` : phBox(i + 2, "Foto", "", "border-radius:50%")}</div>
-        <div><h3>${esc(f.name)}</h3><p>${ml(f.text)}</p></div>
+        <div><h3>${esc(f.name)}</h3><p>${mll(f.text)}</p></div>
         <div class="friend__links">${f.url ? `<a class="btn btn--ghost" href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.label || "Zur Website")} ${ICON.arrow}</a>` : ""}${f.insta ? `<a class="btn btn--ghost" href="${esc(insta(f.insta))}" target="_blank" rel="noopener">${ICON.instagram} ${esc(t("freunde.insta", "Zu Instagram"))}</a>` : ""}${f.url || f.insta ? "" : `<span class="badge">${esc(t("freunde.bald", "Link folgt"))}</span>`}</div>
       </div>`).join("");
   }
@@ -529,6 +536,8 @@
   document.documentElement.classList.remove("laedt");
   $$(".ico[data-ico]").forEach((el) => (el.innerHTML = ICON[el.dataset.ico] || ""));
   reveal();
+  // Sprungziele wie socials.html#freunde: erst springen, wenn die Inhalte da sind
+  if (location.hash.length > 1) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
 
   /* ---------- Impressum & Datenschutz (Texte kommen aus content/legal.json, Pflege im Admin) ---------- */
   if (page === "legal") {
