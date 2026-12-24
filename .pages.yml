@@ -203,10 +203,15 @@ content:
           - name: url
             label: Website
             type: string
+            description: "Leer lassen = kein Website-Button."
           - name: label
-            label: Beschriftung des Buttons
+            label: Beschriftung des Website-Buttons
             type: string
             default: Zur Website
+          - name: insta
+            label: Instagram (optional)
+            type: string
+            description: "Link zum Profil oder einfach der Name, z. B. @out.of.time.band. Leer lassen = kein Instagram-Button."
           - name: bild
             label: Bild (quadratisch)
             type: image
@@ -981,9 +986,13 @@ content:
           type: string
           required: true
         - name: bald
-          label: Text, wenn die Website noch fehlt
+          label: Text, wenn noch gar kein Link da ist
           type: string
           required: true
+        - name: insta
+          label: Beschriftung des Instagram-Buttons
+          type: string
+          description: Leer lassen = „Zu Instagram“.
       - name: tab
         label: Browser-Tab & Google
         type: object
@@ -1116,6 +1125,10 @@ content:
           label: 'Link: Facebook'
           type: string
           required: true
+        - name: recht
+          label: 'Überschrift: Rechtliches'
+          type: string
+          description: Leer lassen = „Rechtliches“.
         - name: impressum
           label: 'Link: Impressum'
           type: string
