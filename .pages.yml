@@ -673,44 +673,6 @@ content:
           label: 'Auftritt nicht gefunden: Button'
           type: string
           required: true
-      - name: reaktionen
-        label: Kasten mit den Emoji-Reaktionen
-        type: object
-        collapsible:
-          collapsed: true
-        fields:
-        - name: titel
-          label: Überschrift
-          type: string
-          required: true
-        - name: text
-          label: Text
-          type: text
-          description: Leer lassen = wird nicht angezeigt.
-        - name: hinweis
-          label: Kleiner Hinweis darunter
-          type: text
-          description: Leer lassen = wird nicht angezeigt.
-        - name: rock
-          label: Name von 🤘 (beim Drüberfahren)
-          type: string
-          required: true
-        - name: fire
-          label: Name von 🔥
-          type: string
-          required: true
-        - name: love
-          label: Name von ❤️
-          type: string
-          required: true
-        - name: haha
-          label: Name von 😂
-          type: string
-          required: true
-        - name: clap
-          label: Name von 🙌
-          type: string
-          required: true
       - name: tab
         label: Browser-Tab & Google
         type: object
