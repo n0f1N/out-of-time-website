@@ -214,6 +214,932 @@ content:
               maxsize: 3MB
 
   # ---------------------------------------------------------
+  # Alle festen Texte, ein Formular pro Seite
+  - name: texte
+    label: Texte auf den Seiten
+    type: group
+    items:
+    - name: texte-start
+      label: Startseite
+      type: file
+      path: content/texte/start.json
+      format: json
+      fields:
+      - name: hero
+        label: Ganz oben
+        type: object
+        collapsible:
+          collapsed: true
+        fields:
+        - name: zeile1
+          label: Große Überschrift, Zeile 1 (weiß)
+          type: string
+          required: true
+        - name: zeile2
+          label: Große Überschrift, Zeile 2 (Farbverlauf)
+          type: string
+          description: Leer lassen = wird nicht angezeigt.
+        - name: text
+          label: Text darunter
+          type: text
+          description: Leer lassen = wird nicht angezeigt.
+        - name: knopf1
+          label: Button 1 (führt zum Kontakt)
+          type: string
+          required: true
+        - name: knopf2
+          label: Button 2 (führt zu den Auftritten)
+          type: string
+          required: true
+      - name: vorteile
+        label: Bereich „Das bekommt ihr“
+        type: object
+        collapsible:
+          collapsed: true
+        fields:
+        - name: klein
+          label: Kleine Zeile über der Überschrift
+          type: string
+          description: Leer lassen = wird nicht angezeigt.
+        - name: titel
+          label: Überschrift
+          type: string
+          required: true
+        - name: karten
+          label: Karten
+          type: object
+          list:
+            collapsible:
+              collapsed: true
+              summary: '{titel}'
+          fields:
+          - name: titel
+            label: Überschrift
+            type: string
+          - name: text
+            label: Text
+            type: text
+          description: Am schönsten sieht es mit 3 Karten aus.
+      - name: fotos
+        label: Bereich mit dem Foto-Laufband
+        type: object
+        collapsible:
+          collapsed: true
+        fields:
+        - name: klein
+          label: Kleine Zeile über der Überschrift
+          type: string
+          description: Leer lassen = wird nicht angezeigt.
+        - name: titel
+          label: Überschrift
+          type: string
+          required: true
+      - name: naechster
+        label: Bereich „Nächster Auftritt“
+        type: object
+        collapsible:
+          collapsed: true
+        fields:
+        - name: klein
+          label: Kleine Zeile über der Überschrift
+          type: string
+          description: Leer lassen = wird nicht angezeigt.
+        - name: titel
+          label: Überschrift
+          type: string
+          required: true
+        - name: tage
+          label: 'Countdown: Tage'
+          type: string
+          required: true
+        - name: stunden
+          label: 'Countdown: Stunden'
+          type: string
+          required: true
+        - name: minuten
+          label: 'Countdown: Minuten'
+          type: string
+          required: true
+        - name: sekunden
+          label: 'Countdown: Sekunden'
+          type: string
+          required: true
+        - name: heute
+          label: Text, wenn der Auftritt läuft
+          type: string
+          required: true
+        - name: alle
+          label: 'Button: alle Termine'
+          type: string
+          required: true
+        - name: kalender
+          label: 'Button: Kalender'
+          type: string
+          required: true
+        - name: infos
+          label: 'Button: Link zur Veranstaltung'
+          type: string
+          required: true
+        - name: leerTitel
+          label: 'Kein Termin geplant: Überschrift'
+          type: string
+          required: true
+        - name: leerText
+          label: 'Kein Termin geplant: Text'
+          type: text
+          description: Leer lassen = wird nicht angezeigt.
+        - name: leerKnopf
+          label: 'Kein Termin geplant: Button'
+          type: string
+          required: true
+      - name: songs
+        label: Bereich „Das spielen wir“
+        type: object
+        collapsible:
+          collapsed: true
+        fields:
+        - name: klein
+          label: Kleine Zeile über der Überschrift
+          type: string
+          description: Leer lassen = wird nicht angezeigt.
+        - name: titel
+          label: Überschrift
+          type: string
+          required: true
+        - name: text
+          label: Text darunter
+          type: text
+          description: Leer lassen = wird nicht angezeigt.
+        - name: mehr
+          label: Letztes Feld nach den Songs
+          type: string
+          description: Leer lassen = wird nicht angezeigt.
+      - name: refs
+        label: Bereich „Hier standen wir schon“
+        type: object
+        collapsible:
+          collapsed: true
+        fields:
+        - name: klein
+          label: Kleine Zeile über der Überschrift
+          type: string
+          description: Leer lassen = wird nicht angezeigt.
+        - name: titel
+          label: Überschrift
+          type: string
+          required: true
+      - name: videos
+        label: Bereich mit den Videos
+        type: object
+        collapsible:
+          collapsed: true
+        fields:
+        - name: klein
+          label: Kleine Zeile über der Überschrift
+          type: string
+          description: Leer lassen = wird nicht angezeigt.
+        - name: titel
+          label: Überschrift
+          type: string
+          required: true
+      - name: anfrage
+        label: Kasten ganz unten
+        type: object
+        collapsible:
+          collapsed: true
+        fields:
+        - name: klein
+          label: Kleine Zeile über der Überschrift
+          type: string
+          description: Leer lassen = wird nicht angezeigt.
+        - name: titel
+          label: Überschrift
+          type: string
+          required: true
+        - name: text
+          label: Text
+          type: text
+          description: Leer lassen = wird nicht angezeigt.
+        - name: knopf
+          label: Button
+          type: string
+          required: true
+      - name: tab
+        label: Browser-Tab & Google
+        type: object
+        collapsible:
+          collapsed: true
+        fields:
+        - name: titel
+          label: Titel im Browser-Tab
+          type: string
+          required: true
+        - name: beschreibung
+          label: Beschreibung für Google
+          type: text
+          description: Ein bis zwei Sätze. Auf der Seite selbst nicht sichtbar.
+    - name: texte-band
+      label: Band
+      type: file
+      path: content/texte/band.json
+      format: json
+      fields:
+      - name: kopf
+        label: Kopf der Seite
+        type: object
+        collapsible:
+          collapsed: true
+        fields:
+        - name: klein
+          label: Kleine Zeile über der Überschrift
+          type: string
+          description: Leer lassen = wird nicht angezeigt.
+        - name: titel
+          label: Große Überschrift
+          type: string
+          required: true
+        - name: text
+          label: Text darunter
+          type: text
+          description: Leer lassen = wird nicht angezeigt.
+      - name: bilder
+        label: Hinweise auf den Porträts
+        type: object
+        collapsible:
+          collapsed: true
+        fields:
+        - name: maus
+          label: Hinweis am Computer
+          type: string
+          description: Leer lassen = wird nicht angezeigt.
+        - name: handy
+          label: Hinweis am Handy
+          type: string
+          description: Leer lassen = wird nicht angezeigt.
+        - name: live
+          label: Schildchen auf dem Live-Bild
+          type: string
+          description: Leer lassen = wird nicht angezeigt.
+      - name: fakten
+        label: Kästchen unter den Porträts
+        type: object
+        collapsible:
+          collapsed: true
+        fields:
+        - name: liste
+          label: Kästchen
+          type: object
+          list:
+            collapsible:
+              collapsed: true
+              summary: '{gross}'
+          fields:
+          - name: gross
+            label: Großer Text
+            type: string
+          - name: klein
+            label: Kleiner Text
+            type: string
+          description: Am schönsten sieht es mit 4 Kästchen aus. Alle löschen = Bereich verschwindet.
+      - name: tab
+        label: Browser-Tab & Google
+        type: object
+        collapsible:
+          collapsed: true
+        fields:
+        - name: titel
+          label: Titel im Browser-Tab
+          type: string
+          required: true
+        - name: beschreibung
+          label: Beschreibung für Google
+          type: text
+          description: Ein bis zwei Sätze. Auf der Seite selbst nicht sichtbar.
+    - name: texte-auftritte
+      label: Auftritte
+      type: file
+      path: content/texte/auftritte.json
+      format: json
+      fields:
+      - name: kopf
+        label: Kopf der Seite
+        type: object
+        collapsible:
+          collapsed: true
+        fields:
+        - name: klein
+          label: Kleine Zeile über der Überschrift
+          type: string
+          description: Leer lassen = wird nicht angezeigt.
+        - name: titel
+          label: Große Überschrift
+          type: string
+          required: true
+        - name: text
+          label: Text darunter
+          type: text
+          description: Leer lassen = wird nicht angezeigt.
+      - name: liste
+        label: Terminliste
+        type: object
+        collapsible:
+          collapsed: true
+        fields:
+        - name: anstehend
+          label: 'Überschrift: anstehende Termine'
+          type: string
+          required: true
+        - name: vergangen
+          label: 'Überschrift: vergangene Termine'
+          type: string
+          required: true
+        - name: archivlink
+          label: Link zum Archiv
+          type: string
+          description: Leer lassen = wird nicht angezeigt.
+        - name: leer
+          label: Text, wenn keine Termine anstehen
+          type: text
+          required: true
+        - name: leerLink
+          label: Link dahinter (führt zum Kontakt)
+          type: string
+          description: Leer lassen = wird nicht angezeigt.
+      - name: tab
+        label: Browser-Tab & Google
+        type: object
+        collapsible:
+          collapsed: true
+        fields:
+        - name: titel
+          label: Titel im Browser-Tab
+          type: string
+          required: true
+        - name: beschreibung
+          label: Beschreibung für Google
+          type: text
+          description: Ein bis zwei Sätze. Auf der Seite selbst nicht sichtbar.
+    - name: texte-archiv
+      label: Archiv
+      type: file
+      path: content/texte/archiv.json
+      format: json
+      fields:
+      - name: kopf
+        label: Kopf der Seite
+        type: object
+        collapsible:
+          collapsed: true
+        fields:
+        - name: klein
+          label: Kleine Zeile über der Überschrift
+          type: string
+          description: Leer lassen = wird nicht angezeigt.
+        - name: titel
+          label: Große Überschrift
+          type: string
+          required: true
+        - name: text
+          label: Text darunter
+          type: text
+          description: Leer lassen = wird nicht angezeigt.
+      - name: uebersicht
+        label: Übersicht mit den Karten
+        type: object
+        collapsible:
+          collapsed: true
+        fields:
+        - name: alle
+          label: Filter-Button für alle Jahre
+          type: string
+          required: true
+        - name: foto
+          label: Wort für 1 Foto
+          type: string
+          required: true
+        - name: fotos
+          label: Wort für mehrere Fotos
+          type: string
+          required: true
+        - name: video
+          label: Wort für 1 Video
+          type: string
+          required: true
+        - name: videos
+          label: Wort für mehrere Videos
+          type: string
+          required: true
+        - name: ohneBild
+          label: Text auf Karten ohne Foto
+          type: string
+          description: Leer lassen = wird nicht angezeigt.
+        - name: leer
+          label: Text, wenn das Archiv leer ist
+          type: string
+          required: true
+      - name: detail
+        label: Seite eines einzelnen Auftritts
+        type: object
+        collapsible:
+          collapsed: true
+        fields:
+        - name: zurueck
+          label: Link zurück
+          type: string
+          required: true
+        - name: videos
+          label: 'Überschrift: Videos'
+          type: string
+          required: true
+        - name: fotos
+          label: 'Überschrift: Fotos'
+          type: string
+          required: true
+        - name: fehltTitel
+          label: 'Auftritt nicht gefunden: Überschrift'
+          type: string
+          required: true
+        - name: fehltText
+          label: 'Auftritt nicht gefunden: Text'
+          type: string
+          required: true
+        - name: fehltKnopf
+          label: 'Auftritt nicht gefunden: Button'
+          type: string
+          required: true
+      - name: reaktionen
+        label: Kasten mit den Emoji-Reaktionen
+        type: object
+        collapsible:
+          collapsed: true
+        fields:
+        - name: titel
+          label: Überschrift
+          type: string
+          required: true
+        - name: text
+          label: Text
+          type: text
+          description: Leer lassen = wird nicht angezeigt.
+        - name: hinweis
+          label: Kleiner Hinweis darunter
+          type: text
+          description: Leer lassen = wird nicht angezeigt.
+        - name: rock
+          label: Name von 🤘 (beim Drüberfahren)
+          type: string
+          required: true
+        - name: fire
+          label: Name von 🔥
+          type: string
+          required: true
+        - name: love
+          label: Name von ❤️
+          type: string
+          required: true
+        - name: haha
+          label: Name von 😂
+          type: string
+          required: true
+        - name: clap
+          label: Name von 🙌
+          type: string
+          required: true
+      - name: tab
+        label: Browser-Tab & Google
+        type: object
+        collapsible:
+          collapsed: true
+        fields:
+        - name: titel
+          label: Titel im Browser-Tab
+          type: string
+          required: true
+        - name: beschreibung
+          label: Beschreibung für Google
+          type: text
+          description: Ein bis zwei Sätze. Auf der Seite selbst nicht sichtbar.
+    - name: texte-kontakt
+      label: Kontakt
+      type: file
+      path: content/texte/kontakt.json
+      format: json
+      fields:
+      - name: kopf
+        label: Kopf der Seite
+        type: object
+        collapsible:
+          collapsed: true
+        fields:
+        - name: klein
+          label: Kleine Zeile über der Überschrift
+          type: string
+          description: Leer lassen = wird nicht angezeigt.
+        - name: titel
+          label: Große Überschrift
+          type: string
+          required: true
+        - name: text
+          label: Text darunter
+          type: text
+          description: Leer lassen = wird nicht angezeigt.
+      - name: infos
+        label: Infos für Veranstalter
+        type: object
+        collapsible:
+          collapsed: true
+        fields:
+        - name: klein
+          label: Kleine Zeile über der Überschrift
+          type: string
+          description: Leer lassen = wird nicht angezeigt.
+        - name: titel
+          label: Überschrift
+          type: string
+          required: true
+        - name: text
+          label: Text
+          type: text
+          description: Leer lassen = wird nicht angezeigt.
+        - name: fakten
+          label: Kurzinfos im Kasten
+          type: object
+          list:
+            collapsible:
+              collapsed: true
+              summary: '{gross}'
+          fields:
+          - name: gross
+            label: Großer Text
+            type: string
+          - name: klein
+            label: Kleiner Text
+            type: string
+          description: Am schönsten sieht es mit 2 aus. Alle löschen = Kasten verschwindet.
+        - name: refs
+          label: Überschrift über den bisherigen Auftritten
+          type: string
+          required: true
+        - name: riderTitel
+          label: 'Techrider: fetter Text'
+          type: string
+          description: Leer lassen = wird nicht angezeigt.
+        - name: riderText
+          label: 'Techrider: Text dahinter'
+          type: string
+          description: Leer lassen = wird nicht angezeigt.
+        - name: riderKnopf
+          label: 'Techrider: Button'
+          type: string
+          required: true
+      - name: formular
+        label: 'Formular: Beschriftungen'
+        type: object
+        collapsible:
+          collapsed: true
+        fields:
+        - name: titel
+          label: Überschrift
+          type: string
+          required: true
+        - name: text
+          label: Text darunter
+          type: text
+          description: Leer lassen = wird nicht angezeigt.
+        - name: thema
+          label: 'Feld: Thema'
+          type: string
+          required: true
+        - name: themaBooking
+          label: Auswahl 1
+          type: string
+          required: true
+          description: Steht auch im Betreff der Mail, die bei euch ankommt.
+        - name: themaRider
+          label: Auswahl 2
+          type: string
+          required: true
+        - name: themaAllgemein
+          label: Auswahl 3
+          type: string
+          required: true
+        - name: themaPresse
+          label: Auswahl 4
+          type: string
+          required: true
+        - name: name
+          label: 'Feld: Name'
+          type: string
+          required: true
+        - name: email
+          label: 'Feld: E-Mail'
+          type: string
+          required: true
+        - name: event
+          label: 'Feld: Veranstaltung'
+          type: string
+          required: true
+        - name: eventBeispiel
+          label: Beispieltext im Feld Veranstaltung
+          type: string
+          description: Leer lassen = wird nicht angezeigt.
+        - name: datum
+          label: 'Feld: Wunschtermin'
+          type: string
+          required: true
+        - name: ort
+          label: 'Feld: Ort'
+          type: string
+          required: true
+        - name: ortBeispiel
+          label: Beispieltext im Feld Ort
+          type: string
+          description: Leer lassen = wird nicht angezeigt.
+        - name: optional
+          label: Zusatz bei freiwilligen Feldern
+          type: string
+          description: Leer lassen = wird nicht angezeigt.
+        - name: nachricht
+          label: 'Feld: Nachricht'
+          type: string
+          required: true
+        - name: nachrichtBeispiel
+          label: Beispieltext im Feld Nachricht
+          type: string
+          description: Leer lassen = wird nicht angezeigt.
+        - name: datenschutz
+          label: Text neben dem Häkchen
+          type: text
+          required: true
+          description: Das Wort in [eckigen Klammern] wird automatisch zum Link auf eure Datenschutzseite.
+        - name: knopf
+          label: Button zum Absenden
+          type: string
+          required: true
+      - name: meldungen
+        label: 'Formular: Meldungen'
+        type: object
+        collapsible:
+          collapsed: true
+        fields:
+        - name: laeuft
+          label: Button während des Sendens
+          type: string
+          required: true
+        - name: ok
+          label: Meldung, wenn es geklappt hat
+          type: text
+          required: true
+        - name: fehler
+          label: Meldung bei einem Fehler
+          type: text
+          required: true
+      - name: tab
+        label: Browser-Tab & Google
+        type: object
+        collapsible:
+          collapsed: true
+        fields:
+        - name: titel
+          label: Titel im Browser-Tab
+          type: string
+          required: true
+        - name: beschreibung
+          label: Beschreibung für Google
+          type: text
+          description: Ein bis zwei Sätze. Auf der Seite selbst nicht sichtbar.
+    - name: texte-socials
+      label: Socials
+      type: file
+      path: content/texte/socials.json
+      format: json
+      fields:
+      - name: kopf
+        label: Kopf der Seite
+        type: object
+        collapsible:
+          collapsed: true
+        fields:
+        - name: klein
+          label: Kleine Zeile über der Überschrift
+          type: string
+          description: Leer lassen = wird nicht angezeigt.
+        - name: titel
+          label: Große Überschrift
+          type: string
+          required: true
+        - name: text
+          label: Text darunter
+          type: text
+          description: Leer lassen = wird nicht angezeigt.
+      - name: karten
+        label: Karten der Social-Kanäle
+        type: object
+        collapsible:
+          collapsed: true
+        fields:
+        - name: ansehen
+          label: Link auf der Karte
+          type: string
+          required: true
+        - name: bald
+          label: Text, wenn der Link noch fehlt
+          type: string
+          required: true
+      - name: posts
+        label: Bereich „Aktuelle Posts“
+        type: object
+        collapsible:
+          collapsed: true
+        description: Erscheint nur, wenn unter „Socials & Freunde“ ein Beitrag verlinkt ist.
+        fields:
+        - name: titel
+          label: Überschrift
+          type: string
+          required: true
+        - name: post
+          label: Überschrift im Kasten
+          type: string
+          required: true
+          description: '{Kanal} wird automatisch durch Instagram oder Facebook ersetzt.'
+        - name: hinweis
+          label: Hinweis im Kasten
+          type: text
+          required: true
+        - name: knopf
+          label: Button
+          type: string
+          required: true
+      - name: freunde
+        label: Bereich „Freunde der Band“
+        type: object
+        collapsible:
+          collapsed: true
+        fields:
+        - name: titel
+          label: Überschrift
+          type: string
+          required: true
+        - name: bald
+          label: Text, wenn die Website noch fehlt
+          type: string
+          required: true
+      - name: tab
+        label: Browser-Tab & Google
+        type: object
+        collapsible:
+          collapsed: true
+        fields:
+        - name: titel
+          label: Titel im Browser-Tab
+          type: string
+          required: true
+        - name: beschreibung
+          label: Beschreibung für Google
+          type: text
+          description: Ein bis zwei Sätze. Auf der Seite selbst nicht sichtbar.
+    - name: texte-rechtliches
+      label: Impressum & Datenschutz (Überschriften)
+      type: file
+      path: content/texte/rechtliches.json
+      format: json
+      fields:
+      - name: impressum
+        label: Impressum
+        type: object
+        collapsible:
+          collapsed: true
+        fields:
+        - name: klein
+          label: Kleine Zeile über der Überschrift
+          type: string
+          description: Leer lassen = wird nicht angezeigt.
+        - name: titel
+          label: Große Überschrift
+          type: string
+          required: true
+        - name: text
+          label: Text darunter
+          type: text
+          description: Leer lassen = wird nicht angezeigt.
+        - name: tab
+          label: Titel im Browser-Tab
+          type: string
+          required: true
+      - name: datenschutz
+        label: Datenschutz
+        type: object
+        collapsible:
+          collapsed: true
+        fields:
+        - name: klein
+          label: Kleine Zeile über der Überschrift
+          type: string
+          description: Leer lassen = wird nicht angezeigt.
+        - name: titel
+          label: Große Überschrift
+          type: string
+          required: true
+        - name: text
+          label: Text darunter
+          type: text
+          description: Leer lassen = wird nicht angezeigt.
+        - name: tab
+          label: Titel im Browser-Tab
+          type: string
+          required: true
+    - name: texte-allgemein
+      label: Menü, Footer & Wiederkehrendes
+      type: file
+      path: content/texte/allgemein.json
+      format: json
+      fields:
+      - name: menue
+        label: Menü
+        type: object
+        collapsible:
+          collapsed: true
+        description: Am besten kurz halten, damit alles in eine Zeile passt.
+        fields:
+        - name: start
+          label: Startseite
+          type: string
+          required: true
+        - name: band
+          label: Band
+          type: string
+          required: true
+        - name: auftritte
+          label: Auftritte
+          type: string
+          required: true
+        - name: archiv
+          label: Archiv
+          type: string
+          required: true
+        - name: socials
+          label: Socials
+          type: string
+          required: true
+        - name: kontakt
+          label: Kontakt (farbiger Button)
+          type: string
+          required: true
+        - name: mobil
+          label: Spruch unten im Handy-Menü
+          type: string
+          description: Leer lassen = wird nicht angezeigt.
+      - name: footer
+        label: Footer
+        type: object
+        collapsible:
+          collapsed: true
+        description: Die Kurzbeschreibung im Footer steht unter „Einstellungen“.
+        fields:
+        - name: seiten
+          label: 'Überschrift: Seiten'
+          type: string
+          required: true
+        - name: kontakt
+          label: Link zum Kontakt
+          type: string
+          required: true
+        - name: folgen
+          label: 'Überschrift: Folgen'
+          type: string
+          required: true
+        - name: instagram
+          label: 'Link: Instagram'
+          type: string
+          required: true
+        - name: facebook
+          label: 'Link: Facebook'
+          type: string
+          required: true
+        - name: impressum
+          label: 'Link: Impressum'
+          type: string
+          required: true
+        - name: datenschutz
+          label: 'Link: Datenschutz'
+          type: string
+          required: true
+        - name: rechts
+          label: Text ganz unten rechts
+          type: string
+          description: Leer lassen = wird nicht angezeigt.
+      - name: rueckblick
+        label: Karten „Hier standen wir schon“
+        type: object
+        collapsible:
+          collapsed: true
+        fields:
+        - name: link
+          label: Link auf der Karte (Startseite)
+          type: string
+          required: true
+
+  # ---------------------------------------------------------
   - name: legal
     label: Impressum & Datenschutz
     type: file
@@ -261,9 +1187,6 @@ content:
             type: string
           - name: ort
             label: Heimatort
-            type: string
-          - name: claim
-            label: Claim
             type: string
           - name: kurz
             label: Kurzbeschreibung (Footer)
