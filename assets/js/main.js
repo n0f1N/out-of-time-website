@@ -25,6 +25,8 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  // Adressen aus dem Admin-Bereich: nur http(s), mailto, tel und eigene Seiten, kein javascript: o. Ä.
+  const url = (u) => { const s = String(u ?? "").replace(/[\u0000-\u0020]/g, ""); return /^[a-z][a-z0-9+.-]*:/i.test(s) && !/^(https?|mailto|tel):/i.test(s) ? "#" : esc(s); };
   const ml = (s) => esc(String(s ?? "").trim()).replace(/\r?\n/g, "<br>"); // Zeilenumbrüche übernehmen
   // Wie ml, zusätzlich mit Links in der Schreibweise [Text](Adresse). Erlaubt: Websites, E-Mail und eigene Seiten.
   const mll = (s) => ml(s).replace(/\[([^\[\]]+)\]\(\s*([^\s()<>]+)\s*\)/g, (alles, text, ziel) => {
@@ -151,9 +153,9 @@
           <div class="footer__brand"><img src="assets/img/logo-600.png" alt="Out Of Time Logo" loading="lazy"><p>${ml(D.band.kurz)}</p></div>
           <div><h4>${esc(t("footer.seiten", "Seiten"))}</h4><ul>${foot}</ul></div>
           <div><h4>${esc(t("footer.folgen", "Folgen"))}</h4><ul>
-            <li><a href="${esc(D.band.instagram)}" target="_blank" rel="noopener">${esc(t("footer.instagram", "Instagram"))}</a></li>
-            <li><a href="${esc(D.band.facebook)}" target="_blank" rel="noopener">${esc(t("footer.facebook", "Facebook"))}</a></li>
-            ${yt ? `<li><a href="${esc(yt)}" target="_blank" rel="noopener">${esc(t("footer.youtube", "YouTube"))}</a></li>` : ""}
+            <li><a href="${url(D.band.instagram)}" target="_blank" rel="noopener">${esc(t("footer.instagram", "Instagram"))}</a></li>
+            <li><a href="${url(D.band.facebook)}" target="_blank" rel="noopener">${esc(t("footer.facebook", "Facebook"))}</a></li>
+            ${yt ? `<li><a href="${url(yt)}" target="_blank" rel="noopener">${esc(t("footer.youtube", "YouTube"))}</a></li>` : ""}
           </ul></div>
           <div><h4>${esc(t("footer.recht", "Rechtliches"))}</h4><ul>
             <li><a href="impressum.html">${esc(t("footer.impressum", "Impressum"))}</a></li><li><a href="datenschutz.html">${esc(t("footer.datenschutz", "Datenschutz"))}</a></li>
@@ -219,7 +221,7 @@
       <div class="next__actions">
         <a class="btn btn--primary" href="auftritte.html">${esc(t("naechster.alle", "Alle Termine"))} ${ICON.arrow}</a>
         <button class="btn btn--ghost" id="icsBtn" type="button">${ICON.download} ${esc(t("naechster.kalender", "In Kalender speichern"))}</button>
-        ${g.link ? `<a class="btn btn--ghost" href="${esc(g.link)}" target="_blank" rel="noopener">${esc(t("naechster.infos", "Infos zur Veranstaltung"))}</a>` : ""}
+        ${g.link ? `<a class="btn btn--ghost" href="${url(g.link)}" target="_blank" rel="noopener">${esc(t("naechster.infos", "Infos zur Veranstaltung"))}</a>` : ""}
       </div>`;
     $("#icsBtn").addEventListener("click", () => downloadIcs(g));
     const nums = Object.fromEntries($$(".cd__num", box).map((n) => [n.dataset.u, n]));
@@ -358,7 +360,7 @@
         <div class="gig__meta">${g.zeitText ? `<span>${ICON.clock}${esc(g.zeitText)}</span>` : ""}<span>${ICON.pin}${esc(g.ort)}</span></div></div>
       <span class="badge">${esc(g.art)}</span>`;
     if (isPast) return `<a class="gig gig--past" href="archiv-auftritt.html?id=${encodeURIComponent(g.id)}">${inner}</a>`;
-    return g.link ? `<a class="gig" href="${esc(g.link)}" target="_blank" rel="noopener">${inner}</a>` : `<article class="gig">${inner}</article>`;
+    return g.link ? `<a class="gig" href="${url(g.link)}" target="_blank" rel="noopener">${inner}</a>` : `<article class="gig">${inner}</article>`;
   }
   function auftritte() {
     const up = upcoming(), pa = past();
@@ -499,7 +501,7 @@
     const kanal = (k, std, x) => t(k, std).replace(/\{Kanal\}/gi, () => x.name);
     $("#socials").innerHTML = D.socials.map((s) => {
       const inner = `<div class="ico">${ICON[s.key] || ICON.globe}</div><h3>${esc(s.name)}</h3><p>${esc(s.handle)}</p><p>${ml(s.text)}</p>${s.url ? `<span class="go">${esc(t("karten.ansehen", "Ansehen →"))}</span>` : `<span class="go muted">${esc(t("karten.bald", "Folgt bald"))}</span>`}`;
-      return s.url ? `<a class="social" href="${esc(s.url)}" target="_blank" rel="noopener">${inner}</a>` : `<div class="social social--off">${inner}</div>`;
+      return s.url ? `<a class="social" href="${url(s.url)}" target="_blank" rel="noopener">${inner}</a>` : `<div class="social social--off">${inner}</div>`;
     }).join("");
     const withPost = D.socials.filter((x) => x.post && ["instagram", "facebook"].includes(x.key));
     if (withPost.length) {
@@ -525,7 +527,7 @@
       <div class="friend gborder">
         <div class="friend__img">${f.bild ? `<img class="photo" src="${esc(f.bild)}" alt="${esc(f.name)}" loading="lazy">` : phBox(i + 2, "Foto", "", "border-radius:50%")}</div>
         <div><h3>${esc(f.name)}</h3><p>${mll(f.text)}</p></div>
-        <div class="friend__links">${f.url ? `<a class="btn btn--ghost" href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.label || "Zur Website")} ${ICON.arrow}</a>` : ""}${f.insta ? `<a class="btn btn--ghost" href="${esc(insta(f.insta))}" target="_blank" rel="noopener">${ICON.instagram} ${esc(t("freunde.insta", "Zu Instagram"))}</a>` : ""}${f.url || f.insta ? "" : `<span class="badge">${esc(t("freunde.bald", "Link folgt"))}</span>`}</div>
+        <div class="friend__links">${f.url ? `<a class="btn btn--ghost" href="${url(f.url)}" target="_blank" rel="noopener">${esc(f.label || "Zur Website")} ${ICON.arrow}</a>` : ""}${f.insta ? `<a class="btn btn--ghost" href="${esc(insta(f.insta))}" target="_blank" rel="noopener">${ICON.instagram} ${esc(t("freunde.insta", "Zu Instagram"))}</a>` : ""}${f.url || f.insta ? "" : `<span class="badge">${esc(t("freunde.bald", "Link folgt"))}</span>`}</div>
       </div>`).join("");
   }
 
