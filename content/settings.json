@@ -1,7 +1,6 @@
 {
   "testMode": true,
   "formEndpoint": "https://api.formdall.de/api/v1/f/Wy8BK2aywE0mDWms68sVlq16eL8JgHQxeA1Lx5T7",
-  "formKey": "d46d3938-a6ee-4ef3-abf1-e96347d82b1f",
   "band": {
     "name": "Out Of Time",
     "ort": "Wittlich",
