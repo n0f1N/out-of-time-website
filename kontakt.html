@@ -7,62 +7,63 @@
 <meta name="description" content="Out Of Time buchen oder Kontakt aufnehmen: Infos für Veranstalter und Kontaktformular.">
 <meta name="theme-color" content="#07070b">
 <link rel="icon" type="image/png" href="assets/img/favicon.png?v=2">
-<link rel="stylesheet" href="assets/css/style.css">
+<script>/* Texte erst zeigen, wenn sie geladen sind (kein Aufblitzen alter Texte) */(function(c){c.add("laedt");setTimeout(function(){c.remove("laedt")},2500)})(document.documentElement.classList)</script>
+<link rel="stylesheet" href="assets/css/style.css?v=10">
 </head>
 <body data-page="kontakt">
 <div id="site-header"></div>
 <main id="main">
 <section class="pagehero"><div class="container">
-  <span class="eyebrow">Booking &amp; Kontakt</span>
-  <h1>Schreibt uns</h1>
-  <p class="lead">Ihr plant ein Fest oder habt eine Frage? Unten findet ihr alles, was ihr für eine Anfrage wissen müsst – und direkt darunter das Formular.</p>
+  <span class="eyebrow" data-t="kopf.klein" data-opt>Booking &amp; Kontakt</span>
+  <h1 data-t="kopf.titel">Schreibt uns</h1>
+  <p class="lead" data-t="kopf.text" data-opt>Ihr plant ein Fest oder habt eine Frage? Unten findet ihr alles, was ihr für eine Anfrage wissen müsst – und direkt darunter das Formular.</p>
 </div></section>
 <section class="section" style="padding-top:20px"><div class="container">
   <div class="split">
     <div class="info reveal">
-      <span class="eyebrow">Für Veranstalter</span>
-      <h2 class="title" style="font-size:clamp(2rem,4vw,3rem)">Euer Fest. Unsere Bühne.</h2>
-      <p>Wir sind Out Of Time aus Wittlich und bringen bekannte Songs aus Rock und Pop in unserem eigenen, rockigen Stil auf die Bühne – von Partyhits bis zu echten Rockklassikern. Im Mittelpunkt stehen die Musik, die Interaktion mit dem Publikum und eine energiegeladene Live-Show.</p>
-      <p class="keyline"><span><b>3+ Std.</b> Programm am Stück</span><span><b>Auf Anfrage</b> Preis &amp; Verfügbarkeit</span></p>
-      <h3 class="info__sub">Hier standen wir schon</h3>
+      <span class="eyebrow" data-t="infos.klein" data-opt>Für Veranstalter</span>
+      <h2 class="title" style="font-size:clamp(2rem,4vw,3rem)" data-t="infos.titel">Euer Fest. Unsere Bühne.</h2>
+      <p data-t="infos.text" data-opt>Wir sind Out Of Time aus Wittlich und bringen bekannte Songs aus Rock und Pop in unserem eigenen, rockigen Stil auf die Bühne – von Partyhits bis zu echten Rockklassikern. Im Mittelpunkt stehen die Musik, die Interaktion mit dem Publikum und eine energiegeladene Live-Show.</p>
+      <p class="keyline" id="fakten"><span><b>3+ Std.</b> Programm am Stück</span><span><b>Auf Anfrage</b> Preis &amp; Verfügbarkeit</span></p>
+      <h3 class="info__sub" data-t="infos.refs">Hier standen wir schon</h3>
       <div class="refs refs--contact" id="refs"></div>
       <div class="rider">
-        <p><b>Technik-Rider?</b> Gibt es auf Anfrage.</p>
-        <button class="btn btn--ghost" type="button" id="riderBtn">Techrider anfragen</button>
+        <p><b data-t="infos.riderTitel" data-opt>Technik-Rider?</b> <span data-t="infos.riderText" data-opt>Gibt es auf Anfrage.</span></p>
+        <button class="btn btn--ghost" type="button" id="riderBtn" data-t="infos.riderKnopf">Techrider anfragen</button>
       </div>
     </div>
 
     <form class="form gborder reveal" id="cform" novalidate>
-      <h2>Nachricht senden</h2>
-      <p class="sub">Direkt hier auf der Seite – ihr müsst dafür keine Mail-App öffnen.</p>
-      <div class="field"><label for="topic">Worum geht's?</label>
+      <h2 data-t="formular.titel">Nachricht senden</h2>
+      <p class="sub" data-t="formular.text" data-opt>Direkt hier auf der Seite – ihr müsst dafür keine Mail-App öffnen.</p>
+      <div class="field"><label for="topic" data-t="formular.thema">Worum geht's?</label>
         <select id="topic" name="topic">
-          <option value="booking">Booking-Anfrage</option>
-          <option value="techrider">Techrider anfragen</option>
-          <option value="allgemein">Allgemeine Nachricht</option>
-          <option value="presse">Presse &amp; Sonstiges</option>
+          <option value="booking" data-t="formular.themaBooking">Booking-Anfrage</option>
+          <option value="techrider" data-t="formular.themaRider">Techrider anfragen</option>
+          <option value="allgemein" data-t="formular.themaAllgemein">Allgemeine Nachricht</option>
+          <option value="presse" data-t="formular.themaPresse">Presse &amp; Sonstiges</option>
         </select></div>
       <div class="row2">
-        <div class="field"><label for="name">Name</label><input id="name" name="name" type="text" autocomplete="name" required></div>
-        <div class="field"><label for="email">E-Mail</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="name" data-t="formular.name">Name</label><input id="name" name="name" type="text" autocomplete="name" required></div>
+        <div class="field"><label for="email" data-t="formular.email">E-Mail</label><input id="email" name="email" type="email" autocomplete="email" required></div>
       </div>
       <div class="cond">
-        <div class="field"><label for="event">Veranstaltung <i>(optional)</i></label><input id="event" name="event" type="text" placeholder="z. B. Weinfest, Firmenfeier, Geburtstag"></div>
+        <div class="field"><label for="event"><span data-t="formular.event">Veranstaltung</span> <i data-t="formular.optional" data-opt>(optional)</i></label><input id="event" name="event" type="text" data-tp="formular.eventBeispiel" placeholder="z. B. Weinfest, Firmenfeier, Geburtstag"></div>
         <div class="row2">
-          <div class="field"><label for="date">Wunschtermin <i>(optional)</i></label><input id="date" name="date" type="date"></div>
-          <div class="field"><label for="place">Ort <i>(optional)</i></label><input id="place" name="place" type="text" placeholder="Ort der Veranstaltung"></div>
+          <div class="field"><label for="date"><span data-t="formular.datum">Wunschtermin</span> <i data-t="formular.optional" data-opt>(optional)</i></label><input id="date" name="date" type="date"></div>
+          <div class="field"><label for="place"><span data-t="formular.ort">Ort</span> <i data-t="formular.optional" data-opt>(optional)</i></label><input id="place" name="place" type="text" data-tp="formular.ortBeispiel" placeholder="Ort der Veranstaltung"></div>
         </div>
       </div>
-      <div class="field"><label for="message">Nachricht</label><textarea id="message" name="message" required placeholder="Erzählt uns kurz, worum es geht …"></textarea></div>
+      <div class="field"><label for="message" data-t="formular.nachricht">Nachricht</label><textarea id="message" name="message" required data-tp="formular.nachrichtBeispiel" placeholder="Erzählt uns kurz, worum es geht …"></textarea></div>
       <div class="hp" aria-hidden="true"><label>Bitte leer lassen<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-      <label class="check"><input type="checkbox" name="privacy" required><span>Ich habe die <a href="datenschutz.html" target="_blank">Datenschutzerklärung</a> gelesen und bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage verwendet werden.</span></label>
-      <button class="btn btn--primary" id="sendBtn" type="submit">Nachricht senden</button>
+      <label class="check"><input type="checkbox" name="privacy" required><span id="dsText">Ich habe die <a href="datenschutz.html" target="_blank">Datenschutzerklärung</a> gelesen und bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage verwendet werden.</span></label>
+      <button class="btn btn--primary" id="sendBtn" type="submit" data-t="formular.knopf">Nachricht senden</button>
       <div class="status" id="status" role="status" aria-live="polite"></div>
     </form>
   </div>
 </div></section>
 </main>
 <div id="site-footer"></div>
-<script src="assets/js/main.js"></script>
+<script src="assets/js/main.js?v=10"></script>
 </body>
 </html>
