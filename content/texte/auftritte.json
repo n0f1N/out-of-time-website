@@ -1,8 +1,8 @@
 {
   "kopf": {
     "klein": "Live dabei sein",
-    "titel": "Auftritte",
-    "text": "Hier findet ihr, wo wir als Nächstes spielen – und wo wir schon überall waren."
+    "titel": "Unsere Auftritte",
+    "text": "Wo wir als Nächstes spielen und wo wir schon überall waren."
   },
   "liste": {
     "anstehend": "Anstehend",
@@ -12,7 +12,7 @@
     "leerLink": "Oder fragt uns an!"
   },
   "tab": {
-    "titel": "Auftritte – Out Of Time",
-    "beschreibung": "Alle Termine von Out Of Time: anstehende und vergangene Auftritte mit Datum, Ort und Art der Veranstaltung."
+    "titel": "Auftritte – Out of Time",
+    "beschreibung": "Alle Termine von Out of Time: anstehende und vergangene Auftritte mit Datum, Ort und Art der Veranstaltung."
   }
 }
