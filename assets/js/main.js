@@ -40,32 +40,60 @@
   const page = document.body.dataset.page;
 
   /* ---------- Besucherstatistik (Umami, ohne Cookies) ----------
-     Läuft nur, wenn im Admin-Bereich unter Einstellungen eine Website ID steht, und nur auf der echten Domain. */
-  (() => {
+     Läuft nur, wenn im Admin-Bereich unter Einstellungen eine Website ID steht UND der Besucher im Banner zugestimmt hat.
+     Die Auswahl merkt sich der Browser für 6 Monate, danach wird neu gefragt. */
+  const statistik = (() => {
     const eintrag = String(D.statistikId || "");
     const id = (eintrag.match(/[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}/i) || [])[0]; // ID allein oder ganzer Code-Schnipsel
-    if (!id) return;
-    const quelle = (eintrag.match(/https:\/\/(?:[a-z0-9-]+\.)?umami\.is\/script\.js/i) || ["https://cloud.umami.is/script.js"])[0];
-    // Zusätze in der Adresse (z. B. Klick-Kennungen von Facebook) nicht mitschicken, nur die Auftritts-ID im Archiv
-    window.ootStatistik = (art, daten) => {
-      try {
-        const u = new URL(daten.url, location.origin), auftritt = u.searchParams.get("id");
-        daten.url = u.pathname + (auftritt ? `?id=${encodeURIComponent(auftritt)}` : "");
-      } catch (e) { /* Adresse unverändert lassen */ }
-      return daten;
+    const nichtVerfolgen = [navigator.doNotTrack, window.doNotTrack].some((x) => x === "1" || x === "yes");
+    if (!id || nichtVerfolgen) return null; // keine Statistik eingerichtet oder „Nicht verfolgen“ an: gar nicht erst fragen
+    const KEY = "oot-statistik", DAUER = 182 * 864e5;
+    let gestartet = false;
+    const lesen = () => { try { const w = JSON.parse(localStorage.getItem(KEY)); return w && Date.now() - w.zeit < DAUER ? w.wahl : ""; } catch (e) { return ""; } };
+    const merken = (wahl) => { try { localStorage.setItem(KEY, JSON.stringify({ wahl, zeit: Date.now() })); } catch (e) { /* gilt dann nur für diese Seite */ } };
+    const start = () => {
+      if (gestartet) return;
+      gestartet = true;
+      const quelle = (eintrag.match(/https:\/\/(?:[a-z0-9-]+\.)?umami\.is\/script\.js/i) || ["https://cloud.umami.is/script.js"])[0];
+      // Zusätze in der Adresse (z. B. Klick-Kennungen von Facebook) nicht mitschicken, nur die Auftritts-ID im Archiv
+      window.ootStatistik = (art, daten) => {
+        try {
+          const u = new URL(daten.url, location.origin), auftritt = u.searchParams.get("id");
+          daten.url = u.pathname + (auftritt ? `?id=${encodeURIComponent(auftritt)}` : "");
+        } catch (e) { /* Adresse unverändert lassen */ }
+        return daten;
+      };
+      const el = document.createElement("script");
+      el.defer = true; el.src = quelle;
+      el.dataset.websiteId = id;
+      el.dataset.domains = "outoftime-band.com,www.outoftime-band.com";
+      el.dataset.doNotTrack = "true";
+      el.dataset.beforeSend = "ootStatistik";
+      document.head.appendChild(el);
     };
-    const el = document.createElement("script");
-    el.defer = true; el.src = quelle;
-    el.dataset.websiteId = id;
-    el.dataset.domains = "outoftime-band.com,www.outoftime-band.com";
-    el.dataset.doNotTrack = "true";
-    el.dataset.beforeSend = "ootStatistik";
-    document.head.appendChild(el);
+    const fragen = (fokus) => {
+      $("#frage")?.remove();
+      document.body.insertAdjacentHTML("beforeend", `
+        <section class="frage" id="frage" aria-labelledby="frage-titel">
+          <h2 id="frage-titel" tabindex="-1">${ml(t("statistik.titel", "Dürfen wir mitzählen?"))}</h2>
+          <p>${mll(t("statistik.text", "Wir würden gern wissen, wie viele Leute uns besuchen und was sie interessiert. Ohne Cookies und ohne Werbung. Mehr dazu im [Datenschutz](datenschutz.html)."))}</p>
+          <div class="frage__btns"><button type="button" class="btn" data-wahl="nein">${esc(t("statistik.nein", "Nein, danke"))}</button><button type="button" class="btn" data-wahl="ja">${esc(t("statistik.ja", "Ja, gerne"))}</button></div>
+        </section>`);
+      const box = $("#frage");
+      $$("[data-wahl]", box).forEach((b) => b.addEventListener("click", () => {
+        merken(b.dataset.wahl);
+        box.remove();
+        if (b.dataset.wahl === "ja") start();
+        else if (gestartet) location.reload(); // Zustimmung zurückgenommen: Seite ohne Statistik neu laden
+      }));
+      if (fokus) $("#frage-titel").focus();
+    };
+    return { fragen, los: () => { const w = lesen(); if (w === "ja") start(); else if (!w) fragen(); } };
   })();
 
   /* ---------- Feste Texte ---------- */
   const val = (k) => { const v = k.split(".").reduce((o, x) => (o == null ? o : o[x]), T); return typeof v === "string" && !v.trim() ? undefined : v; };
-  const loaded = (k) => (/^(menue|footer|youtube|rueckblick\.)/.test(k) ? okAllg : okSeite);
+  const loaded = (k) => (/^(menue|footer|youtube|rueckblick\.|statistik\.|fehler\.)/.test(k) ? okAllg : okSeite);
   const t = (k, std) => { const v = val(k); return typeof v === "string" ? v : std; };       // Pflichttext: leer = Standardtext
   const topt = (k, std) => { const v = val(k); return typeof v === "string" ? v : loaded(k) ? "" : std; }; // freiwillig: leer = weg
   const tlist = (k, std) => { const v = val(k); return Array.isArray(v) ? v : loaded(k) ? [] : std; };
@@ -185,12 +213,16 @@
           </ul></div>
           <div><h4>${esc(t("footer.recht", "Rechtliches"))}</h4><ul>
             <li><a href="impressum.html">${esc(t("footer.impressum", "Impressum"))}</a></li><li><a href="datenschutz.html">${esc(t("footer.datenschutz", "Datenschutz"))}</a></li>
+            ${statistik ? `<li><button type="button" id="statistik-link">${esc(t("statistik.link", "Statistik-Einstellung"))}</button></li>` : ""}
           </ul></div>
         </div>
         <div class="footer__bottom"><span>© ${new Date().getFullYear()} ${esc(D.band.name || "Out Of Time")}${D.band.ort ? ` · ${esc(D.band.ort)}` : ""}</span><span>${esc(topt("footer.rechts", "Rock & Pop Cover · Livemusik"))}</span></div>
       </div></footer>`;
 
     if (D.testMode) document.body.insertAdjacentHTML("beforeend", '<div class="testpill"><b>Testversion</b> · Platzhalter-Inhalte</div>');
+
+    $("#statistik-link")?.addEventListener("click", () => statistik.fragen(true));
+    if (page === "fehler") $(".skip").href = location.pathname + "#main"; // die Fehlerseite kann unter jeder Adresse erscheinen
 
     const nav = $("#nav"), burger = $("#burger"), menu = $("#mobilemenu");
     const setOpen = (open) => {
@@ -562,6 +594,7 @@
   layout();
   ({ home, band, auftritte, archiv, "archiv-detail": archivDetail, kontakt, socials }[page] || (() => {}))();
   document.documentElement.classList.remove("laedt");
+  if (statistik) statistik.los();
   $$(".ico[data-ico]").forEach((el) => (el.innerHTML = ICON[el.dataset.ico] || ""));
   reveal();
   // Sprungziele wie socials.html#freunde: erst springen, wenn die Inhalte da sind

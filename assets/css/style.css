@@ -408,6 +408,8 @@ select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(
 .legal:empty{min-height:100vh} /* Platz halten, bis der Text geladen ist */
 .legal h2{font-size:1.8rem;margin:2em 0 .5em}
 .legal p,.legal li{color:#cdcddb}
+.legal a{color:var(--c-cyan);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;overflow-wrap:anywhere;transition:color .2s}
+.legal a:hover,.legal a:focus-visible{color:#fff}
 .legal ul{list-style:disc;padding-left:1.3em}
 .todo{background:rgba(230,0,126,.16);border-bottom:1px dashed var(--c-magenta);padding:0 4px;border-radius:3px}
 
@@ -421,6 +423,19 @@ select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(
 .footer li{margin-bottom:8px}
 .footer li a{color:var(--muted);transition:color .2s}
 .footer li a:hover{color:#fff}
+.footer li button{padding:0;border:0;background:none;font:inherit;text-align:left;color:var(--muted);cursor:pointer;transition:color .2s}
+.footer li button:hover{color:#fff}
+
+/* Frage zur Besucherstatistik (beide Knöpfe absichtlich gleich auffällig) */
+.frage{position:fixed;right:18px;bottom:18px;z-index:95;width:min(430px,calc(100vw - 28px));padding:22px 24px 24px;border-radius:var(--radius);border:1px solid transparent;background:linear-gradient(#0d0d14,#0d0d14) padding-box,var(--grad) border-box;box-shadow:0 24px 60px -18px rgba(0,0,0,.9);animation:frage-rein .5s var(--ease) both}
+.frage h2{margin:0 0 8px;font-size:1.6rem;outline:0}
+.frage p{margin:0 0 18px;font-size:1rem;line-height:1.5;color:#cdcddb}
+.frage__btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.frage .btn{padding:13px 10px;font-size:1.05rem;color:#fff;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.28)}
+.frage .btn:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.5)}
+@keyframes frage-rein{from{opacity:0;transform:translateY(20px)}}
+@media (max-width:560px){.frage{right:14px;bottom:14px;padding:18px 18px 18px}}
+@media (prefers-reduced-motion:reduce){.frage{animation:none}}
 .footer__bottom{margin-top:clamp(28px,4vw,48px);padding-top:20px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;color:var(--muted);font-size:.9rem}
 
 /* Responsive ----------------------------------------------------------- */
