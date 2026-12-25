@@ -1,6 +1,7 @@
 {
   "testMode": true,
   "formEndpoint": "https://api.formdall.de/api/v1/f/Wy8BK2aywE0mDWms68sVlq16eL8JgHQxeA1Lx5T7",
+  "statistikId": "<script defer src=\"https://cloud.umami.is/script.js\" data-website-id=\"7e6dd75c-9569-4990-b0ed-36231bf82d24\"></script>",
   "band": {
     "name": "Out Of Time",
     "ort": "Wittlich",
