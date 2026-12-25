@@ -1167,6 +1167,10 @@ content:
         label: Adresse des Formular-Dienstes
         type: string
         description: "Leer = Formular läuft im Testmodus und sendet nichts."
+      - name: statistikId
+        label: Besucherstatistik (Umami Website ID)
+        type: string
+        description: "Website ID aus Umami einfügen. Leer = keine Statistik. Erst eintragen, wenn der Absatz zu Umami im Datenschutz steht."
       - name: formKey
         label: Zugangsschlüssel des Formular-Dienstes
         type: string
