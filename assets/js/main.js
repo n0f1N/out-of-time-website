@@ -37,6 +37,30 @@
   });
   const page = document.body.dataset.page;
 
+  /* ---------- Besucherstatistik (Umami, ohne Cookies) ----------
+     Läuft nur, wenn im Admin-Bereich unter Einstellungen eine Website ID steht, und nur auf der echten Domain. */
+  (() => {
+    const eintrag = String(D.statistikId || "");
+    const id = (eintrag.match(/[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}/i) || [])[0]; // ID allein oder ganzer Code-Schnipsel
+    if (!id) return;
+    const quelle = (eintrag.match(/https:\/\/(?:[a-z0-9-]+\.)?umami\.is\/script\.js/i) || ["https://cloud.umami.is/script.js"])[0];
+    // Zusätze in der Adresse (z. B. Klick-Kennungen von Facebook) nicht mitschicken, nur die Auftritts-ID im Archiv
+    window.ootStatistik = (art, daten) => {
+      try {
+        const u = new URL(daten.url, location.origin), auftritt = u.searchParams.get("id");
+        daten.url = u.pathname + (auftritt ? `?id=${encodeURIComponent(auftritt)}` : "");
+      } catch (e) { /* Adresse unverändert lassen */ }
+      return daten;
+    };
+    const el = document.createElement("script");
+    el.defer = true; el.src = quelle;
+    el.dataset.websiteId = id;
+    el.dataset.domains = "outoftime-band.com,www.outoftime-band.com";
+    el.dataset.doNotTrack = "true";
+    el.dataset.beforeSend = "ootStatistik";
+    document.head.appendChild(el);
+  })();
+
   /* ---------- Feste Texte ---------- */
   const val = (k) => { const v = k.split(".").reduce((o, x) => (o == null ? o : o[x]), T); return typeof v === "string" && !v.trim() ? undefined : v; };
   const loaded = (k) => (/^(menue|footer|youtube|rueckblick\.)/.test(k) ? okAllg : okSeite);
