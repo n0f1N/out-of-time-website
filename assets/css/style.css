@@ -405,6 +405,7 @@ select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(
 
 /* Rechtstexte */
 .legal{max-width:78ch}
+.legal:empty{min-height:100vh} /* Platz halten, bis der Text geladen ist */
 .legal h2{font-size:1.8rem;margin:2em 0 .5em}
 .legal p,.legal li{color:#cdcddb}
 .legal ul{list-style:disc;padding-left:1.3em}

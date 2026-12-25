@@ -12,6 +12,8 @@
   const TEXTE = { home: "start", band: "band", auftritte: "auftritte", archiv: "archiv", "archiv-detail": "archiv", kontakt: "kontakt", socials: "socials", legal: "rechtliches" }[document.body.dataset.page];
   const loadTexte = (n) => fetch(`content/texte/${n}.json`, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   const texte = Promise.all([loadTexte("allgemein"), TEXTE ? loadTexte(TEXTE) : null]);
+  // Impressum & Datenschutz gleich mitladen, damit der Text sofort da ist
+  const legalLaden = document.body.dataset.page === "legal" ? fetch("content/legal.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null) : null;
   let okAllg = false, okSeite = false;
   try {
     const parts = await Promise.all(FILES.map((f) => fetch(`content/${f}.json`, { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error(f); return r.json(); })));
@@ -585,14 +587,14 @@
         }
       });
     };
-    try {
-      const L = await fetch("content/legal.json", { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error("legal"); return r.json(); });
-      const html = box && L[box.dataset.legal];
+    const L = await legalLaden;
+    if (box) {
+      const html = L && L[box.dataset.legal];
       if (html && html.trim()) {
         const doc = new DOMParser().parseFromString(html, "text/html");
         clean(doc.body);
         box.innerHTML = doc.body.innerHTML;
-      }
-    } catch (e) { /* Fallback: der feste Text in der HTML-Datei bleibt stehen */ }
+      } else box.innerHTML = "<p>Der Text konnte gerade nicht geladen werden. Bitte lade die Seite neu.</p>";
+    }
   }
 })();
