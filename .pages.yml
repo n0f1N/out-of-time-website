@@ -1120,6 +1120,59 @@ content:
           label: Kleiner Hinweis
           type: string
           description: Leer lassen = Standardtext. Der Hinweis gehört zum Datenschutz und sollte bleiben.
+      - name: statistik
+        label: Banner zur Besucherstatistik
+        type: object
+        collapsible:
+          collapsed: true
+        description: Erscheint nur, wenn unter „Einstellungen“ eine Umami Website ID steht.
+        fields:
+        - name: titel
+          label: 'Überschrift'
+          type: string
+          description: Leer lassen = Standardtext.
+        - name: text
+          label: 'Text'
+          type: text
+          description: "Leer lassen = Standardtext. Links gehen so: [Datenschutz](datenschutz.html)"
+        - name: ja
+          label: 'Knopf: Ja'
+          type: string
+          description: Leer lassen = Standardtext.
+        - name: nein
+          label: 'Knopf: Nein'
+          type: string
+          description: Leer lassen = Standardtext.
+        - name: link
+          label: 'Link im Footer'
+          type: string
+          description: Leer lassen = Standardtext.
+      - name: fehler
+        label: Fehlerseite (Seite nicht gefunden)
+        type: object
+        collapsible:
+          collapsed: true
+        fields:
+        - name: klein
+          label: 'Kleine Zeile'
+          type: string
+          description: Leer lassen = Standardtext.
+        - name: titel
+          label: 'Überschrift'
+          type: string
+          description: Leer lassen = Standardtext.
+        - name: text
+          label: 'Text'
+          type: text
+          description: Leer lassen = Standardtext.
+        - name: start
+          label: 'Knopf: Startseite'
+          type: string
+          description: Leer lassen = Standardtext.
+        - name: auftritte
+          label: 'Knopf: Auftritte'
+          type: string
+          description: Leer lassen = Standardtext.
       - name: rueckblick
         label: Karten „Hier standen wir schon“
         type: object
@@ -1170,7 +1223,7 @@ content:
       - name: statistikId
         label: Besucherstatistik (Umami Website ID)
         type: string
-        description: "Website ID aus Umami einfügen. Leer = keine Statistik. Erst eintragen, wenn der Absatz zu Umami im Datenschutz steht."
+        description: "Website ID aus Umami einfügen. Leer = keine Statistik und kein Banner. Gezählt wird nur, wer im Banner zustimmt."
       - name: formKey
         label: Zugangsschlüssel des Formular-Dienstes
         type: string
