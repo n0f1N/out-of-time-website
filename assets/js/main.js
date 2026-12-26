@@ -308,17 +308,30 @@
     if (page === "home" && sec) sec.hidden = !refs.length;
   }
 
-  function videoEl(v) {
-    const cover = `<div class="video__cover"></div><img class="video__logo" src="assets/img/logo-192.png" width="44" height="44" alt="" loading="lazy">`;
-    if (v.youtube) {
+  // YouTube-Kennung aus einem ganzen Link (watch, youtu.be, shorts, live, embed) oder aus der Kennung selbst
+  const ytId = (x) => { const s = String(x || "").trim(); return (s.match(/(?:youtu\.be\/|[?&]v=|\/(?:shorts|live|embed)\/)([\w-]{11})/) || s.match(/^([\w-]{11})$/) || [])[1] || ""; };
+  // Bild und kleine Zeile: erst das, was im Admin steht, sonst automatisch vom Auftritt, zu dem das Video gehört
+  function videoEl(v, i = 0, gig = null) {
+    const id = ytId(v.youtube);
+    const von = gig || (id && D.gigs.find((g) => (g.videos || []).some((x) => ytId(x.youtube) === id)));
+    const fotos = ((von && von.photos) || []).filter((p) => p && p.src);
+    const bild = path(v.bild) || (fotos.length ? fotos[i % fotos.length].src : "");
+    const zeile = v.zeile || (von && !gig ? String(von.title || "").trim() : "");
+    const cover = bild ? `<div class="video__cover video__cover--foto"><img src="${esc(bild)}" alt="" loading="lazy"></div>` : `<div class="video__cover"></div>`;
+    const kopf = `${zeile ? `<em>${esc(zeile)}</em>` : ""}${esc(String(v.title || "").trim())}`;
+    if (id) {
       const hint = t("youtube.hinweis", "Beim Abspielen werden Daten an YouTube übertragen.");
-      return `<div class="video" data-yt="${esc(v.youtube)}">${cover}
-        <button class="video__play" type="button" aria-label="Video abspielen: ${esc(v.title)}. ${esc(hint)}"><i>${ICON.play}</i></button><span class="video__cap">${esc(v.title)}<small>${esc(hint)}</small></span></div>`;
+      return `<div class="video" data-yt="${id}">${cover}
+        <button class="video__play" type="button" aria-label="Video abspielen: ${esc(v.title)}. ${esc(hint)}"><i>${ICON.play}</i></button><span class="video__cap">${kopf}<small>${esc(hint)}</small></span></div>`;
     }
-    return `<div class="video">${cover}<span class="ph__tag video__tag">Video-Platzhalter</span><span class="video__cap">${esc(v.title)}</span></div>`;
+    return `<div class="video">${cover}<span class="ph__tag video__tag">Video-Platzhalter</span><span class="video__cap">${kopf}</span></div>`;
   }
   function bindVideos(root = document) {
+    // Handy/Tablet: ohne Maus werden die Farben echt, sobald das Video in der Bildschirmmitte ist
+    const mitte = matchMedia("(hover:none)").matches && "IntersectionObserver" in window
+      ? new IntersectionObserver((es) => es.forEach((x) => x.target.classList.toggle("is-bunt", x.isIntersecting)), { rootMargin: "-42% 0px -42% 0px" }) : null;
     $$(".video[data-yt]", root).forEach((box) => {
+      mitte?.observe(box);
       $(".video__play", box).addEventListener("click", () => {
         box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(box.dataset.yt)}?autoplay=1&rel=0" title="Video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>`;
       });
@@ -379,7 +392,7 @@
     $("#songs").innerHTML = D.songs.map((s) => `<li class="chip">${esc(s)}</li>`).join("") + (topt("songs.mehr", "… und viele mehr") ? `<li class="chip chip--more">${esc(topt("songs.mehr", "… und viele mehr"))}</li>` : "");
     renderRefs($("#refs"));
     $("#videos").closest("section").hidden = !D.homeVideos.length;
-    $("#videos").innerHTML = D.homeVideos.map(videoEl).join("");
+    $("#videos").innerHTML = D.homeVideos.map((v, i) => videoEl(v, i)).join("");
     bindVideos($("#videos"));
   }
 
@@ -486,7 +499,7 @@
       <section class="section" style="padding-top:20px"><div class="container">
         ${g.text ? `<p class="lead" style="margin-bottom:40px">${mll(g.text)}</p>` : ""}
         ${videos.length ? `<h2 class="subhead" style="display:block;margin:0 0 18px"><span style="font-size:2rem;font-family:var(--head);font-weight:800;text-transform:uppercase">${esc(t("detail.videos", "Videos"))}</span></h2>
-          <div class="grid-2" id="vids" style="margin-bottom:48px">${videos.map(videoEl).join("")}</div>` : ""}
+          <div class="grid-2" id="vids" style="margin-bottom:48px">${videos.map((v, i) => videoEl(v, i, g)).join("")}</div>` : ""}
         ${photos.length ? `<h2 style="font-size:2rem;margin-bottom:18px">${esc(t("detail.fotos", "Fotos"))}</h2>
           <div class="gallery" id="gallery">${photos.map((p, i) => `<button type="button" class="gallery__item"${p.src ? ` data-src="1" data-i="${i}" aria-label="Foto ${i + 1} vergrößern"` : ' tabindex="-1" aria-label="Foto-Platzhalter"'}>${photoEl(p, i)}</button>`).join("")}</div>` : ""}
         <div class="pager" style="margin-top:40px">
