@@ -18,5 +18,11 @@
     "Kraftklub",
     "ABBA",
     "Bon Jovi"
+  ],
+  "homeVideos": [
+    {
+      "youtube": "https://www.youtube.com/watch?v=i94t5jVzzw0",
+      "title": "Sex on Fire"
+    }
   ]
 }
