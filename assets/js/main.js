@@ -310,12 +310,15 @@
 
   // YouTube-Kennung aus einem ganzen Link (watch, youtu.be, shorts, live, embed) oder aus der Kennung selbst
   const ytId = (x) => { const s = String(x || "").trim(); return (s.match(/(?:youtu\.be\/|[?&]v=|\/(?:shorts|live|embed)\/)([\w-]{11})/) || s.match(/^([\w-]{11})$/) || [])[1] || ""; };
-  // Bild und kleine Zeile: erst das, was im Admin steht, sonst automatisch vom Auftritt, zu dem das Video gehört
-  function videoEl(v, i = 0, gig = null) {
+  // Von Enno ausgesuchte Bandfotos, passend zugeschnitten. Neue Videos bekommen eins aus VIDEO_NEUTRAL, bis im Admin ein Vorschaubild gewählt ist.
+  const VIDEO_BILD = { i94t5jVzzw0: "wald", "1vmMoo3cbIU": "jukufe-blau", q8wCgWY52oA: "jukufe-handy", m6OQPeUF9bY: "jukufe-rot", RoESuIlsMdw: "esch", _bm1YRPPBxc: "konz", "2Q1hYDH5sco": "zelt", "Gn-qrZcoZE4": "saeubrenner", luG8pCFrQNo: "nuerburgring" };
+  const VIDEO_NEUTRAL = ["bass", "jukufe-rot", "nuerburgring"];
+  const videoBild = (id) => `assets/img/video/${VIDEO_BILD[id] || VIDEO_NEUTRAL[[...id].reduce((n, c) => n + c.charCodeAt(0), 0) % VIDEO_NEUTRAL.length]}.jpg`;
+  // Bild und kleine Zeile: erst das, was im Admin steht, sonst automatisch
+  function videoEl(v, gig = null) {
     const id = ytId(v.youtube);
     const von = gig || (id && D.gigs.find((g) => (g.videos || []).some((x) => ytId(x.youtube) === id)));
-    const fotos = ((von && von.photos) || []).filter((p) => p && p.src);
-    const bild = path(v.bild) || (fotos.length ? fotos[i % fotos.length].src : "");
+    const bild = path(v.bild) || (id ? videoBild(id) : "");
     const zeile = v.zeile || (von && !gig ? String(von.title || "").trim() : "");
     const cover = bild ? `<div class="video__cover video__cover--foto"><img src="${esc(bild)}" alt="" loading="lazy"></div>` : `<div class="video__cover"></div>`;
     const kopf = `${zeile ? `<em>${esc(zeile)}</em>` : ""}${esc(String(v.title || "").trim())}`;
@@ -392,7 +395,7 @@
     $("#songs").innerHTML = D.songs.map((s) => `<li class="chip">${esc(s)}</li>`).join("") + (topt("songs.mehr", "… und viele mehr") ? `<li class="chip chip--more">${esc(topt("songs.mehr", "… und viele mehr"))}</li>` : "");
     renderRefs($("#refs"));
     $("#videos").closest("section").hidden = !D.homeVideos.length;
-    $("#videos").innerHTML = D.homeVideos.map((v, i) => videoEl(v, i)).join("");
+    $("#videos").innerHTML = D.homeVideos.map((v) => videoEl(v)).join("");
     bindVideos($("#videos"));
   }
 
@@ -499,7 +502,7 @@
       <section class="section" style="padding-top:20px"><div class="container">
         ${g.text ? `<p class="lead" style="margin-bottom:40px">${mll(g.text)}</p>` : ""}
         ${videos.length ? `<h2 class="subhead" style="display:block;margin:0 0 18px"><span style="font-size:2rem;font-family:var(--head);font-weight:800;text-transform:uppercase">${esc(t("detail.videos", "Videos"))}</span></h2>
-          <div class="grid-2" id="vids" style="margin-bottom:48px">${videos.map((v, i) => videoEl(v, i, g)).join("")}</div>` : ""}
+          <div class="grid-2" id="vids" style="margin-bottom:48px">${videos.map((v) => videoEl(v, g)).join("")}</div>` : ""}
         ${photos.length ? `<h2 style="font-size:2rem;margin-bottom:18px">${esc(t("detail.fotos", "Fotos"))}</h2>
           <div class="gallery" id="gallery">${photos.map((p, i) => `<button type="button" class="gallery__item"${p.src ? ` data-src="1" data-i="${i}" aria-label="Foto ${i + 1} vergrößern"` : ' tabindex="-1" aria-label="Foto-Platzhalter"'}>${photoEl(p, i)}</button>`).join("")}</div>` : ""}
         <div class="pager" style="margin-top:40px">
