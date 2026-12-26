@@ -69,12 +69,22 @@ content:
             list: true
             fields:
               - name: youtube
-                label: YouTube-Video-ID
+                label: YouTube-Link
                 type: string
-                description: "Das ist der Teil nach v= im Link, z. B. dQw4w9WgXcQ"
+                description: "Einfach den ganzen Link einfügen. Die Video-ID allein geht auch."
               - name: title
                 label: Titel
                 type: string
+              - name: zeile
+                label: Kleine Zeile über dem Titel (freiwillig)
+                type: string
+                description: "Leer lassen = Auf der Startseite steht automatisch der Auftritt, wenn das Video auch dort im Archiv ist."
+              - name: bild
+                label: Vorschaubild (freiwillig, quer)
+                type: image
+                options:
+                  maxsize: 3MB
+                description: "Leer lassen = automatisch ein Foto vom Auftritt."
           - name: ref
             label: Bei „Hier standen wir schon“ anzeigen
             type: boolean
@@ -143,11 +153,22 @@ content:
         list: true
         fields:
           - name: youtube
-            label: YouTube-Video-ID
+            label: YouTube-Link
             type: string
+            description: "Einfach den ganzen Link einfügen. Die Video-ID allein geht auch."
           - name: title
             label: Titel
             type: string
+          - name: zeile
+            label: Kleine Zeile über dem Titel (freiwillig)
+            type: string
+            description: "Leer lassen = Auf der Startseite steht automatisch der Auftritt, wenn das Video auch dort im Archiv ist."
+          - name: bild
+            label: Vorschaubild (freiwillig, quer)
+            type: image
+            options:
+              maxsize: 3MB
+            description: "Leer lassen = automatisch ein Foto vom Auftritt."
 
   # ---------------------------------------------------------
   - name: socials
