@@ -84,7 +84,7 @@ content:
                 type: image
                 options:
                   maxsize: 3MB
-                description: "Leer lassen = automatisch ein Foto vom Auftritt."
+                description: "Leer lassen = automatisch ein neutrales Bandfoto."
           - name: ref
             label: Bei „Hier standen wir schon“ anzeigen
             type: boolean
@@ -168,7 +168,7 @@ content:
             type: image
             options:
               maxsize: 3MB
-            description: "Leer lassen = automatisch ein Foto vom Auftritt."
+            description: "Leer lassen = automatisch ein neutrales Bandfoto."
 
   # ---------------------------------------------------------
   - name: socials
