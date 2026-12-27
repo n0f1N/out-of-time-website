@@ -176,6 +176,35 @@
   const photoEl = (p, i, label = "Foto-Platzhalter") =>
     p.src ? `<img class="photo" src="${esc(p.src)}" alt="${esc(p.alt || "")}" loading="lazy">` : phBox(i, label, pad(i + 1));
 
+  const sil = '<svg viewBox="0 0 200 160" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><circle cx="100" cy="54" r="34"/><path d="M18 160c0-46 37-72 82-72s82 26 82 72z"/></svg>';
+
+  /* ---------- Fehlende Bilder ----------
+     Wurde ein Bild im Admin gelöscht, ist aber noch irgendwo eingetragen, wird es ausgeblendet statt eine leere Fläche zu zeigen. */
+  const fehlt = new Set();
+  document.addEventListener("error", (e) => {
+    const img = e.target;
+    if (!(img instanceof HTMLImageElement) || !img.getAttribute("src")) return;
+    const src = img.getAttribute("src"); fehlt.add(src);
+    const box = (sel) => img.closest(sel);
+    let b;
+    if ((b = box(".gallery__item"))) {
+      const g = b.parentElement; b.remove();
+      if (!g.children.length) { g.previousElementSibling?.remove(); g.remove(); } // kein Foto mehr übrig: Überschrift auch weg
+    } else if ((b = box(".marquee__item"))) {
+      const m = box(".marquee"), setz = b.parentElement; b.remove();
+      if (!setz.children.length) m.closest("section").hidden = true; else dispatchEvent(new Event("resize")); // Laufband neu messen
+    } else if ((b = box(".acard"))) {
+      const gig = D.gigs.find((x) => x.id === new URL(b.href).searchParams.get("id"));
+      const p = ((gig && gig.photos) || []).find((x) => x.src && !fehlt.has(x.src)); // nächstes Foto vom selben Auftritt
+      if (p) { img.alt = p.alt || ""; img.src = p.src; } else img.outerHTML = phBox(3, esc(topt("uebersicht.ohneBild", "Keine Fotos")));
+    } else if ((b = box(".member__portrait"))) img.outerHTML = `<div class="ph" style="position:absolute;inset:0"></div>${sil}`;
+    else if ((b = box(".member__live"))) img.outerHTML = '<div class="ph ph--live" style="position:absolute;inset:0"></div>';
+    else if ((b = box(".video__cover"))) {
+      const id = box(".video")?.dataset.yt, ersatz = id ? videoBild(id) : "";
+      if (ersatz && !fehlt.has(ersatz)) img.src = ersatz; else { img.remove(); b.classList.remove("video__cover--foto"); }
+    } else if ((b = box(".friend__img"))) img.outerHTML = phBox(2, "", "", "border-radius:50%");
+  }, true);
+
   /* ---------- Navigation & Footer ---------- */
   const NAV = [
     { href: "index.html", label: t("menue.start", "Start"), page: "home" },
@@ -401,7 +430,6 @@
 
   /* ---------- Band ---------- */
   function band() {
-    const sil = '<svg viewBox="0 0 200 160" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><circle cx="100" cy="54" r="34"/><path d="M18 160c0-46 37-72 82-72s82 26 82 72z"/></svg>';
     $("#members").innerHTML = D.members.map((m, i) => {
       const portrait = m.portrait
         ? `<img class="photo" src="${esc(m.portrait)}" alt="Portrait von ${esc(m.name)}" loading="lazy">`
@@ -472,12 +500,16 @@
     lb.innerHTML = `<button class="lb-close" aria-label="Schließen">×</button><button class="lb-prev" aria-label="Zurück">‹</button><img alt=""><button class="lb-next" aria-label="Weiter">›</button>`;
     document.body.appendChild(lb);
     let cur = 0; const img = $("img", lb);
-    const show = (n) => { cur = (n + real.length) % real.length; img.src = real[cur].src; img.alt = real[cur].alt || ""; };
+    const show = (n, dir = 1) => {
+      cur = (n + real.length) % real.length;
+      for (let i = 0; i < real.length && fehlt.has(real[cur].src); i++) cur = (cur + dir + real.length) % real.length; // fehlende Bilder überspringen
+      img.src = real[cur].src; img.alt = real[cur].alt || "";
+    };
     const close = () => lb.classList.remove("is-open");
     $$(".gallery__item[data-src]").forEach((b) => b.addEventListener("click", () => { show(real.findIndex((r) => r.i === +b.dataset.i)); lb.classList.add("is-open"); }));
-    $(".lb-close", lb).onclick = close; $(".lb-prev", lb).onclick = () => show(cur - 1); $(".lb-next", lb).onclick = () => show(cur + 1);
+    $(".lb-close", lb).onclick = close; $(".lb-prev", lb).onclick = () => show(cur - 1, -1); $(".lb-next", lb).onclick = () => show(cur + 1);
     lb.addEventListener("click", (e) => e.target === lb && close());
-    document.addEventListener("keydown", (e) => { if (!lb.classList.contains("is-open")) return; if (e.key === "Escape") close(); if (e.key === "ArrowLeft") show(cur - 1); if (e.key === "ArrowRight") show(cur + 1); });
+    document.addEventListener("keydown", (e) => { if (!lb.classList.contains("is-open")) return; if (e.key === "Escape") close(); if (e.key === "ArrowLeft") show(cur - 1, -1); if (e.key === "ArrowRight") show(cur + 1); });
   }
 
   function archivDetail() {
