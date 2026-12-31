@@ -2,7 +2,7 @@
   "hero": {
     "zeile1": "Wir spielen,",
     "zeile2": "was ihr feiert.",
-    "text": "Rock- und Pop-Cover in unserem eigenen rockigen Stil. Von Partyhits bis zu echten Klassikern, mindestens drei Stunden Programm, null Stillstand.",
+    "text": "Rock- und Pop-Cover in unserem eigenen rockigen Stil. Von Partyhits bis zu echten Klassikern, mit Songs für über drei Stunden und null Stillstand.",
     "knopf1": "Band anfragen",
     "knopf2": "Nächste Auftritte"
   },
@@ -11,8 +11,8 @@
     "titel": "Eine Show, die mitreißt",
     "karten": [
       {
-        "titel": "3+ Stunden Programm",
-        "text": "Wir spielen drei Stunden und mehr. Genug Zeit für Partyhits, Mitsing-Momente und echte Klassiker."
+        "titel": "So lange du willst",
+        "text": "Vom kurzen Set bis zum ganzen Abend: Du sagst, wie lange. Wir haben Songs für über drei Stunden."
       },
       {
         "titel": "Rock & Pop in unserem Stil",
