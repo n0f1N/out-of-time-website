@@ -772,6 +772,10 @@ content:
           label: Überschrift über den bisherigen Auftritten
           type: string
           required: true
+        - name: archivlink
+          label: Link zum Archiv darunter
+          type: string
+          required: true
         - name: riderTitel
           label: 'Techrider: fetter Text'
           type: string
