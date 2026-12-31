@@ -4,7 +4,7 @@
       "key": "instagram",
       "name": "Instagram",
       "handle": "@out.of.time.band",
-      "text": "Fotos, Stories und Backstage – hier sind wir am aktivsten.",
+      "text": "Fotos, Stories und Backstage. Hier sind wir am aktivsten.",
       "url": "https://www.instagram.com/out.of.time.band/"
     },
     {
@@ -20,12 +20,19 @@
       "handle": "@OutofTime_yt",
       "text": "Live-Videos von unseren Auftritten.",
       "url": "https://www.youtube.com/@OutofTime_yt"
+    },
+    {
+      "key": "whatsapp",
+      "name": "WhatsApp",
+      "handle": "Kanal von Out of Time",
+      "text": "Neue Termine und Neuigkeiten direkt aufs Handy.",
+      "url": "https://whatsapp.com/channel/0029Vb8kWZ42phHMmCMvgS1U"
     }
   ],
   "friends": [
     {
       "name": "Eventflash",
-      "text": "Unser Tontechniker und Freund, der uns regelmäßig begleitet – ohne ihn klingt's nur halb so gut!",
+      "text": "Unser Tontechniker und Freund, der uns regelmäßig begleitet. Ohne ihn klingt's nur halb so gut!",
       "url": "https://event-flash.de/",
       "label": "Zur Website",
       "insta": "https://www.instagram.com/eventflash.de/",

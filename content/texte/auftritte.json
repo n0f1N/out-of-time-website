@@ -8,11 +8,11 @@
     "anstehend": "Anstehend",
     "vergangen": "Vergangen",
     "archivlink": "Zum Archiv mit Fotos & Videos →",
-    "leer": "Aktuell stehen keine Termine fest – schaut bald wieder vorbei.",
-    "leerLink": "Oder fragt uns an!"
+    "leer": "Aktuell stehen keine Termine fest. Schau bald wieder vorbei.",
+    "leerLink": "Oder frag uns an!"
   },
   "tab": {
-    "titel": "Auftritte – Out of Time",
+    "titel": "Auftritte | Out of Time",
     "beschreibung": "Alle Termine von Out of Time: anstehende und vergangene Auftritte mit Datum, Ort und Art der Veranstaltung."
   }
 }

@@ -2,7 +2,7 @@
   "kopf": {
     "klein": "Wer sind wir überhaupt?",
     "titel": "Die Band",
-    "text": "Out of Time aus Wittlich – fünf Musiker, ein Ziel: \nAlles zu spielen, was die Leute feiern und mitsingen können."
+    "text": "Out of Time aus Wittlich. Fünf Musiker, ein Ziel:\nalles spielen, was die Leute feiern und mitsingen können."
   },
   "bilder": {
     "maus": "Drüberfahren: live",
@@ -30,7 +30,7 @@
     ]
   },
   "tab": {
-    "titel": "Die Band – Out of Time",
-    "beschreibung": "Lernt Out of Time kennen: Die Mitglieder der Coverband aus Wittlich."
+    "titel": "Die Band | Out of Time",
+    "beschreibung": "Lern Out of Time kennen: Die Mitglieder der Coverband aus Wittlich."
   }
 }

@@ -2,7 +2,7 @@
   "hero": {
     "zeile1": "Wir spielen,",
     "zeile2": "was ihr feiert.",
-    "text": "Rock- und Pop-Cover in unserem eigenen rockigen Stil von Partyhits bis zu echten Klassikern. Mindestens drei Stunden Programm, null Stillstand.",
+    "text": "Rock- und Pop-Cover in unserem eigenen rockigen Stil. Von Partyhits bis zu echten Klassikern, mindestens drei Stunden Programm, null Stillstand.",
     "knopf1": "Band anfragen",
     "knopf2": "Nächste Auftritte"
   },
@@ -12,15 +12,15 @@
     "karten": [
       {
         "titel": "3+ Stunden Programm",
-        "text": "Wir spielen bis zu 3+ Stunden – genug Zeit für Partyhits, Mitsing-Momente und echte Klassiker."
+        "text": "Wir spielen drei Stunden und mehr. Genug Zeit für Partyhits, Mitsing-Momente und echte Klassiker."
       },
       {
-        "titel": "Rock & Pop – in unserem Stil",
+        "titel": "Rock & Pop in unserem Stil",
         "text": "Bekannte Songs, aber nicht einfach nachgespielt: Wir packen sie in unseren eigenen, rockigen Sound."
       },
       {
         "titel": "Publikum im Mittelpunkt",
-        "text": "Ihr seid das wichtigste für uns. Interaktion und eine energiegeladene Live-Show gehören zu jedem Auftritt."
+        "text": "Ihr seid das Wichtigste für uns. Interaktion und eine energiegeladene Live-Show gehören zu jedem Auftritt."
       }
     ]
   },
@@ -35,18 +35,18 @@
     "stunden": "Stunden",
     "minuten": "Minuten",
     "sekunden": "Sekunden",
-    "heute": "Heute live – kommt vorbei!",
+    "heute": "Heute live, komm vorbei!",
     "alle": "Alle Termine",
     "kalender": "In Kalender speichern",
     "infos": "Infos zur Veranstaltung",
     "leerTitel": "Gerade steht noch nichts fest",
-    "leerText": "Schau bald wieder vorbei oder frag uns direkt an – wir freuen uns auf eure Anfrage.",
+    "leerText": "Schau bald wieder vorbei oder frag uns direkt an. Wir freuen uns auf deine Nachricht.",
     "leerKnopf": "Band anfragen"
   },
   "songs": {
     "klein": "Auszug aus der Setlist",
     "titel": "Das spielen wir",
-    "text": "Unser Ziel: alles spielen, was ihr feiert und mitsingen könnt.\nHier ein paar Beispiele – die ganze Setlist gibt's live.",
+    "text": "Unser Ziel: alles spielen, was ihr feiert und mitsingen könnt.\nHier ein paar Beispiele, die ganze Setlist gibt's live.",
     "mehr": "… und viele mehr"
   },
   "refs": {
@@ -58,13 +58,13 @@
     "titel": "Live in Aktion"
   },
   "anfrage": {
-    "klein": "Eure nächste Veranstaltung",
+    "klein": "Deine nächste Veranstaltung",
     "titel": "Livemusik, die hängen bleibt",
-    "text": "Stadtfest, Weinfest, Firmenfeier oder Party: Schreibt uns, worum es geht – wir melden uns schnell zurück.",
+    "text": "Stadtfest, Weinfest, Firmenfeier oder Party? Schreib uns, worum es geht. Wir melden uns schnell zurück.",
     "knopf": "Jetzt anfragen"
   },
   "tab": {
-    "titel": "Out Of Time – Rock & Pop live aus Wittlich",
-    "beschreibung": "Out Of Time: Coverband aus Wittlich. Rock- und Pop-Hits im eigenen rockigen Stil – von Partyhits bis Rockklassiker. Jetzt anfragen."
+    "titel": "Out of Time | Rock & Pop live aus Wittlich",
+    "beschreibung": "Out of Time: Coverband aus Wittlich. Rock- und Pop-Hits im eigenen rockigen Stil, von Partyhits bis Rockklassiker. Jetzt anfragen."
   }
 }

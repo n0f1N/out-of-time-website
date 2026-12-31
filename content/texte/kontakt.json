@@ -1,13 +1,13 @@
 {
   "kopf": {
     "klein": "Booking & Kontakt",
-    "titel": "Schreibt uns",
-    "text": "Ihr plant eine Veranstaltung oder habt eine Frage? \nUnten findet ihr alles, was ihr für eine Anfrage wissen müsst – und direkt darunter das Formular."
+    "titel": "Schreib uns",
+    "text": "Du planst eine Veranstaltung oder hast eine Frage? Hier findest du alles Wichtige für deine Anfrage und gleich dazu das Formular."
   },
   "infos": {
     "klein": "Für Veranstalter",
     "titel": "Euer Fest. Unsere Bühne.",
-    "text": "Wir sind Out of Time aus Wittlich und bringen bekannte Songs aus Rock und Pop in unserem eigenen, rockigen Stil auf die Bühne – von Partyhits bis zu echten Klassikern. Im Mittelpunkt stehen die Musik, die Interaktion mit dem Publikum und eine energiegeladene Live-Show.",
+    "text": "Wir sind Out of Time aus Wittlich und bringen bekannte Songs aus Rock und Pop in unserem eigenen, rockigen Stil auf die Bühne, von Partyhits bis zu echten Klassikern. Im Mittelpunkt stehen die Musik, die Interaktion mit dem Publikum und eine energiegeladene Live-Show.",
     "fakten": [
       {
         "gross": "3+ Std.",
@@ -25,7 +25,7 @@
   },
   "formular": {
     "titel": "Nachricht senden",
-    "text": "Direkt hier auf der Seite – keine Mail-App benötigt.",
+    "text": "Direkt hier auf der Seite, ganz ohne Mail-App.",
     "thema": "Worum geht's?",
     "themaBooking": "Booking-Anfrage",
     "themaRider": "Techrider anfragen",
@@ -40,17 +40,17 @@
     "ortBeispiel": "Ort der Veranstaltung",
     "optional": "(optional)",
     "nachricht": "Nachricht",
-    "nachrichtBeispiel": "Erzählt uns kurz, worum es geht …",
+    "nachrichtBeispiel": "Erzähl uns kurz, worum es geht …",
     "datenschutz": "Ich habe die [Datenschutzerklärung] gelesen und bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage verwendet werden.",
     "knopf": "Nachricht senden"
   },
   "meldungen": {
     "laeuft": "Wird gesendet …",
-    "ok": "Danke dir! Deine Nachricht ist bei uns angekommen – wir melden uns so schnell wie möglich.",
+    "ok": "Danke dir! Deine Nachricht ist bei uns angekommen. Wir melden uns so schnell wie möglich.",
     "fehler": "Das hat leider nicht geklappt. Bitte versuch es später nochmal oder schreib uns auf Instagram (@out.of.time.band)."
   },
   "tab": {
-    "titel": "Kontakt & Booking – Out of Time",
+    "titel": "Kontakt & Booking | Out of Time",
     "beschreibung": "Out of Time buchen oder Kontakt aufnehmen: Infos für Veranstalter und Kontaktformular."
   }
 }
