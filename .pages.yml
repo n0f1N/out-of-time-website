@@ -193,6 +193,7 @@ content:
                 - { value: instagram, label: Instagram }
                 - { value: facebook, label: Facebook }
                 - { value: youtube, label: YouTube }
+                - { value: whatsapp, label: WhatsApp-Kanal }
           - name: name
             label: Name
             type: string
@@ -1115,6 +1116,10 @@ content:
           label: 'Link: YouTube'
           type: string
           description: Leer lassen = „YouTube“. Erscheint, wenn unter „Socials & Freunde“ ein YouTube-Link steht.
+        - name: whatsapp
+          label: 'Link: WhatsApp-Kanal'
+          type: string
+          description: Leer lassen = „WhatsApp-Kanal“. Erscheint, wenn unter „Socials & Freunde“ ein WhatsApp-Link steht.
         - name: recht
           label: 'Überschrift: Rechtliches'
           type: string
