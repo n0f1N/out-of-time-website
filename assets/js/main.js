@@ -159,6 +159,7 @@
     instagram: svg('<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/>'),
     facebook: svg('<path d="M14 21v-8h2.6l.5-3H14V8.2c0-.9.4-1.7 1.8-1.7h1.4V3.8c-.4 0-1.4-.2-2.5-.2-2.5 0-4.2 1.5-4.2 4.3V10H8v3h2.5v8z"/>'),
     youtube: svg('<rect x="2.8" y="5.5" width="18.4" height="13" rx="4"/><path d="m10 9.2 5 2.8-5 2.8z" fill="currentColor"/>'),
+    whatsapp: svg('<path d="M4 20l1.2-4.1A8.2 8.2 0 1 1 8.300 19z"/><path d="M9 8.200c-.7.700-.500 2.200 1.300 4.100s3.500 2.300 4.300 1.600l.500-.900-2-1.200-.800.700c-.800-.300-1.700-1.200-2-2l.700-.800-1.100-2z" fill="currentColor" stroke="none"/>'),
     globe: svg('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z"/>'),
   };
 
@@ -222,30 +223,31 @@
     $("#site-header").innerHTML = `
       <a class="skip" href="#main">Zum Inhalt springen</a>
       <header class="nav" id="nav"><div class="nav__inner container">
-        <a class="brand" href="index.html" aria-label="Out Of Time – zur Startseite"><img class="brand__mark" src="assets/img/logo-192.png" width="46" height="46" alt=""><img class="brand__word" src="assets/img/wordmark.png" width="152" height="26" alt="Out Of Time"></a>
+        <a class="brand" href="index.html" aria-label="Out of Time, zur Startseite"><img class="brand__mark" src="assets/img/logo-192.png" width="46" height="46" alt=""><img class="brand__word" src="assets/img/wordmark.png" width="152" height="26" alt="Out of Time"></a>
         <nav class="nav__links" aria-label="Hauptnavigation">${links}</nav>
         <button class="burger" id="burger" aria-expanded="false" aria-controls="mobilemenu" aria-label="Menü öffnen"><span></span><span></span><span></span></button>
       </div></header>
-      <nav class="mobilemenu" id="mobilemenu" aria-label="Hauptnavigation mobil">${mlinks}<div class="mobilemenu__foot">${ml(topt("menue.mobil", "Rock & Pop live – aus Wittlich."))}</div></nav>`;
+      <nav class="mobilemenu" id="mobilemenu" aria-label="Hauptnavigation mobil">${mlinks}<div class="mobilemenu__foot">${ml(topt("menue.mobil", "Rock & Pop live aus Wittlich."))}</div></nav>`;
 
-    const yt = (D.socials || []).find((s) => s.key === "youtube" && s.url)?.url; // Link kommt aus „Socials & Freunde“
+    const kanalLink = (k) => (D.socials || []).find((s) => s.key === k && s.url)?.url, yt = kanalLink("youtube"), wa = kanalLink("whatsapp"); // Links kommen aus „Socials & Freunde“
     const foot = NAV.filter((n) => !n.cta).concat([{ href: "kontakt.html", label: t("footer.kontakt", "Kontakt & Booking") }]).map((n) => `<li><a href="${n.href}">${esc(n.label)}</a></li>`).join("");
     $("#site-footer").innerHTML = `
       <footer class="footer"><div class="container">
         <div class="footer__grid">
-          <div class="footer__brand"><img src="assets/img/logo-600.png" alt="Out Of Time Logo" loading="lazy"><p>${ml(D.band.kurz)}</p></div>
+          <div class="footer__brand"><img src="assets/img/logo-600.png" alt="Out of Time Logo" loading="lazy"><p>${ml(D.band.kurz)}</p></div>
           <div><h4>${esc(t("footer.seiten", "Seiten"))}</h4><ul>${foot}</ul></div>
           <div><h4>${esc(t("footer.folgen", "Folgen"))}</h4><ul>
             <li><a href="${url(D.band.instagram)}" target="_blank" rel="noopener">${esc(t("footer.instagram", "Instagram"))}</a></li>
             <li><a href="${url(D.band.facebook)}" target="_blank" rel="noopener">${esc(t("footer.facebook", "Facebook"))}</a></li>
             ${yt ? `<li><a href="${url(yt)}" target="_blank" rel="noopener">${esc(t("footer.youtube", "YouTube"))}</a></li>` : ""}
+            ${wa ? `<li><a href="${url(wa)}" target="_blank" rel="noopener">${esc(t("footer.whatsapp", "WhatsApp-Kanal"))}</a></li>` : ""}
           </ul></div>
           <div><h4>${esc(t("footer.recht", "Rechtliches"))}</h4><ul>
             <li><a href="impressum.html">${esc(t("footer.impressum", "Impressum"))}</a></li><li><a href="datenschutz.html">${esc(t("footer.datenschutz", "Datenschutz"))}</a></li>
             ${statistik ? `<li><button type="button" id="statistik-link">${esc(t("statistik.link", "Statistik-Einstellung"))}</button></li>` : ""}
           </ul></div>
         </div>
-        <div class="footer__bottom"><span>© ${new Date().getFullYear()} ${esc(D.band.name || "Out Of Time")}${D.band.ort ? ` · ${esc(D.band.ort)}` : ""}</span><span>${esc(topt("footer.rechts", "Rock & Pop Cover · Livemusik"))}</span></div>
+        <div class="footer__bottom"><span>© ${new Date().getFullYear()} ${esc(D.band.name || "Out of Time")}${D.band.ort ? ` · ${esc(D.band.ort)}` : ""}</span><span>${esc(topt("footer.rechts", "Rock & Pop Cover · Livemusik"))}</span></div>
       </div></footer>`;
 
     if (D.testMode) document.body.insertAdjacentHTML("beforeend", '<div class="testpill"><b>Testversion</b> · Platzhalter-Inhalte</div>');
@@ -283,7 +285,7 @@
     const s = dt(g.start), e = new Date(s.getTime() + 4 * 3600e3);
     const t = (x) => String(x).replace(/([,;\\])/g, "\\$1").replace(/\n/g, "\\n");
     const stamp = new Date().toISOString().replace(/[-:]|\.\d{3}/g, "");
-    const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Out Of Time//Website//DE", "BEGIN:VEVENT", `UID:${g.id}@out-of-time`, `DTSTAMP:${stamp}`, ...(g.hatZeit ? [`DTSTART:${f(s)}`, `DTEND:${f(e)}`] : [`DTSTART;VALUE=DATE:${f(s).slice(0, 8)}`, `DTEND;VALUE=DATE:${f(new Date(s.getFullYear(), s.getMonth(), s.getDate() + 1)).slice(0, 8)}`]), `SUMMARY:${t("Out Of Time live: " + g.title)}`, `LOCATION:${t(g.ort)}`, "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+    const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Out of Time//Website//DE", "BEGIN:VEVENT", `UID:${g.id}@out-of-time`, `DTSTAMP:${stamp}`, ...(g.hatZeit ? [`DTSTART:${f(s)}`, `DTEND:${f(e)}`] : [`DTSTART;VALUE=DATE:${f(s).slice(0, 8)}`, `DTEND;VALUE=DATE:${f(new Date(s.getFullYear(), s.getMonth(), s.getDate() + 1)).slice(0, 8)}`]), `SUMMARY:${t("Out of Time live: " + g.title)}`, `LOCATION:${t(g.ort)}`, "END:VEVENT", "END:VCALENDAR"].join("\r\n");
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
     a.download = `out-of-time-${g.id}.ics`;
@@ -294,7 +296,7 @@
   function renderNext(box) {
     const g = upcoming()[0];
     if (!g) {
-      box.innerHTML = `<div class="empty"><h3 class="title">${esc(t("naechster.leerTitel", "Gerade steht noch nichts fest"))}</h3><p>${ml(topt("naechster.leerText", "Schau bald wieder vorbei oder frag uns direkt an – wir freuen uns auf euren Anlass."))}</p><a class="btn btn--primary" href="kontakt.html?thema=booking">${esc(t("naechster.leerKnopf", "Band anfragen"))}</a></div>`;
+      box.innerHTML = `<div class="empty"><h3 class="title">${esc(t("naechster.leerTitel", "Gerade steht noch nichts fest"))}</h3><p>${ml(topt("naechster.leerText", "Schau bald wieder vorbei oder frag uns direkt an. Wir freuen uns auf deine Nachricht."))}</p><a class="btn btn--primary" href="kontakt.html?thema=booking">${esc(t("naechster.leerKnopf", "Band anfragen"))}</a></div>`;
       return;
     }
     box.innerHTML = `
@@ -315,7 +317,7 @@
     const tick = () => {
       const diff = dt(g.start) - Date.now();
       if (diff <= 0) {
-        $("#cd").outerHTML = `<div class="next__live grad-text">${esc(t("naechster.heute", "Heute live – kommt vorbei! 🤘"))}</div>`;
+        $("#cd").outerHTML = `<div class="next__live grad-text">${esc(t("naechster.heute", "Heute live, komm vorbei!"))}</div>`;
         return clearInterval(timer);
       }
       nums.Tage.textContent = pad(Math.floor(diff / 864e5));
@@ -332,7 +334,7 @@
     // Name der Karte = Titel des Auftritts (ein angehängter Ort wird abgeschnitten, damit er nicht doppelt steht)
     const cardName = (g) => { const t = String(g.title || "").replace(/\u00ad/g, "").trim(), o = String(g.ort || "").trim(); return o && t.toLowerCase().endsWith(" " + o.toLowerCase()) ? t.slice(0, -(o.length + 1)) : t; };
     box.innerHTML = refs.map((g) =>
-      `<a class="ref" href="archiv-auftritt.html?id=${encodeURIComponent(g.id)}" aria-label="${esc(g.title)} – zum Rückblick im Archiv"><span class="ref__place">${esc(g.ort)}</span><span class="ref__name">${esc(cardName(g))}</span><span class="ref__go">${esc(t("rueckblick.link", "Zum Rückblick →"))}</span></a>`).join("");
+      `<a class="ref" href="archiv-auftritt.html?id=${encodeURIComponent(g.id)}" aria-label="${esc(g.title)}: zum Rückblick im Archiv"><span class="ref__place">${esc(g.ort)}</span><span class="ref__name">${esc(cardName(g))}</span><span class="ref__go">${esc(t("rueckblick.link", "Zum Rückblick →"))}</span></a>`).join("");
     const sec = box.closest("section");
     if (page === "home" && sec) sec.hidden = !refs.length;
   }
@@ -466,7 +468,7 @@
   }
   function auftritte() {
     const up = upcoming(), pa = past();
-    $("#upcoming").innerHTML = up.length ? up.map((g) => gigRow(g, false)).join("") : `<div class="empty card">${ml(t("liste.leer", "Aktuell stehen keine Termine fest – schaut bald wieder vorbei."))} <a class="grad-text" href="kontakt.html?thema=booking"><b>${esc(topt("liste.leerLink", "Oder fragt uns an!"))}</b></a></div>`;
+    $("#upcoming").innerHTML = up.length ? up.map((g) => gigRow(g, false)).join("") : `<div class="empty card">${ml(t("liste.leer", "Aktuell stehen keine Termine fest. Schau bald wieder vorbei."))} <a class="grad-text" href="kontakt.html?thema=booking"><b>${esc(topt("liste.leerLink", "Oder frag uns an!"))}</b></a></div>`;
     $("#past").innerHTML = pa.map((g) => gigRow(g, true)).join("");
   }
 
@@ -522,7 +524,7 @@
       return;
     }
     const g = list[idx], prev = list[idx + 1], next = list[idx - 1];
-    document.title = `${g.title} – Archiv · Out Of Time`;
+    document.title = `${g.title} | Archiv | Out of Time`;
     const photos = g.photos || [], videos = g.videos || [];
     root.innerHTML = `
       <section class="pagehero"><div class="container">
@@ -573,7 +575,7 @@
       const topic = sel.options[sel.selectedIndex].text;
       const dd = f.date ? f.date.split("-").reverse().join(".") : "";
       // Übersichtliche Mail: deutsche Beschriftungen, feste Reihenfolge, leere Felder weglassen
-      const data = { subject: `${topic} von ${f.name} – Out Of Time Website`, from_name: "Out Of Time Website", replyto: f.email };
+      const data = { subject: `${topic} von ${f.name} | Out of Time Website`, from_name: "Out of Time Website", replyto: f.email };
       [["Art der Anfrage", topic], ["Name", f.name], ["E-Mail", f.email], ["Veranstaltung", f.event], ["Wunschtermin", dd], ["Ort", f.place], ["Nachricht", f.message]]
         .forEach(([k, v]) => { if (v && String(v).trim()) data[k] = String(v).trim(); });
       Object.assign(data, D.formExtra || {});
@@ -593,7 +595,7 @@
           }
           const r = await fetch(D.formEndpoint.trim(), opt);
           if (!r.ok) { console.warn("Formular-Dienst:", r.status, await r.text().catch(() => "")); throw r.status; }
-          show(true, t("meldungen.ok", "Danke dir! Deine Nachricht ist bei uns angekommen – wir melden uns so schnell wie möglich."));
+          show(true, t("meldungen.ok", "Danke dir! Deine Nachricht ist bei uns angekommen. Wir melden uns so schnell wie möglich."));
           form.reset(); upd();
         }
       } catch (err) {

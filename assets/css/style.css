@@ -359,6 +359,7 @@ a.gig:hover,.gig:hover{transform:translateX(4px);border-color:var(--line-strong)
 
 /* Socials */
 .socials{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,24px)}
+@media (min-width:1001px){.socials:has(> :nth-child(4)){grid-template-columns:repeat(4,1fr)}}
 .social{display:flex;flex-direction:column;gap:14px;padding:clamp(24px,3vw,34px);border-radius:var(--radius);border:1px solid var(--line);background:var(--bg-2);transition:transform .45s var(--ease),border-color .3s,box-shadow .45s}
 a.social:hover{transform:translateY(-7px);border-color:var(--c-purple);box-shadow:0 22px 50px -26px rgba(117,101,170,.7)}
 .social .ico{width:60px;height:60px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(66,187,196,.2),rgba(230,0,126,.2));border:1px solid var(--line-strong)}
