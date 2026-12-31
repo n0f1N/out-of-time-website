@@ -333,6 +333,12 @@
     const refs = past().filter((g) => g.ref);
     // Name der Karte = Titel des Auftritts (ein angehängter Ort wird abgeschnitten, damit er nicht doppelt steht)
     const cardName = (g) => { const t = String(g.title || "").replace(/\u00ad/g, "").trim(), o = String(g.ort || "").trim(); return o && t.toLowerCase().endsWith(" " + o.toLowerCase()) ? t.slice(0, -(o.length + 1)) : t; };
+    if (page === "kontakt") { // Kontaktseite: nur eine ruhige Zeile ohne Kästen, damit das Formular im Mittelpunkt steht
+      const ort = (g) => { const o = String(g.ort || "").split(" - ").pop().trim(); return o && !String(g.title).toLowerCase().includes(o.toLowerCase()) ? ` <i>${esc(o)}</i>` : ""; };
+      box.innerHTML = `<ul>${refs.map((g) => `<li>${esc(String(g.title || "").replace(/\u00ad/g, "").trim()).replace(/^(\S+)-/, "$1-\u2060")}${ort(g)}</li>`).join(" ")}</ul><a href="archiv.html">${esc(t("infos.archivlink", "Zum Archiv →"))}</a>`;
+      if (!refs.length) { box.previousElementSibling?.remove(); box.remove(); }
+      return;
+    }
     box.innerHTML = refs.map((g) =>
       `<a class="ref" href="archiv-auftritt.html?id=${encodeURIComponent(g.id)}" aria-label="${esc(g.title)}: zum Rückblick im Archiv"><span class="ref__place">${esc(g.ort)}</span><span class="ref__name">${esc(cardName(g))}</span><span class="ref__go">${esc(t("rueckblick.link", "Zum Rückblick →"))}</span></a>`).join("");
     const sec = box.closest("section");
