@@ -4,30 +4,35 @@
       "name": "Susanna",
       "role": "Gesang",
       "fact": "Wenn Susanna loslegt, steht niemand mehr still. Unser Sonnenschein mit der meisten Energie auf der Bühne.",
+      "portrait": "/assets/img/uploads/susanna.jpg",
       "live": "/assets/img/uploads/dsc-0097.jpg"
     },
     {
       "name": "Johannes",
       "role": "Gitarre",
       "fact": "Eine Menge Talent an den Saiten. Die Soli sitzen, die Frisur auch.",
+      "portrait": "/assets/img/uploads/johannes.jpg",
       "live": "/assets/img/uploads/dsc-0054.jpg"
     },
     {
       "name": "Enno",
       "role": "Gesang & Gitarre",
       "fact": "Hat bei uns schon Bass und Gitarre gespielt. Das Mikro gibt er aber nicht mehr her.",
+      "portrait": "/assets/img/uploads/enno.jpg",
       "live": "/assets/img/uploads/dsc-0831.jpg"
     },
     {
       "name": "Joel",
       "role": "Bass",
       "fact": "Joel legt das Fundament unter jeden Song und bringt mit seinem Humor alle zum Lachen.",
+      "portrait": "/assets/img/uploads/joel.jpg",
       "live": "/assets/img/uploads/dsc-0751.jpg"
     },
     {
       "name": "Elias",
       "role": "Schlagzeug",
       "fact": "Wir heißen zwar Out of Time, aber Elias ist immer im Takt. Er gibt ihn vor, wir kommen meistens hinterher.",
+      "portrait": "/assets/img/uploads/elias.jpg",
       "live": "/assets/img/uploads/dsc-0085.jpg"
     },
     {
